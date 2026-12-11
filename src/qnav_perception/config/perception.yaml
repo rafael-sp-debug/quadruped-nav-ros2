@@ -1,0 +1,21 @@
+# Defaults for the perception nodes. The launch file adds `robot` and the per-robot input topics.
+cloud_self_filter:
+  ros__parameters:
+    target_frame: base_footprint
+    output_topic: /points_filtered
+    box_margin: 0.08      # m added around the footprint from robots.yaml (covers the swinging feet with walk:=true)
+    box_z_max: 0.7        # body box height (m)
+    min_z: 0.05           # ground
+    max_z: 1.5
+    max_range: 12.0
+    stale_s: 0.1          # drop cached clouds of the other LiDARs older than this (s)
+
+aruco_detector:
+  ros__parameters:
+    marker_size: 0.20
+    max_distance: 4.0
+    max_view_angle_deg: 70.0
+    max_reproj_px: 2.0
+    max_rate: 10.0
+    corner_sigma_px: 1.0
+    debug_width: 640

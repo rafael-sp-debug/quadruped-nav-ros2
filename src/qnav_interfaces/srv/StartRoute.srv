@@ -1,0 +1,5 @@
+string name          # route name from the routes file
+bool loop            # start again from the first waypoint when the last one is reached
+---
+bool accepted
+string message

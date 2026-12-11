@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>qnav_perception</name>
+  <version>0.1.0</version>
+  <description>Point-cloud self filter and ArUco marker detection.</description>
+  <maintainer email="rafasotop15@gmail.com">Rafael Soto Padilla</maintainer>
+  <license>MIT</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>qnav_interfaces</exec_depend>
+  <exec_depend>qnav_description</exec_depend>
+  <exec_depend>pointcloud_to_laserscan</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <test_depend>python3-pytest</test_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

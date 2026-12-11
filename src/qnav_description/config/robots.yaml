@@ -1,0 +1,96 @@
+# Per-robot data used to build the description: where every sensor sits and where each number comes from.
+# Frames are given relative to a link of the official Unitree URDF (unitree_ros @ 9f64f72), never re-measured.
+#
+# source:  official  = copied from the official URDF joint, unchanged
+#          derived   = composed from official joints (e.g. a sensor mounted on another sensor)
+#          estimated = not in any official file; placed from the official body mesh + Unitree's drawing
+go2:
+  sensors_see_body: false        # the L1 sits inside the head shell (see qnav_sim/sdf_tools.py)
+  urdf: go2/urdf/go2_description.urdf
+  mesh_dirs: {"package://go2_description/dae/": go2/dae/, "package://go2_description/meshes/": go2/meshes/}
+  base_link: base
+  stand: {hip: 0.0, thigh: 0.67, calf: -1.30}     # Unitree's stand pose from the unitree_mujoco examples
+  foot_radius: 0.022
+  # Unitree spec: 0.70 x 0.31 m standing (the .dae meshes carry node transforms, so no mesh bound here)
+  footprint: [[0.36, 0.16], [0.36, -0.16], [-0.36, -0.16], [-0.36, 0.16]]
+  lidars:
+    - name: lidar_l1
+      parent: base
+      xyz: [0.28945, 0.0, -0.046825]
+      rpy: [0.0, 2.8782, 0.0]
+      source: official            # radar_joint in go2_description.urdf
+      model: Unitree 4D LiDAR L1
+      fov_h_deg: 360
+      elev_deg: [0, 90]           # 360 x 90 deg dome around the sensor's +z
+      rays: [180, 24]
+      range: [0.05, 30.0]
+      rate_hz: 11
+  camera: {name: front_camera, parent: base, xyz: [0.32715, -0.00003, 0.04297], rpy: [0, 0, 0], source: official,
+           hfov_deg: 100, size: [1280, 800]}
+
+a2:
+  sensors_see_body: true         # official mount is outside the dome; the real LiDAR sees parts of the robot
+  urdf: a2/urdf/a2.urdf
+  mesh_dirs: {"../meshes/": a2/meshes/}
+  base_link: base_link
+  stand: {hip: 0.0, thigh: 0.80, calf: -1.60}
+  foot_radius: 0.03
+  # bound of the official meshes at the stand pose (DescriptionBuilder.footprint_from_meshes)
+  footprint: [[0.39, 0.23], [0.39, -0.23], [-0.49, -0.23], [-0.49, 0.23]]
+  lidars:
+    - name: front_lidar
+      parent: base_link
+      xyz: [0.33767, 0.0, 0.08134]
+      rpy: [1.5708, 0.0, 1.5708]
+      source: official            # front_lidar_joint in a2.urdf (sensor +z looks forward)
+      model: Hesai JT128
+      fov_h_deg: 360
+      elev_deg: [-4.5, 90]        # 360 x 189 deg dome around the sensor's +z
+      rays: [180, 48]
+      range: [0.05, 30.0]
+      rate_hz: 10
+    - name: rear_lidar
+      parent: front_lidar
+      xyz: [0.0, 0.005997, -0.617643765]
+      rpy: [0.0, 3.14159, 0.0]
+      source: official            # rear_lidar_joint in a2.urdf, mounted relative to the front LiDAR
+      model: Hesai JT128
+      fov_h_deg: 360
+      elev_deg: [-4.5, 90]
+      rays: [180, 48]
+      range: [0.05, 30.0]
+      rate_hz: 10
+      optional: true              # the A2 base variant ships with the front unit only
+  camera: {name: front_camera, parent: base_link, xyz: [0.3381, 0.0336, 0.0525], rpy: [0, 0, 0], source: official,
+           hfov_deg: 100, size: [1280, 800]}
+
+as2:
+  sensors_see_body: false        # the LiDAR sits inside the dome shell of the body mesh
+  urdf: as2/urdf/as2.urdf
+  mesh_dirs: {"../meshes/": as2/meshes/}
+  base_link: base_link
+  stand: {hip: 0.0, thigh: 0.80, calf: -1.60}
+  foot_radius: 0.025
+  # bound of the official meshes at the stand pose (DescriptionBuilder.footprint_from_meshes)
+  footprint: [[0.34, 0.19], [0.34, -0.19], [-0.39, -0.19], [-0.39, 0.19]]
+  lidars:
+    - name: front_lidar
+      parent: base_link
+      # The official as2.urdf has no sensor frames. Unitree's AS2 drawing puts the LiDAR in the nose, under
+      # the front light and above the camera, and the official base mesh has its dome there: a sphere fit to
+      # it gives centre (0.264, 0, 0.083) m, radius 0.046 m. On the A2 the official LiDAR frame sits 0.05 m
+      # (0.71 radii) ahead of its own fitted dome centre, so the same offset is applied here.
+      # Orientation as on the A2 (dome looks forward).
+      xyz: [0.297, 0.0, 0.083]
+      rpy: [1.5708, 0.0, 1.5708]
+      source: estimated
+      model: industrial 64-128 line LiDAR (Pro / EDU)
+      fov_h_deg: 360
+      elev_deg: [-4.5, 90]
+      rays: [180, 48]
+      range: [0.05, 30.0]
+      rate_hz: 10
+  # Camera: the round lens to the left of the LiDAR dome (robot's +y, as on the A2). A circle fit to the lens
+  # ring of the official base mesh gives centre y 0.046, z 0.086 m, radius 0.024 m, front face at x 0.33 m.
+  camera: {name: front_camera, parent: base_link, xyz: [0.315, 0.046, 0.086], rpy: [0, 0, 0], source: estimated,
+           hfov_deg: 100, size: [1280, 800]}

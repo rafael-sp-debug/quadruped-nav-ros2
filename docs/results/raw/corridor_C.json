@@ -1,0 +1,61 @@
+{
+ "scenario": "corridor",
+ "config": "C",
+ "robot": "a2",
+ "world": "corridor",
+ "route": "end_to_end",
+ "rear_lidar": "true",
+ "tag": "",
+ "start_pose": [
+  -16.5,
+  0.0,
+  0.0
+ ],
+ "max_time": 300.0,
+ "ended": "done",
+ "error": null,
+ "landmarks_usable": 5,
+ "use_amcl": true,
+ "use_markers": true,
+ "route_final": {
+  "route": "end_to_end",
+  "state": "done",
+  "waypoint": 11,
+  "waypoint_name": "back_west",
+  "total": 12,
+  "lap": 0,
+  "loop": false,
+  "retries": 0,
+  "failures": []
+ },
+ "sim_seconds": 112.0,
+ "stats_final": {
+  "initialised": true,
+  "amcl_used": 366,
+  "amcl_rejected": 0,
+  "marker_used": 53,
+  "marker_rejected": 0,
+  "consecutive_amcl_rejects": 0,
+  "landmarks_usable": 7,
+  "reseeds": 0,
+  "tf_lookup_failures": 1,
+  "stale_dropped": 0,
+  "turning_skipped": 0,
+  "marker_unknown": 31,
+  "rate_limited": 115,
+  "ekf_recoveries": 0,
+  "marker_relocalizations": 0,
+  "odom_stale_events": 0,
+  "x": -16.197,
+  "y": 0.04,
+  "yaw": -3.098,
+  "sigma_xy": 0.1239,
+  "sigma_yaw": 0.034
+ },
+ "stats_at_start": {
+  "marker_used": 0,
+  "marker_rejected": 0,
+  "amcl_used": 3,
+  "amcl_rejected": 0
+ }
+}

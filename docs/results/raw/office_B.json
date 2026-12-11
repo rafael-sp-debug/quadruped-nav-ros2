@@ -1,0 +1,61 @@
+{
+ "scenario": "office",
+ "config": "B",
+ "robot": "a2",
+ "world": "office",
+ "route": "patrol",
+ "rear_lidar": "true",
+ "tag": "",
+ "start_pose": [
+  -8.0,
+  0.0,
+  0.0
+ ],
+ "max_time": 240.0,
+ "ended": "timeout",
+ "error": null,
+ "landmarks_usable": 8,
+ "use_amcl": true,
+ "use_markers": false,
+ "route_final": {
+  "route": "patrol",
+  "state": "running",
+  "waypoint": 2,
+  "waypoint_name": "sw_door_hall",
+  "total": 11,
+  "lap": 2,
+  "loop": true,
+  "retries": 0,
+  "failures": []
+ },
+ "sim_seconds": 240.0,
+ "stats_final": {
+  "initialised": true,
+  "amcl_used": 665,
+  "amcl_rejected": 0,
+  "marker_used": 0,
+  "marker_rejected": 0,
+  "consecutive_amcl_rejects": 0,
+  "landmarks_usable": 9,
+  "reseeds": 0,
+  "tf_lookup_failures": 1,
+  "stale_dropped": 0,
+  "turning_skipped": 0,
+  "marker_unknown": 0,
+  "rate_limited": 0,
+  "ekf_recoveries": 0,
+  "marker_relocalizations": 0,
+  "odom_stale_events": 0,
+  "x": -4.501,
+  "y": 0.332,
+  "yaw": -0.104,
+  "sigma_xy": 0.0873,
+  "sigma_yaw": 0.0458
+ },
+ "stats_at_start": {
+  "marker_used": 0,
+  "marker_rejected": 0,
+  "amcl_used": 3,
+  "amcl_rejected": 0
+ }
+}

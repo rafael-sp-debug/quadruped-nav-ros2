@@ -1,0 +1,20 @@
+# 40 m corridor, clear width +-1.2 m; pillars at (-12, 1.05) and (4, -1.05) leave >= 0.85 m on the
+# centre line. Waypoints stay on y = 0. The west end stops at -16.5: the map built by slam_toolbox in this
+# featureless corridor ends its west wall at about x = -18.2 (the true wall is at -20), so -18 would sit on it.
+frame: map
+routes:
+  end_to_end:        # -18 -> 18 -> back
+    loop: false
+    waypoints:
+      - {name: west_end,  x: -16.5, y: 0.0, yaw: 0.0}
+      - {name: w12,       x: -12.0, y: 0.0, yaw: 0.0}
+      - {name: w6,        x:  -6.0, y: 0.0, yaw: 0.0}
+      - {name: mid,       x:   0.0, y: 0.0, yaw: 0.0}
+      - {name: e4,        x:   4.0, y: 0.0, yaw: 0.0}
+      - {name: e10,       x:  10.0, y: 0.0, yaw: 0.0}
+      - {name: east_end,  x:  18.0, y: 0.0, yaw: 3.1416, end_leg: true}
+      - {name: back_e10,  x:  10.0, y: 0.0, yaw: 3.1416}
+      - {name: back_e4,   x:   4.0, y: 0.0, yaw: 3.1416}
+      - {name: back_mid,  x:   0.0, y: 0.0, yaw: 3.1416}
+      - {name: back_w12,  x: -12.0, y: 0.0, yaw: 3.1416}
+      - {name: back_west, x: -16.5, y: 0.0, yaw: 3.1416}

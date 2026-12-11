@@ -1,0 +1,1376 @@
+[INFO] [launch]: All log files can be found below /data/home/.ros/log/2026-12-11-17-40-08-970960-93018e111480-79
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [ign-1]: process started with pid [91]
+[INFO] [ros2-2]: process started with pid [93]
+[INFO] [parameter_bridge-3]: process started with pid [95]
+[INFO] [robot_state_publisher-4]: process started with pid [97]
+[INFO] [odom_drift-5]: process started with pid [99]
+[INFO] [cloud_self_filter-6]: process started with pid [101]
+[INFO] [pointcloud_to_laserscan_node-7]: process started with pid [103]
+[INFO] [aruco_detector-8]: process started with pid [105]
+[INFO] [map_server-9]: process started with pid [107]
+[INFO] [amcl-10]: process started with pid [109]
+[INFO] [lifecycle_manager-11]: process started with pid [111]
+[INFO] [landmark_map-12]: process started with pid [113]
+[INFO] [pose_fusion-13]: process started with pid [115]
+[INFO] [controller_server-14]: process started with pid [117]
+[INFO] [smoother_server-15]: process started with pid [119]
+[INFO] [planner_server-16]: process started with pid [123]
+[INFO] [behavior_server-17]: process started with pid [127]
+[INFO] [bt_navigator-18]: process started with pid [231]
+[INFO] [waypoint_follower-19]: process started with pid [233]
+[INFO] [velocity_smoother-20]: process started with pid [235]
+[INFO] [lifecycle_manager-21]: process started with pid [237]
+[INFO] [route_manager-22]: process started with pid [240]
+[INFO] [initial_pose-23]: process started with pid [242]
+[map_server-9] [INFO] [1797010809.301493555] [map_server]: 
+[map_server-9] 	map_server lifecycle node launched. 
+[map_server-9] 	Waiting on external lifecycle transitions to activate
+[map_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-9] [INFO] [1797010809.301581732] [map_server]: Creating
+[amcl-10] [INFO] [1797010809.290455036] [amcl]: 
+[amcl-10] 	amcl lifecycle node launched. 
+[amcl-10] 	Waiting on external lifecycle transitions to activate
+[amcl-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-10] [INFO] [1797010809.290960636] [amcl]: Creating
+[lifecycle_manager-11] [INFO] [1797010809.293345895] [lifecycle_manager_localization]: Creating
+[lifecycle_manager-11] [INFO] [1797010809.295942634] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[lifecycle_manager-11] [INFO] [1797010809.305515910] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-11] [INFO] [1797010809.305555747] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[controller_server-14] [INFO] [1797010809.292651138] [controller_server]: 
+[controller_server-14] 	controller_server lifecycle node launched. 
+[controller_server-14] 	Waiting on external lifecycle transitions to activate
+[controller_server-14] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-14] [INFO] [1797010809.296811410] [controller_server]: Creating controller server
+[controller_server-14] [INFO] [1797010809.300858321] [local_costmap.local_costmap]: 
+[controller_server-14] 	local_costmap lifecycle node launched. 
+[controller_server-14] 	Waiting on external lifecycle transitions to activate
+[controller_server-14] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-14] [INFO] [1797010809.301256528] [local_costmap.local_costmap]: Creating Costmap
+[smoother_server-15] [INFO] [1797010809.292867744] [smoother_server]: 
+[smoother_server-15] 	smoother_server lifecycle node launched. 
+[smoother_server-15] 	Waiting on external lifecycle transitions to activate
+[smoother_server-15] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-15] [INFO] [1797010809.294097355] [smoother_server]: Creating smoother server
+[planner_server-16] [INFO] [1797010809.293078134] [planner_server]: 
+[planner_server-16] 	planner_server lifecycle node launched. 
+[planner_server-16] 	Waiting on external lifecycle transitions to activate
+[planner_server-16] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-16] [INFO] [1797010809.295382816] [planner_server]: Creating
+[planner_server-16] [INFO] [1797010809.300931062] [global_costmap.global_costmap]: 
+[planner_server-16] 	global_costmap lifecycle node launched. 
+[planner_server-16] 	Waiting on external lifecycle transitions to activate
+[planner_server-16] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-16] [INFO] [1797010809.301426693] [global_costmap.global_costmap]: Creating Costmap
+[behavior_server-17] [INFO] [1797010809.297067682] [behavior_server]: 
+[behavior_server-17] 	behavior_server lifecycle node launched. 
+[behavior_server-17] 	Waiting on external lifecycle transitions to activate
+[behavior_server-17] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[robot_state_publisher-4] [WARN] [1797010809.314211794] [kdl_parser]: The root link base_footprint has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-4] [INFO] [1797010809.314296931] [robot_state_publisher]: got segment FL_calf
+[robot_state_publisher-4] [INFO] [1797010809.314326201] [robot_state_publisher]: got segment FL_foot
+[robot_state_publisher-4] [INFO] [1797010809.314332556] [robot_state_publisher]: got segment FL_hip
+[robot_state_publisher-4] [INFO] [1797010809.314337758] [robot_state_publisher]: got segment FL_thigh
+[robot_state_publisher-4] [INFO] [1797010809.314342886] [robot_state_publisher]: got segment FR_calf
+[robot_state_publisher-4] [INFO] [1797010809.314347828] [robot_state_publisher]: got segment FR_foot
+[robot_state_publisher-4] [INFO] [1797010809.314352643] [robot_state_publisher]: got segment FR_hip
+[robot_state_publisher-4] [INFO] [1797010809.314356851] [robot_state_publisher]: got segment FR_thigh
+[robot_state_publisher-4] [INFO] [1797010809.314361721] [robot_state_publisher]: got segment RL_calf
+[robot_state_publisher-4] [INFO] [1797010809.314366128] [robot_state_publisher]: got segment RL_foot
+[robot_state_publisher-4] [INFO] [1797010809.314370670] [robot_state_publisher]: got segment RL_hip
+[robot_state_publisher-4] [INFO] [1797010809.314375123] [robot_state_publisher]: got segment RL_thigh
+[robot_state_publisher-4] [INFO] [1797010809.314379574] [robot_state_publisher]: got segment RR_calf
+[robot_state_publisher-4] [INFO] [1797010809.314384256] [robot_state_publisher]: got segment RR_foot
+[robot_state_publisher-4] [INFO] [1797010809.314388632] [robot_state_publisher]: got segment RR_hip
+[robot_state_publisher-4] [INFO] [1797010809.314393349] [robot_state_publisher]: got segment RR_thigh
+[robot_state_publisher-4] [INFO] [1797010809.314398132] [robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-4] [INFO] [1797010809.314403198] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-4] [INFO] [1797010809.314407973] [robot_state_publisher]: got segment front_camera_link
+[robot_state_publisher-4] [INFO] [1797010809.314412808] [robot_state_publisher]: got segment front_camera_optical_frame
+[robot_state_publisher-4] [INFO] [1797010809.314418117] [robot_state_publisher]: got segment front_lidar_link
+[robot_state_publisher-4] [INFO] [1797010809.314422665] [robot_state_publisher]: got segment rear_lidar_link
+[velocity_smoother-20] [INFO] [1797010809.314773735] [velocity_smoother]: 
+[velocity_smoother-20] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-20] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-20] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-19] [INFO] [1797010809.317378077] [waypoint_follower]: 
+[waypoint_follower-19] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-19] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-19] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-19] [INFO] [1797010809.317760912] [waypoint_follower]: Creating
+[lifecycle_manager-21] [INFO] [1797010809.318816995] [lifecycle_manager_navigation]: Creating
+[lifecycle_manager-21] [INFO] [1797010809.320385611] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[map_server-9] [INFO] [1797010809.323018449] [map_server]: Configuring
+[map_server-9] [INFO] [1797010809.323088618] [map_io]: Loading yaml file: /ws/src/repo/src/qnav_sim/maps/corridor_plan.yaml
+[bt_navigator-18] [INFO] [1797010809.323347663] [bt_navigator]: 
+[bt_navigator-18] 	bt_navigator lifecycle node launched. 
+[bt_navigator-18] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-18] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-18] [INFO] [1797010809.323424168] [bt_navigator]: Creating
+[map_server-9] [INFO] [1797010809.334720881] [map_io]: resolution: 0.05
+[map_server-9] [INFO] [1797010809.334742604] [map_io]: origin[0]: -20.6
+[map_server-9] [INFO] [1797010809.334746461] [map_io]: origin[1]: -1.9
+[map_server-9] [INFO] [1797010809.334749445] [map_io]: origin[2]: 0
+[map_server-9] [INFO] [1797010809.334752692] [map_io]: free_thresh: 0.25
+[map_server-9] [INFO] [1797010809.334756009] [map_io]: occupied_thresh: 0.65
+[map_server-9] [INFO] [1797010809.334759406] [map_io]: mode: trinary
+[map_server-9] [INFO] [1797010809.334763686] [map_io]: negate: 0
+[map_server-9] [INFO] [1797010809.334899171] [map_io]: Loading image_file: /ws/src/repo/src/qnav_sim/maps/corridor_plan.pgm
+[map_server-9] [INFO] [1797010809.338593133] [map_io]: Read map /ws/src/repo/src/qnav_sim/maps/corridor_plan.pgm: 824 X 76 map @ 0.05 m/cell
+[lifecycle_manager-11] [INFO] [1797010809.340696802] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-10] [INFO] [1797010809.340836680] [amcl]: Configuring
+[amcl-10] [INFO] [1797010809.340892529] [amcl]: initTransforms
+[amcl-10] [INFO] [1797010809.343879114] [amcl]: initPubSub
+[amcl-10] [INFO] [1797010809.345641898] [amcl]: Subscribed to map topic.
+[lifecycle_manager-11] [INFO] [1797010809.347609379] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-9] [INFO] [1797010809.347780236] [map_server]: Activating
+[map_server-9] [INFO] [1797010809.347913814] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-10] [INFO] [1797010809.348047466] [amcl]: Received a 824 X 76 map @ 0.050 m/pix
+[ros2-2] [INFO] [1797010809.410533174] [ros_gz_sim]: Requesting list of world names.
+[lifecycle_manager-21] [INFO] [1797010809.430427147] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-21] [INFO] [1797010809.430485914] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-14] [INFO] [1797010809.430638607] [controller_server]: Configuring controller interface
+[controller_server-14] [INFO] [1797010809.430720098] [controller_server]: getting goal checker plugins..
+[controller_server-14] [INFO] [1797010809.430778049] [controller_server]: Controller frequency set to 10.0000Hz
+[controller_server-14] [INFO] [1797010809.430799934] [local_costmap.local_costmap]: Configuring
+[controller_server-14] [INFO] [1797010809.432559229] [local_costmap.local_costmap]: Using plugin "voxel_layer"
+[controller_server-14] [INFO] [1797010809.434281236] [local_costmap.local_costmap]: Subscribed to Topics: scan cloud
+[controller_server-14] [INFO] [1797010809.436668162] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[controller_server-14] [INFO] [1797010809.436696308] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-14] [INFO] [1797010809.437027549] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-14] [INFO] [1797010809.440380889] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-14] [INFO] [1797010809.440999012] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-14] [INFO] [1797010809.441208244] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[pointcloud_to_laserscan_node-7] [INFO] [1797010809.441288221] [pointcloud_to_laserscan]: Got a subscriber to laserscan, starting pointcloud subscriber
+[controller_server-14] [INFO] [1797010809.442044670] [controller_server]: Created controller : FollowPath of type nav2_mppi_controller::MPPIController
+[controller_server-14] [INFO] [1797010809.442877565] [controller_server]: Controller period is equal to model dt. Control sequence shifting is ON
+[controller_server-14] [INFO] [1797010809.443585940] [controller_server]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[controller_server-14] [INFO] [1797010809.443604704] [controller_server]: Critic loaded : mppi::critics::ConstraintCritic
+[controller_server-14] [INFO] [1797010809.443902069] [controller_server]: ObstaclesCritic instantiated with 1 power and 20.000000 / 1.500000 weights. Critic will collision check based on footprint cost.
+[controller_server-14] [INFO] [1797010809.443916382] [controller_server]: Critic loaded : mppi::critics::ObstaclesCritic
+[controller_server-14] [INFO] [1797010809.444022719] [controller_server]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-14] [INFO] [1797010809.444031113] [controller_server]: Critic loaded : mppi::critics::GoalCritic
+[controller_server-14] [INFO] [1797010809.444131062] [controller_server]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, and 0.500000 angular threshold.
+[controller_server-14] [INFO] [1797010809.444137645] [controller_server]: Critic loaded : mppi::critics::GoalAngleCritic
+[controller_server-14] [INFO] [1797010809.444664039] [controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[controller_server-14] [INFO] [1797010809.444679332] [controller_server]: Critic loaded : mppi::critics::PathAlignCritic
+[controller_server-14] [INFO] [1797010809.444884975] [controller_server]: Critic loaded : mppi::critics::PathFollowCritic
+[controller_server-14] [INFO] [1797010809.445047090] [controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Reversing allowed.
+[controller_server-14] [INFO] [1797010809.445056113] [controller_server]: Critic loaded : mppi::critics::PathAngleCritic
+[controller_server-14] [INFO] [1797010809.445521261] [controller_server]: Optimizer reset
+[controller_server-14] [INFO] [1797010809.446445526] [MPPIController]: Configured MPPI Controller: FollowPath
+[controller_server-14] [INFO] [1797010809.446463012] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-21] [INFO] [1797010809.448578314] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-15] [INFO] [1797010809.448726073] [smoother_server]: Configuring smoother server
+[lifecycle_manager-11] [INFO] [1797010809.449830965] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-11] [INFO] [1797010809.449868765] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-10] [INFO] [1797010809.450138354] [amcl]: Activating
+[amcl-10] [INFO] [1797010809.450168938] [amcl]: Creating bond (amcl) to lifecycle manager.
+[smoother_server-15] [INFO] [1797010809.451300455] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-15] [INFO] [1797010809.451664759] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-21] [INFO] [1797010809.453323760] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-16] [INFO] [1797010809.453495693] [planner_server]: Configuring
+[planner_server-16] [INFO] [1797010809.453527167] [global_costmap.global_costmap]: Configuring
+[planner_server-16] [INFO] [1797010809.455448361] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-16] [INFO] [1797010809.457239621] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-16] [INFO] [1797010809.457712769] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-16] [INFO] [1797010809.457737807] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-16] [INFO] [1797010809.457956324] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-16] [INFO] [1797010809.459241755] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-16] [INFO] [1797010809.459271283] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-16] [INFO] [1797010809.459762268] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-16] [INFO] [1797010809.462885348] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 824 X 76 at 0.050000 m/pix
+[planner_server-16] [INFO] [1797010809.466875462] [planner_server]: Created global planner plugin GridBased of type nav2_smac_planner/SmacPlanner2D
+[planner_server-16] [INFO] [1797010809.466930712] [planner_server]: Configuring GridBased of type SmacPlanner2D
+[planner_server-16] [INFO] [1797010809.468034248] [planner_server]: Configured plugin GridBased of type SmacPlanner2D with tolerance 0.30, maximum iterations 1000000, max on approach iterations 1000, and allowing unknown traversal.
+[planner_server-16] [INFO] [1797010809.468076231] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-21] [INFO] [1797010809.471328855] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-17] [INFO] [1797010809.471506723] [behavior_server]: Configuring
+[behavior_server-17] [INFO] [1797010809.475235388] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[behavior_server-17] [INFO] [1797010809.476027463] [behavior_server]: Configuring spin
+[behavior_server-17] [INFO] [1797010809.477798693] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[behavior_server-17] [INFO] [1797010809.478193202] [behavior_server]: Configuring backup
+[behavior_server-17] [INFO] [1797010809.479359151] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[behavior_server-17] [INFO] [1797010809.479937204] [behavior_server]: Configuring wait
+[lifecycle_manager-21] [INFO] [1797010809.481329690] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-18] [INFO] [1797010809.481485829] [bt_navigator]: Configuring
+[lifecycle_manager-21] [INFO] [1797010809.507358123] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-19] [INFO] [1797010809.507534030] [waypoint_follower]: Configuring
+[waypoint_follower-19] [INFO] [1797010809.511664693] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[waypoint_follower-19] [INFO] [1797010809.511823204] [waypoint_follower]: Waypoint pause duration is set to zero, disabling task executor plugin.
+[lifecycle_manager-21] [INFO] [1797010809.512173042] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-20] [INFO] [1797010809.512345981] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-21] [INFO] [1797010809.514091075] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-14] [INFO] [1797010809.514189313] [controller_server]: Activating
+[controller_server-14] [INFO] [1797010809.514226129] [local_costmap.local_costmap]: Activating
+[controller_server-14] [INFO] [1797010809.514236678] [local_costmap.local_costmap]: Checking transform
+[controller_server-14] [INFO] [1797010809.514256784] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[lifecycle_manager-11] [INFO] [1797010809.551381593] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-11] [INFO] [1797010809.551424210] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-11] [INFO] [1797010809.551444032] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[pose_fusion-13] [INFO] [1797010809.609099629] [pose_fusion]: waiting for /initialpose or the first /amcl_pose
+[route_manager-22] [INFO] [1797010809.641187469] [route_manager]: loaded 1 route(s) from /data/ws/install/qnav_navigation/share/qnav_navigation/routes/corridor.yaml: end_to_end
+[cloud_self_filter-6] [INFO] [1797010809.654531472] [cloud_self_filter]: body box x[-0.57,0.47] y[-0.31,0.31] z[0.00,0.70]
+[landmark_map-12] [INFO] [1797010809.669920568] [landmark_map]: mode=localization pose source=amcl file=/tmp/corridor_landmarks.yaml loaded=8 markers
+[ros2-2] [INFO] [1797010809.821184958] [ros_gz_sim]: Requested creation of entity.
+[ros2-2] [INFO] [1797010809.821213918] [ros_gz_sim]: OK creation of entity.
+[controller_server-14] [INFO] [1797010810.014321207] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [ros2-2]: process has finished cleanly [pid 93]
+[parameter_bridge-3] [INFO] [1797010810.339190168] [gz_bridge]: Creating GZ->ROS Bridge: [/clock (ignition.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797010810.340138467] [gz_bridge]: Creating ROS->GZ Bridge: [/cmd_vel (geometry_msgs/msg/Twist) -> /model/robot/cmd_vel (ignition.msgs.Twist)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797010810.340937400] [gz_bridge]: Creating GZ->ROS Bridge: [/model/robot/ground_truth (ignition.msgs.Odometry) -> /ground_truth/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797010810.341418803] [gz_bridge]: Creating GZ->ROS Bridge: [/front_camera/image (ignition.msgs.Image) -> /front_camera/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797010810.342118630] [gz_bridge]: Creating GZ->ROS Bridge: [/front_camera/camera_info (ignition.msgs.CameraInfo) -> /front_camera/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797010810.342587381] [gz_bridge]: Creating GZ->ROS Bridge: [/front_lidar/scan/points (ignition.msgs.PointCloudPacked) -> /front_lidar/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797010810.342903960] [gz_bridge]: Creating GZ->ROS Bridge: [/rear_lidar/scan/points (ignition.msgs.PointCloudPacked) -> /rear_lidar/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[controller_server-14] [INFO] [1797010810.514317313] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-14] [INFO] [1797010811.014463826] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-14] [INFO] [1797010811.514353921] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-14] [INFO] [1797010812.014405459] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-14] [INFO] [1797010812.514318841] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-14] [INFO] [1797010813.014319480] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-14] [INFO] [1797010813.514347677] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-14] [INFO] [1797010814.014409984] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[pose_fusion-13] [WARN] [1797010814.468945310] [pose_fusion]: odom lookup failed: "odom" passed to lookupTransform argument target_frame does not exist. 
+[controller_server-14] [INFO] [1797010814.514448067] [local_costmap.local_costmap]: start
+[controller_server-14] [WARN] [1797010814.715057494] [controller_server]: Parameter controller_server.verbose not found
+[controller_server-14] [INFO] [1797010814.715401072] [controller_server]: Optimizer reset
+[controller_server-14] [INFO] [1797010814.715490392] [MPPIController]: Activated MPPI Controller: FollowPath
+[controller_server-14] [INFO] [1797010814.715502484] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1797010814.816921781] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-21] [INFO] [1797010814.817034786] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[lifecycle_manager-21] [INFO] [1797010814.922928662] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-21] [INFO] [1797010814.923091554] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[smoother_server-15] [INFO] [1797010814.817511247] [smoother_server]: Activating
+[smoother_server-15] [INFO] [1797010814.817601347] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[planner_server-16] [INFO] [1797010814.923741196] [planner_server]: Activating
+[planner_server-16] [INFO] [1797010814.923846375] [global_costmap.global_costmap]: Activating
+[planner_server-16] [INFO] [1797010814.923886989] [global_costmap.global_costmap]: Checking transform
+[planner_server-16] [INFO] [1797010814.923937164] [global_costmap.global_costmap]: Timed out waiting for transform from base_footprint to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-10] [INFO] [1797010814.924416091] [amcl]: createLaserObject
+[planner_server-16] [INFO] [1797010815.423984121] [global_costmap.global_costmap]: Timed out waiting for transform from base_footprint to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-10] [INFO] [1797010815.789078804] [amcl]: initialPoseReceived
+[amcl-10] [INFO] [1797010815.789221552] [amcl]: Setting pose (1.000000): -16.500 0.000 0.000
+[pose_fusion-13] [INFO] [1797010815.790600857] [pose_fusion]: initial pose set to (-16.50, 0.00, 0.00)
+[initial_pose-23] [INFO] [1797010815.802502485] [initial_pose]: initial pose sent (1): x=-16.50 y=0.00 yaw=0.00 (2 subscriber(s))
+[planner_server-16] [INFO] [1797010815.924081708] [global_costmap.global_costmap]: Timed out waiting for transform from base_footprint to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1.120000 but the earliest data is at time 1.136000, when looking up transform from frame [base_footprint] to frame [map]
+[planner_server-16] [INFO] [1797010816.424149824] [global_costmap.global_costmap]: start
+[amcl-10] [INFO] [1797010816.788905352] [amcl]: initialPoseReceived
+[amcl-10] [INFO] [1797010816.788989186] [amcl]: Setting pose (2.000000): -16.500 0.000 0.000
+[initial_pose-23] [INFO] [1797010816.789491234] [initial_pose]: initial pose sent (2): x=-16.50 y=0.00 yaw=0.00 (2 subscriber(s))
+[pose_fusion-13] [INFO] [1797010816.790378954] [pose_fusion]: initial pose set to (-16.50, 0.00, 0.00)
+[planner_server-16] [INFO] [1797010817.474604875] [planner_server]: Activating plugin GridBased of type SmacPlanner2D
+[planner_server-16] [INFO] [1797010817.475054159] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1797010817.577205713] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-21] [INFO] [1797010817.577251089] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-17] [INFO] [1797010817.577455942] [behavior_server]: Activating
+[behavior_server-17] [INFO] [1797010817.577487537] [behavior_server]: Activating spin
+[behavior_server-17] [INFO] [1797010817.577498917] [behavior_server]: Activating backup
+[behavior_server-17] [INFO] [1797010817.577508171] [behavior_server]: Activating wait
+[behavior_server-17] [INFO] [1797010817.577519475] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1797010817.679208100] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-21] [INFO] [1797010817.679306858] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-18] [INFO] [1797010817.679491100] [bt_navigator]: Activating
+[bt_navigator-18] [INFO] [1797010817.697408157] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[amcl-10] [INFO] [1797010817.788977174] [amcl]: initialPoseReceived
+[amcl-10] [INFO] [1797010817.789056030] [amcl]: Setting pose (3.000000): -16.500 0.000 0.000
+[initial_pose-23] [INFO] [1797010817.789584017] [initial_pose]: initial pose sent (3): x=-16.50 y=0.00 yaw=0.00 (2 subscriber(s))
+[pose_fusion-13] [INFO] [1797010817.790774082] [pose_fusion]: initial pose set to (-16.50, 0.00, 0.00)
+[lifecycle_manager-21] [INFO] [1797010817.798960143] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-21] [INFO] [1797010817.799000776] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-19] [INFO] [1797010817.799240016] [waypoint_follower]: Activating
+[waypoint_follower-19] [INFO] [1797010817.799282195] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1797010817.901047933] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-21] [INFO] [1797010817.901098017] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-20] [INFO] [1797010817.901358999] [velocity_smoother]: Activating
+[velocity_smoother-20] [INFO] [1797010817.901428053] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1797010818.003190273] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-21] [INFO] [1797010818.003242456] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-21] [INFO] [1797010818.003253025] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[INFO] [initial_pose-23]: process has finished cleanly [pid 242]
+[cloud_self_filter-6] [INFO] [1797010824.886083435] [cloud_self_filter]: filter time per cloud: mean 2.96 ms over 200 clouds (last 0.63 ms)
+[aruco_detector-8] [INFO] [1797010824.953259242] [aruco_detector]: 66 images processed, 0 marker detections accepted in the last 10 s
+[route_manager-22] [INFO] [1797010826.468259298] [route_manager]: starting route 'end_to_end' (12 waypoints, loop=False)
+[route_manager-22] [INFO] [1797010826.469263321] [route_manager]: leg: waypoints 0..4 of 'end_to_end'
+[bt_navigator-18] [INFO] [1797010826.531535572] [bt_navigator]: Begin navigating from current location through 5 poses to (4.00, 0.00)
+[controller_server-14] [INFO] [1797010826.552799599] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [WARN] [1797010826.552856745] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-14] [INFO] [1797010826.553466274] [controller_server]: Optimizer reset
+[parameter_bridge-3] [INFO] [1797010826.601400157] [gz_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[controller_server-14] [INFO] [1797010827.652999935] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010828.653010029] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010829.653017055] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010830.753017546] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010831.753009230] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010832.753009576] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010833.853038978] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010834.853023835] [controller_server]: Passing new path to controller.
+[cloud_self_filter-6] [INFO] [1797010835.256111500] [cloud_self_filter]: filter time per cloud: mean 4.42 ms over 200 clouds (last 0.74 ms)
+[aruco_detector-8] [INFO] [1797010835.256467559] [aruco_detector]: 69 images processed, 17 marker detections accepted in the last 10 s
+[controller_server-14] [INFO] [1797010835.853031770] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010836.952974442] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010837.953024626] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010838.953029549] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010839.953007863] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010840.953023005] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010842.053003492] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010843.053037717] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010844.053006030] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010845.153021017] [controller_server]: Passing new path to controller.
+[cloud_self_filter-6] [INFO] [1797010845.703093320] [cloud_self_filter]: filter time per cloud: mean 5.11 ms over 200 clouds (last 3.59 ms)
+[aruco_detector-8] [INFO] [1797010845.707481369] [aruco_detector]: 75 images processed, 27 marker detections accepted in the last 10 s
+[controller_server-14] [INFO] [1797010846.153044929] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010847.153026077] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010848.253018859] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010849.253045053] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010850.253039881] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797010851.266461854] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010851.266636616] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010851.266682101] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010851.282118575] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[controller_server-14] [INFO] [1797010851.453111940] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010852.553037071] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010853.553010741] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010854.553004901] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010855.653008201] [controller_server]: Passing new path to controller.
+[cloud_self_filter-6] [INFO] [1797010856.179079144] [cloud_self_filter]: filter time per cloud: mean 5.90 ms over 200 clouds (last 0.82 ms)
+[aruco_detector-8] [INFO] [1797010856.179080722] [aruco_detector]: 75 images processed, 18 marker detections accepted in the last 10 s
+[controller_server-14] [INFO] [1797010856.653007904] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797010857.615353052] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010857.615448793] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010857.615473308] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010857.631829047] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010858.434685817] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.2563 Hz
+[controller_server-14] [INFO] [1797010858.453011880] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010859.553033332] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010860.553037963] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797010861.526047994] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010861.526110018] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010861.526122434] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010861.541973002] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010862.439167982] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.2077 Hz
+[controller_server-14] [INFO] [1797010862.453010655] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797010863.470509581] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010863.470652015] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010863.470688418] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010863.481996696] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010864.440444234] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.1013 Hz
+[controller_server-14] [INFO] [1797010864.553029895] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797010865.465203758] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010865.465246112] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010865.465254349] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010865.481806996] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010866.435031114] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.0638 Hz
+[controller_server-14] [INFO] [1797010866.453002035] [controller_server]: Passing new path to controller.
+[aruco_detector-8] [INFO] [1797010866.588254823] [aruco_detector]: 72 images processed, 18 marker detections accepted in the last 10 s
+[cloud_self_filter-6] [INFO] [1797010866.589116946] [cloud_self_filter]: filter time per cloud: mean 6.51 ms over 200 clouds (last 2.43 ms)
+[planner_server-16] [WARN] [1797010867.461980812] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010867.462124755] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010867.462164030] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010867.482028191] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010868.439105334] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010868.439202130] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010868.439223708] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1797010868.453035812] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-14] [INFO] [1797010868.453181308] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-14] [INFO] [1797010868.453662178] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-16] [INFO] [1797010868.454641203] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010869.428019551] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.1364 Hz
+[controller_server-14] [INFO] [1797010869.442793866] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [INFO] [1797010870.543057493] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010871.543092576] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010872.543042097] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010873.643040579] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797010874.589583341] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010874.589786669] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010874.589853938] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010874.612037190] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010875.438479311] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.3369 Hz
+[controller_server-14] [INFO] [1797010875.543045906] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797010876.478543810] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010876.478707410] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010876.478751047] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010876.494535014] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[cloud_self_filter-6] [INFO] [1797010877.280011581] [cloud_self_filter]: filter time per cloud: mean 9.34 ms over 200 clouds (last 2.60 ms)
+[aruco_detector-8] [INFO] [1797010877.280663111] [aruco_detector]: 74 images processed, 0 marker detections accepted in the last 10 s
+[planner_server-16] [WARN] [1797010877.440878266] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.1211 Hz
+[controller_server-14] [INFO] [1797010877.543040254] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010878.543049993] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010879.543034953] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010880.643029869] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010881.643033185] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797010882.610409117] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010882.610644612] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010882.610708111] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010882.622290570] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010883.448076200] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.3889 Hz
+[controller_server-14] [INFO] [1797010883.543044885] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797010884.485066575] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010884.485206776] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010884.485246360] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010884.502376350] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010885.437810154] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.1521 Hz
+[controller_server-14] [INFO] [1797010885.543067731] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010886.543028029] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797010887.509378826] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010887.509613754] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010887.509681882] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010887.522049992] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[aruco_detector-8] [INFO] [1797010888.000318585] [aruco_detector]: 71 images processed, 10 marker detections accepted in the last 10 s
+[cloud_self_filter-6] [INFO] [1797010888.000497017] [cloud_self_filter]: filter time per cloud: mean 8.93 ms over 200 clouds (last 0.79 ms)
+[planner_server-16] [WARN] [1797010888.436202819] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010888.436250509] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010888.436261205] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797010888.471993259] [bt_navigator_navigate_through_poses_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-18] [WARN] [1797010888.472677526] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[behavior_server-17] [INFO] [1797010888.472694423] [behavior_server]: Running spin
+[behavior_server-17] [INFO] [1797010888.472799575] [behavior_server]: Turning 1.57 for spin behavior.
+[controller_server-14] [INFO] [1797010888.543090609] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-14] [INFO] [1797010888.543151600] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-17] [WARN] [1797010888.773007496] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-17] [WARN] [1797010888.773032925] [behavior_server]: spin failed
+[behavior_server-17] [WARN] [1797010888.773041582] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1797010888.800689164] [behavior_server]: Running wait
+[behavior_server-17] [INFO] [1797010894.000917325] [behavior_server]: wait completed successfully
+[planner_server-16] [WARN] [1797010894.030275869] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010894.030402644] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010894.030468496] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010894.043878290] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010894.435864716] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.5510 Hz
+[controller_server-14] [INFO] [1797010894.453331711] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [INFO] [1797010894.453548499] [controller_server]: Optimizer reset
+[planner_server-16] [WARN] [1797010895.466665704] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010895.466746799] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010895.466762896] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010895.482946866] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010896.435539371] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.0684 Hz
+[controller_server-14] [INFO] [1797010896.453446958] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797010897.465826374] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010897.465911386] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010897.465925930] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010897.482949758] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[cloud_self_filter-6] [INFO] [1797010898.248943226] [cloud_self_filter]: filter time per cloud: mean 4.13 ms over 200 clouds (last 0.59 ms)
+[aruco_detector-8] [INFO] [1797010898.249195475] [aruco_detector]: 64 images processed, 47 marker detections accepted in the last 10 s
+[planner_server-16] [WARN] [1797010898.434694029] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.0504 Hz
+[controller_server-14] [INFO] [1797010898.453445597] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797010899.458024779] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010899.458110606] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010899.458135762] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010899.472946499] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010900.435204827] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.1161 Hz
+[controller_server-14] [INFO] [1797010900.553472664] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010901.554458650] [controller_server]: Passing new path to controller.
+[bt_navigator-18] [WARN] [1797010901.813619812] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-14] [INFO] [1797010902.553467989] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010903.554033985] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010904.653465612] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010905.653464405] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010906.653473341] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010907.753461541] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010908.755267946] [controller_server]: Passing new path to controller.
+[cloud_self_filter-6] [INFO] [1797010909.276303252] [cloud_self_filter]: filter time per cloud: mean 5.55 ms over 200 clouds (last 4.56 ms)
+[aruco_detector-8] [INFO] [1797010909.289664695] [aruco_detector]: 41 images processed, 5 marker detections accepted in the last 10 s
+[planner_server-16] [WARN] [1797010909.707021694] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010909.707073050] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010909.707084933] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010909.722885011] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010910.435239715] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.4045 Hz
+[controller_server-14] [INFO] [1797010910.453447448] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797010911.455832332] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010911.455883505] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010911.455892287] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010911.472943688] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010912.435347946] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.0549 Hz
+[controller_server-14] [INFO] [1797010912.453447200] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797010913.468744321] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010913.468845650] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010913.468867640] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010913.483003148] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010914.441045785] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010914.441141444] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010914.441164677] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1797010914.453464251] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-14] [INFO] [1797010914.453532456] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-17] [INFO] [1797010914.454160999] [behavior_server]: Running backup
+[behavior_server-17] [INFO] [1797010914.454317786] [behavior_server]: DriveOnHeading: no acceleration or deceleration limits set
+[bt_navigator-18] [WARN] [1797010917.477599229] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-18] [WARN] [1797010917.583091734] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[aruco_detector-8] [INFO] [1797010919.824842087] [aruco_detector]: 52 images processed, 0 marker detections accepted in the last 10 s
+[cloud_self_filter-6] [INFO] [1797010919.826370621] [cloud_self_filter]: filter time per cloud: mean 5.23 ms over 200 clouds (last 1.36 ms)
+[behavior_server-17] [INFO] [1797010921.154853753] [behavior_server]: backup completed successfully
+[planner_server-16] [WARN] [1797010921.188451964] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010921.188549202] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010921.188574081] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010921.202968234] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010921.434825859] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 4.9020 Hz
+[controller_server-14] [INFO] [1797010921.453313217] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [INFO] [1797010921.453574079] [controller_server]: Optimizer reset
+[controller_server-14] [INFO] [1797010922.553468559] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797010923.495772338] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010923.495832048] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010923.495845051] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010923.512903896] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010924.435245310] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.0917 Hz
+[controller_server-14] [INFO] [1797010924.453444454] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797010925.470812560] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010925.471021372] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010925.471081006] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010925.483000978] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010926.435372234] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.0823 Hz
+[controller_server-14] [INFO] [1797010926.553509388] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797010927.466014547] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010927.466062428] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010927.466072179] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010927.482867840] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010928.434363138] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.1062 Hz
+[controller_server-14] [INFO] [1797010928.453441533] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797010929.461777644] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010929.461899109] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010929.461929496] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010929.472991642] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[cloud_self_filter-6] [INFO] [1797010930.353577929] [cloud_self_filter]: filter time per cloud: mean 5.05 ms over 200 clouds (last 0.82 ms)
+[aruco_detector-8] [INFO] [1797010930.353803242] [aruco_detector]: 66 images processed, 13 marker detections accepted in the last 10 s
+[planner_server-16] [WARN] [1797010930.437103022] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010930.437169189] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010930.437182248] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1797010930.453464416] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-14] [INFO] [1797010930.453552992] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-14] [INFO] [1797010930.453875298] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-16] [INFO] [1797010930.454191272] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010931.436242403] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.0331 Hz
+[controller_server-14] [INFO] [1797010931.453568632] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [INFO] [1797010931.453873815] [controller_server]: Optimizer reset
+[planner_server-16] [WARN] [1797010932.465655999] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010932.465725738] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010932.465739875] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010932.482930358] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010933.435095012] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.0593 Hz
+[controller_server-14] [INFO] [1797010933.453743565] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797010934.456003915] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010934.456063923] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010934.456073707] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010934.472973839] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010935.434889178] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.0549 Hz
+[controller_server-14] [INFO] [1797010935.453737442] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010936.553730621] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797010937.495886228] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010937.495946878] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010937.495959695] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010937.513002323] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010938.437083651] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010938.437146628] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010938.437159223] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1797010938.453725994] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-14] [INFO] [1797010938.453768331] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-17] [INFO] [1797010938.454273454] [behavior_server]: Running spin
+[behavior_server-17] [INFO] [1797010938.454348524] [behavior_server]: Turning 1.57 for spin behavior.
+[cloud_self_filter-6] [INFO] [1797010940.505052182] [cloud_self_filter]: filter time per cloud: mean 4.05 ms over 200 clouds (last 0.57 ms)
+[aruco_detector-8] [INFO] [1797010940.505311597] [aruco_detector]: 73 images processed, 17 marker detections accepted in the last 10 s
+[behavior_server-17] [INFO] [1797010941.154696423] [behavior_server]: spin completed successfully
+[planner_server-16] [WARN] [1797010941.186686251] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010941.186741058] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010941.186752576] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010941.203095831] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010941.437601421] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010941.437670974] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010941.437684266] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1797010941.453062426] [behavior_server]: Running wait
+[behavior_server-17] [INFO] [1797010946.853999266] [behavior_server]: wait completed successfully
+[planner_server-16] [WARN] [1797010946.888187604] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010946.888263503] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010946.888282477] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010946.903029662] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010947.437724949] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010947.437872940] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010947.437909591] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[bt_navigator-18] [WARN] [1797010947.462760078] [bt_navigator]: [navigate_through_poses] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797010947.462877770] [bt_navigator]: Goal failed
+[route_manager-22] [WARN] [1797010947.463601241] [route_manager]: leg ended with status 6
+[route_manager-22] [WARN] [1797010947.463908549] [route_manager]: retrying from waypoint 'mid'
+[route_manager-22] [INFO] [1797010947.464456136] [route_manager]: leg: waypoints 3..6 of 'end_to_end'
+[bt_navigator-18] [INFO] [1797010948.034029587] [bt_navigator]: Begin navigating from current location through 4 poses to (18.00, 0.00)
+[planner_server-16] [WARN] [1797010948.041036245] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010948.042085219] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010948.042113080] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010948.054375613] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010948.429056234] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010948.429125858] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010948.429138341] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1797010948.444498692] [behavior_server]: Running backup
+[aruco_detector-8] [INFO] [1797010950.974599474] [aruco_detector]: 71 images processed, 63 marker detections accepted in the last 10 s
+[cloud_self_filter-6] [INFO] [1797010950.974761565] [cloud_self_filter]: filter time per cloud: mean 4.60 ms over 200 clouds (last 0.74 ms)
+[behavior_server-17] [INFO] [1797010954.444884538] [behavior_server]: backup completed successfully
+[planner_server-16] [WARN] [1797010954.489543458] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010954.489718930] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010954.489761431] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010954.504594201] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010955.428083665] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.1682 Hz
+[controller_server-14] [INFO] [1797010955.445063685] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [INFO] [1797010955.445354493] [controller_server]: Optimizer reset
+[planner_server-16] [WARN] [1797010956.468093559] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010956.468226195] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010956.468257995] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010956.484785464] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010957.451357405] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010957.451548386] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010957.451594100] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797010957.486296763] [bt_navigator_navigate_through_poses_rclcpp_node]: Failed to get result for follow_path in node halt!
+[controller_server-14] [INFO] [1797010957.486858771] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-16] [INFO] [1797010957.487792632] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-18] [WARN] [1797010957.489478346] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-14] [INFO] [1797010957.545253010] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-14] [INFO] [1797010957.545367112] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[planner_server-16] [WARN] [1797010958.432703648] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010958.432786375] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010958.432804292] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010958.449706356] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010959.433475767] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010959.433572003] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010959.433594340] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1797010959.449875842] [behavior_server]: Running spin
+[behavior_server-17] [INFO] [1797010959.449990706] [behavior_server]: Turning 1.57 for spin behavior.
+[behavior_server-17] [WARN] [1797010960.450167738] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-17] [WARN] [1797010960.450202703] [behavior_server]: spin failed
+[behavior_server-17] [WARN] [1797010960.450216299] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1797010960.479855753] [behavior_server]: Running wait
+[aruco_detector-8] [INFO] [1797010961.427450870] [aruco_detector]: 72 images processed, 58 marker detections accepted in the last 10 s
+[cloud_self_filter-6] [INFO] [1797010961.427541264] [cloud_self_filter]: filter time per cloud: mean 4.62 ms over 200 clouds (last 0.61 ms)
+[behavior_server-17] [INFO] [1797010965.680022289] [behavior_server]: wait completed successfully
+[planner_server-16] [WARN] [1797010965.712742481] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010965.712806192] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010965.712820157] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010965.729740725] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010966.437372616] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.5625 Hz
+[controller_server-14] [INFO] [1797010966.452028014] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [INFO] [1797010966.452836078] [controller_server]: Optimizer reset
+[planner_server-16] [WARN] [1797010967.477237144] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010967.477417220] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010967.477498864] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010967.489965576] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010968.434634146] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010968.434689046] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010968.434701655] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1797010968.452381676] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-14] [INFO] [1797010968.452423741] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-17] [INFO] [1797010968.453414725] [behavior_server]: Running backup
+[aruco_detector-8] [INFO] [1797010971.911348221] [aruco_detector]: 72 images processed, 30 marker detections accepted in the last 10 s
+[cloud_self_filter-6] [INFO] [1797010971.911882775] [cloud_self_filter]: filter time per cloud: mean 6.02 ms over 200 clouds (last 1.02 ms)
+[behavior_server-17] [INFO] [1797010975.253894779] [behavior_server]: backup completed successfully
+[planner_server-16] [WARN] [1797010975.294215629] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010975.294467000] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010975.294547404] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010975.310144557] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010975.445419597] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010975.445586948] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010975.445645842] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1797010975.460106917] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-16] [INFO] [1797010975.460978441] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010976.443883108] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.1364 Hz
+[controller_server-14] [INFO] [1797010976.462685514] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [INFO] [1797010976.463231805] [controller_server]: Optimizer reset
+[planner_server-16] [WARN] [1797010977.487499582] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010977.487749597] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010977.487829795] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010977.500005152] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010978.435084179] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.1364 Hz
+[controller_server-14] [INFO] [1797010978.463014607] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797010979.475792155] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010979.586501745] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010979.586621290] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010979.600064307] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010980.442338002] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.2953 Hz
+[controller_server-14] [INFO] [1797010980.463107314] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797010981.486040797] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010981.486204380] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010981.486243449] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010981.499974054] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010982.440129396] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.1737 Hz
+[controller_server-14] [INFO] [1797010982.463024212] [controller_server]: Passing new path to controller.
+[cloud_self_filter-6] [INFO] [1797010982.868450316] [cloud_self_filter]: filter time per cloud: mean 12.01 ms over 200 clouds (last 2.86 ms)
+[aruco_detector-8] [INFO] [1797010982.869997876] [aruco_detector]: 75 images processed, 0 marker detections accepted in the last 10 s
+[planner_server-16] [WARN] [1797010983.485181734] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010983.485333006] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010983.485374855] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010983.499916797] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010984.434253093] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.2195 Hz
+[controller_server-14] [INFO] [1797010984.463019715] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797010985.475756396] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010985.475976578] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010985.476045348] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010985.489962421] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010986.440132742] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.1848 Hz
+[controller_server-14] [INFO] [1797010986.463019770] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797010987.563128250] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797010988.507600883] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010988.507810860] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010988.507881380] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010988.519957905] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010989.433698105] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.1682 Hz
+[controller_server-14] [INFO] [1797010989.463024944] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797010990.475375298] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010990.475584174] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010990.475641816] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010990.490052817] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010991.438793530] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.0917 Hz
+[controller_server-14] [INFO] [1797010991.463013163] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797010992.485041765] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010992.485238563] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010992.485279703] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010992.499994519] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010993.434339975] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.1737 Hz
+[controller_server-14] [INFO] [1797010993.463033140] [controller_server]: Passing new path to controller.
+[cloud_self_filter-6] [INFO] [1797010993.585016236] [cloud_self_filter]: filter time per cloud: mean 10.99 ms over 200 clouds (last 1.62 ms)
+[aruco_detector-8] [INFO] [1797010993.585719070] [aruco_detector]: 72 images processed, 11 marker detections accepted in the last 10 s
+[planner_server-16] [WARN] [1797010994.464970468] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010994.465105738] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010994.465140890] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010994.479956482] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010995.433376364] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.1062 Hz
+[controller_server-14] [INFO] [1797010995.463044599] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797010996.462443308] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010996.462483094] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010996.462491123] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797010996.479696678] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797010997.458701712] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797010997.458878370] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797010997.458921770] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1797010997.463086575] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-14] [INFO] [1797010997.463198161] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-17] [INFO] [1797010997.464498774] [behavior_server]: Running spin
+[behavior_server-17] [INFO] [1797010997.464747629] [behavior_server]: Turning 1.57 for spin behavior.
+[behavior_server-17] [INFO] [1797011000.465054092] [behavior_server]: spin completed successfully
+[planner_server-16] [WARN] [1797011000.494565338] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011000.494714504] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797011000.494753552] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011000.509872449] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011001.435702143] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011001.435858254] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 0.00)
+[planner_server-16] [WARN] [1797011001.435897615] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[bt_navigator-18] [WARN] [1797011001.459615851] [bt_navigator]: [navigate_through_poses] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797011001.460055396] [bt_navigator]: Goal failed
+[route_manager-22] [WARN] [1797011001.465009765] [route_manager]: leg ended with status 6
+[route_manager-22] [ERROR] [1797011001.466351269] [route_manager]: skipping waypoint 'mid' after a second failure
+[route_manager-22] [INFO] [1797011001.469082023] [route_manager]: leg: waypoints 4..6 of 'end_to_end'
+[bt_navigator-18] [INFO] [1797011001.470394716] [bt_navigator]: Begin navigating from current location through 3 poses to (18.00, 0.00)
+[planner_server-16] [WARN] [1797011001.477002068] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011001.477167529] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011001.477223389] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011001.491116033] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011002.444120506] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.1468 Hz
+[controller_server-14] [INFO] [1797011002.463995625] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [INFO] [1797011002.464569909] [controller_server]: Optimizer reset
+[planner_server-16] [WARN] [1797011003.484962339] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011003.485120963] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011003.485177365] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011003.501245478] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[cloud_self_filter-6] [INFO] [1797011004.311614649] [cloud_self_filter]: filter time per cloud: mean 9.40 ms over 200 clouds (last 1.87 ms)
+[aruco_detector-8] [INFO] [1797011004.312486148] [aruco_detector]: 74 images processed, 11 marker detections accepted in the last 10 s
+[planner_server-16] [WARN] [1797011004.443392685] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.1737 Hz
+[controller_server-14] [INFO] [1797011004.464323286] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797011005.481868452] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011005.481979787] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011005.482004581] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011005.500868567] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011006.437047761] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.1416 Hz
+[controller_server-14] [INFO] [1797011006.464322198] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797011007.476348448] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011007.476529934] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011007.476573888] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011007.491198502] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011008.438746699] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.1416 Hz
+[controller_server-14] [INFO] [1797011008.464317665] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797011009.467450125] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011009.467615941] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011009.467656550] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011009.481142896] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011010.440717208] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.1211 Hz
+[controller_server-14] [INFO] [1797011010.464323191] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797011011.485801931] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011011.485952863] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011011.485993367] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011011.501118408] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011012.441078179] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.0823 Hz
+[controller_server-14] [INFO] [1797011012.464313181] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797011013.564293007] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797011014.502179407] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011014.502237476] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011014.502253832] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011014.520918271] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[aruco_detector-8] [INFO] [1797011014.977745708] [aruco_detector]: 75 images processed, 36 marker detections accepted in the last 10 s
+[cloud_self_filter-6] [INFO] [1797011014.977753468] [cloud_self_filter]: filter time per cloud: mean 10.68 ms over 200 clouds (last 0.61 ms)
+[planner_server-16] [WARN] [1797011015.436209941] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011015.436300738] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011015.436323913] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1797011015.464309141] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-14] [INFO] [1797011015.464380486] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-17] [INFO] [1797011015.468926101] [behavior_server]: Running wait
+[bt_navigator-18] [WARN] [1797011015.469038021] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[behavior_server-17] [INFO] [1797011020.769182081] [behavior_server]: wait completed successfully
+[planner_server-16] [WARN] [1797011020.799318317] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011020.799497219] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011020.799549365] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011020.811245298] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011021.439162246] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.7857 Hz
+[controller_server-14] [INFO] [1797011021.443341258] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [INFO] [1797011021.444033376] [controller_server]: Optimizer reset
+[planner_server-16] [WARN] [1797011022.466144812] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011022.466320850] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011022.466370467] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011022.481424418] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011023.444694726] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.1521 Hz
+[controller_server-14] [INFO] [1797011023.543681436] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797011024.484328545] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011024.484504646] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011024.484547333] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011024.501110376] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011025.447444405] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011025.447619047] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011025.447662104] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797011025.481838693] [bt_navigator_navigate_through_poses_rclcpp_node]: Failed to get result for follow_path in node halt!
+[behavior_server-17] [INFO] [1797011025.482632734] [behavior_server]: Running backup
+[bt_navigator-18] [WARN] [1797011025.482993453] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-14] [INFO] [1797011025.543685523] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-14] [INFO] [1797011025.543837817] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[aruco_detector-8] [INFO] [1797011025.722149274] [aruco_detector]: 74 images processed, 0 marker detections accepted in the last 10 s
+[cloud_self_filter-6] [INFO] [1797011025.724066244] [cloud_self_filter]: filter time per cloud: mean 10.14 ms over 200 clouds (last 2.79 ms)
+[behavior_server-17] [INFO] [1797011032.883177408] [behavior_server]: backup completed successfully
+[planner_server-16] [WARN] [1797011032.920470414] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011032.920647944] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011032.920688509] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011032.933494666] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011033.449363957] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011033.449565077] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011033.449621458] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1797011033.463625457] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-16] [INFO] [1797011033.464478709] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011034.455896290] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011034.456109725] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011034.456169483] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011034.473592348] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011035.452347100] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011035.452579506] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011035.452650414] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1797011035.454221495] [behavior_server]: Running spin
+[behavior_server-17] [INFO] [1797011035.454464303] [behavior_server]: Turning 1.57 for spin behavior.
+[aruco_detector-8] [INFO] [1797011036.674932196] [aruco_detector]: 75 images processed, 0 marker detections accepted in the last 10 s
+[cloud_self_filter-6] [INFO] [1797011036.675636585] [cloud_self_filter]: filter time per cloud: mean 14.09 ms over 200 clouds (last 3.45 ms)
+[behavior_server-17] [INFO] [1797011037.754783760] [behavior_server]: spin completed successfully
+[planner_server-16] [WARN] [1797011037.799330691] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011037.799514905] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011037.799570416] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011037.813418309] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011038.450873284] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011038.451085759] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011038.451152628] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1797011038.464048004] [behavior_server]: Running wait
+[behavior_server-17] [INFO] [1797011043.964471329] [behavior_server]: wait completed successfully
+[planner_server-16] [WARN] [1797011044.010595631] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011044.010786619] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011044.010830882] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011044.023530362] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011044.444839556] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.6596 Hz
+[controller_server-14] [INFO] [1797011044.466291179] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [INFO] [1797011044.467020569] [controller_server]: Optimizer reset
+[planner_server-16] [WARN] [1797011045.488786911] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011045.488976040] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011045.489020136] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011045.503457695] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011046.452583280] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011046.452772251] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011046.452813926] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1797011046.466646628] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-14] [INFO] [1797011046.466740501] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-17] [INFO] [1797011046.467537789] [behavior_server]: Running backup
+[bt_navigator-18] [WARN] [1797011046.467670652] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[aruco_detector-8] [INFO] [1797011047.652811093] [aruco_detector]: 76 images processed, 15 marker detections accepted in the last 10 s
+[cloud_self_filter-6] [INFO] [1797011047.654154789] [cloud_self_filter]: filter time per cloud: mean 9.52 ms over 200 clouds (last 3.38 ms)
+[behavior_server-17] [INFO] [1797011053.667971972] [behavior_server]: backup completed successfully
+[planner_server-16] [WARN] [1797011053.708750031] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011053.708947907] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011053.709012374] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011053.723532142] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011054.450083072] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011054.450256263] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011054.450312436] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[bt_navigator-18] [WARN] [1797011054.473137586] [bt_navigator]: [navigate_through_poses] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797011054.473607078] [bt_navigator]: Goal failed
+[route_manager-22] [WARN] [1797011054.479847041] [route_manager]: leg ended with status 6
+[route_manager-22] [WARN] [1797011054.481922089] [route_manager]: retrying from waypoint 'e4'
+[route_manager-22] [INFO] [1797011054.483871356] [route_manager]: leg: waypoints 4..6 of 'end_to_end'
+[bt_navigator-18] [INFO] [1797011054.485039531] [bt_navigator]: Begin navigating from current location through 3 poses to (18.00, 0.00)
+[planner_server-16] [WARN] [1797011054.505276028] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011054.505476119] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011054.505546042] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011054.525733620] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011055.447597679] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.1905 Hz
+[controller_server-14] [INFO] [1797011055.468587979] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [INFO] [1797011055.469132379] [controller_server]: Optimizer reset
+[controller_server-14] [INFO] [1797011056.568875362] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797011057.534798654] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011057.534977282] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011057.535051349] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011057.555730760] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011058.448131376] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011058.448271160] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011058.448305767] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1797011058.468884832] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-14] [INFO] [1797011058.468994191] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-14] [INFO] [1797011058.469672391] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-16] [INFO] [1797011058.470594089] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[aruco_detector-8] [INFO] [1797011058.618299982] [aruco_detector]: 75 images processed, 46 marker detections accepted in the last 10 s
+[cloud_self_filter-6] [INFO] [1797011058.618547591] [cloud_self_filter]: filter time per cloud: mean 11.82 ms over 200 clouds (last 3.32 ms)
+[planner_server-16] [WARN] [1797011059.441179499] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.1682 Hz
+[controller_server-14] [INFO] [1797011059.458589737] [controller_server]: Received a goal, begin computing control effort.
+[planner_server-16] [WARN] [1797011060.472488685] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011060.472657879] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011060.472723321] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011060.485737520] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011061.446220084] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.1737 Hz
+[controller_server-14] [INFO] [1797011061.558893544] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797011062.481530168] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011062.481714849] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011062.481778759] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011062.496393435] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011063.446701334] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.1792 Hz
+[controller_server-14] [INFO] [1797011063.558892387] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797011064.492447851] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011064.492670624] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011064.492743653] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011064.505621100] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011065.453029754] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011065.453216388] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011065.453257742] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797011065.486662562] [bt_navigator_navigate_through_poses_rclcpp_node]: Failed to get result for follow_path in node halt!
+[controller_server-14] [INFO] [1797011065.558959915] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-14] [INFO] [1797011065.559087000] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-17] [INFO] [1797011065.601188299] [behavior_server]: Running spin
+[behavior_server-17] [INFO] [1797011065.601492929] [behavior_server]: Turning 1.57 for spin behavior.
+[bt_navigator-18] [WARN] [1797011065.601843091] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[behavior_server-17] [INFO] [1797011068.401707026] [behavior_server]: spin completed successfully
+[planner_server-16] [WARN] [1797011068.426278912] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011068.426353702] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011068.426372417] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011068.442052170] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011069.439802629] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.0331 Hz
+[controller_server-14] [INFO] [1797011069.454651386] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [INFO] [1797011069.455166470] [controller_server]: Optimizer reset
+[cloud_self_filter-6] [INFO] [1797011069.529169106] [cloud_self_filter]: filter time per cloud: mean 12.05 ms over 200 clouds (last 2.56 ms)
+[aruco_detector-8] [INFO] [1797011069.529676126] [aruco_detector]: 74 images processed, 11 marker detections accepted in the last 10 s
+[planner_server-16] [WARN] [1797011070.466165109] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011070.466223538] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011070.466240017] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011070.482039668] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011071.435291467] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011071.435338258] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011071.435349719] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1797011071.454970092] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-14] [INFO] [1797011071.455017818] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-17] [INFO] [1797011071.455346203] [behavior_server]: Running wait
+[behavior_server-17] [INFO] [1797011076.855697497] [behavior_server]: wait completed successfully
+[planner_server-16] [WARN] [1797011076.888824938] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011076.889027325] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011076.889082771] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011076.902354314] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011077.438549127] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011077.438693089] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011077.438732706] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1797011077.452842840] [behavior_server]: Running backup
+[cloud_self_filter-6] [INFO] [1797011080.049315362] [cloud_self_filter]: filter time per cloud: mean 7.24 ms over 200 clouds (last 0.60 ms)
+[aruco_detector-8] [INFO] [1797011080.049394875] [aruco_detector]: 75 images processed, 0 marker detections accepted in the last 10 s
+[behavior_server-17] [INFO] [1797011083.453231068] [behavior_server]: backup completed successfully
+[planner_server-16] [WARN] [1797011083.483660477] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011083.483706036] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011083.483714487] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011083.502035675] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011084.434450347] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.1962 Hz
+[controller_server-14] [INFO] [1797011084.452779145] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [INFO] [1797011084.453010265] [controller_server]: Optimizer reset
+[planner_server-16] [WARN] [1797011085.477555488] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011085.477746849] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011085.477790232] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011085.492485420] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011086.429100230] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011086.429150524] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011086.429160858] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1797011086.452962358] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-14] [INFO] [1797011086.453065216] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-14] [INFO] [1797011086.453479463] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-16] [INFO] [1797011086.453709142] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-18] [WARN] [1797011086.454070798] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-16] [WARN] [1797011087.437909689] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011087.437969129] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011087.437981254] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011087.452114375] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011088.447226334] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011088.447416875] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011088.447501289] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1797011088.462886600] [behavior_server]: Running spin
+[behavior_server-17] [INFO] [1797011088.463102492] [behavior_server]: Turning 1.57 for spin behavior.
+[cloud_self_filter-6] [INFO] [1797011090.652327839] [cloud_self_filter]: filter time per cloud: mean 7.56 ms over 200 clouds (last 1.26 ms)
+[aruco_detector-8] [INFO] [1797011090.653691005] [aruco_detector]: 68 images processed, 12 marker detections accepted in the last 10 s
+[behavior_server-17] [INFO] [1797011090.763562187] [behavior_server]: spin completed successfully
+[planner_server-16] [WARN] [1797011090.799000528] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011090.799213227] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011090.799272337] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011090.812394019] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011091.438053374] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.7986 Hz
+[controller_server-14] [INFO] [1797011091.456471975] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [INFO] [1797011091.457044402] [controller_server]: Optimizer reset
+[controller_server-14] [INFO] [1797011092.556808907] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797011093.508563187] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011093.508733993] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011093.508775220] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011093.522342543] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011094.436866827] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.1962 Hz
+[controller_server-14] [INFO] [1797011094.456781301] [controller_server]: Passing new path to controller.
+[planner_server-16] [WARN] [1797011095.468319907] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011095.468392085] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011095.468414529] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011095.482128081] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011096.439774181] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011096.439864027] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.00, 0.00)
+[planner_server-16] [WARN] [1797011096.439886644] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1797011096.456791568] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-14] [INFO] [1797011096.456838375] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-18] [WARN] [1797011096.461906523] [bt_navigator]: [navigate_through_poses] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797011096.461974954] [bt_navigator]: Goal failed
+[route_manager-22] [WARN] [1797011096.462971926] [route_manager]: leg ended with status 6
+[route_manager-22] [ERROR] [1797011096.463489922] [route_manager]: skipping waypoint 'e4' after a second failure
+[route_manager-22] [INFO] [1797011096.464107811] [route_manager]: leg: waypoints 5..6 of 'end_to_end'
+[bt_navigator-18] [INFO] [1797011096.464500597] [bt_navigator]: Begin navigating from current location through 2 poses to (18.00, 0.00)
+[planner_server-16] [WARN] [1797011096.468016819] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011096.468053459] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (10.00, 0.00)
+[planner_server-16] [WARN] [1797011096.468062131] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011096.484720263] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011097.450346707] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011097.450535708] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (10.00, 0.00)
+[planner_server-16] [WARN] [1797011097.450583127] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1797011097.465529444] [behavior_server]: Running wait
+[aruco_detector-8] [INFO] [1797011101.381981176] [aruco_detector]: 73 images processed, 38 marker detections accepted in the last 10 s
+[cloud_self_filter-6] [INFO] [1797011101.382506567] [cloud_self_filter]: filter time per cloud: mean 8.63 ms over 200 clouds (last 2.98 ms)
+[behavior_server-17] [INFO] [1797011102.965989931] [behavior_server]: wait completed successfully
+[planner_server-16] [WARN] [1797011103.001152142] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011103.001306084] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (10.00, 0.00)
+[planner_server-16] [WARN] [1797011103.001346325] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011103.016075038] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011103.447328225] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011103.448142036] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (10.00, 0.00)
+[planner_server-16] [WARN] [1797011103.448214817] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1797011103.465555190] [behavior_server]: Running backup
+[behavior_server-17] [INFO] [1797011109.966014610] [behavior_server]: backup completed successfully
+[planner_server-16] [WARN] [1797011109.996225345] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011109.996275486] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (10.00, 0.00)
+[planner_server-16] [WARN] [1797011109.996286312] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011110.014750410] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011110.450484110] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011110.450652567] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (10.00, 0.00)
+[planner_server-16] [WARN] [1797011110.450710818] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1797011110.465093045] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-16] [INFO] [1797011110.465866189] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011111.429866953] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011111.429937228] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (10.00, 0.00)
+[planner_server-16] [WARN] [1797011111.429961683] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011111.445154964] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[cloud_self_filter-6] [INFO] [1797011112.270787104] [cloud_self_filter]: filter time per cloud: mean 9.52 ms over 200 clouds (last 1.02 ms)
+[aruco_detector-8] [INFO] [1797011112.270871064] [aruco_detector]: 66 images processed, 66 marker detections accepted in the last 10 s
+[planner_server-16] [WARN] [1797011112.429486384] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011112.429540438] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (10.00, 0.00)
+[planner_server-16] [WARN] [1797011112.429553010] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1797011112.444961879] [behavior_server]: Running spin
+[behavior_server-17] [INFO] [1797011112.445048938] [behavior_server]: Turning 1.57 for spin behavior.
+[behavior_server-17] [INFO] [1797011114.645260781] [behavior_server]: spin completed successfully
+[planner_server-16] [WARN] [1797011114.681705256] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011114.681884112] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (10.00, 0.00)
+[planner_server-16] [WARN] [1797011114.681949539] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011114.695140780] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011115.450407805] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.4881 Hz
+[controller_server-14] [INFO] [1797011115.468140801] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [INFO] [1797011115.468620190] [controller_server]: Optimizer reset
+[planner_server-16] [WARN] [1797011116.482942430] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011116.483149767] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (10.00, 0.00)
+[planner_server-16] [WARN] [1797011116.483213959] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011116.505110213] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011117.441482411] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011117.441640012] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (10.00, 0.00)
+[planner_server-16] [WARN] [1797011117.441685351] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1797011117.468473786] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-14] [INFO] [1797011117.468614811] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-17] [INFO] [1797011117.470000665] [behavior_server]: Running wait
+[bt_navigator-18] [WARN] [1797011117.470392127] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[behavior_server-17] [INFO] [1797011123.070559279] [behavior_server]: wait completed successfully
+[planner_server-16] [WARN] [1797011123.097085248] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011123.097146351] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (10.00, 0.00)
+[planner_server-16] [WARN] [1797011123.097162125] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011123.114778105] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[cloud_self_filter-6] [INFO] [1797011123.218819695] [cloud_self_filter]: filter time per cloud: mean 9.53 ms over 200 clouds (last 1.16 ms)
+[aruco_detector-8] [INFO] [1797011123.220012058] [aruco_detector]: 70 images processed, 2 marker detections accepted in the last 10 s
+[planner_server-16] [WARN] [1797011123.441302718] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 3.2468 Hz
+[controller_server-14] [INFO] [1797011123.455539389] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [INFO] [1797011123.455786343] [controller_server]: Optimizer reset
+[planner_server-16] [WARN] [1797011124.465988208] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011124.466035060] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (10.00, 0.00)
+[planner_server-16] [WARN] [1797011124.466049695] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011124.484777124] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011125.439725687] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011125.439885328] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (10.00, 0.00)
+[planner_server-16] [WARN] [1797011125.439929582] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1797011125.455723312] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-14] [INFO] [1797011125.455842691] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-17] [INFO] [1797011125.457368526] [behavior_server]: Running backup
+[behavior_server-17] [INFO] [1797011132.257788329] [behavior_server]: backup completed successfully
+[planner_server-16] [WARN] [1797011132.286373789] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011132.286432986] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (10.00, 0.00)
+[planner_server-16] [WARN] [1797011132.286451512] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011132.304748679] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011132.440314849] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011132.440525296] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (10.00, 0.00)
+[planner_server-16] [WARN] [1797011132.440585133] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[bt_navigator-18] [WARN] [1797011132.464681704] [bt_navigator]: [navigate_through_poses] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797011132.465104354] [bt_navigator]: Goal failed
+[route_manager-22] [WARN] [1797011132.468877722] [route_manager]: leg ended with status 6
+[route_manager-22] [WARN] [1797011132.470910840] [route_manager]: retrying from waypoint 'e10'
+[route_manager-22] [INFO] [1797011132.474871257] [route_manager]: leg: waypoints 5..6 of 'end_to_end'
+[bt_navigator-18] [INFO] [1797011132.476680383] [bt_navigator]: Begin navigating from current location through 2 poses to (18.00, 0.00)
+[planner_server-16] [WARN] [1797011132.483317222] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011132.483481049] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (10.00, 0.00)
+[planner_server-16] [WARN] [1797011132.483524033] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011132.497343253] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011133.443786594] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011133.444009533] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (10.00, 0.00)
+[planner_server-16] [WARN] [1797011133.444070407] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1797011133.457379646] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-16] [INFO] [1797011133.458175219] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[cloud_self_filter-6] [INFO] [1797011133.968455073] [cloud_self_filter]: filter time per cloud: mean 8.14 ms over 200 clouds (last 0.77 ms)
+[aruco_detector-8] [INFO] [1797011133.968483681] [aruco_detector]: 68 images processed, 45 marker detections accepted in the last 10 s
+[planner_server-16] [WARN] [1797011134.439905474] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011134.440046557] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (10.00, 0.00)
+[planner_server-16] [WARN] [1797011134.440076283] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011134.457427534] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011135.435817223] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011135.436013331] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (10.00, 0.00)
+[planner_server-16] [WARN] [1797011135.436086929] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1797011135.437877426] [behavior_server]: Running spin
+[behavior_server-17] [INFO] [1797011135.438180850] [behavior_server]: Turning 1.57 for spin behavior.
+[behavior_server-17] [INFO] [1797011137.738412527] [behavior_server]: spin completed successfully
+[planner_server-16] [WARN] [1797011137.770952214] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011137.771092420] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (10.00, 0.00)
+[planner_server-16] [WARN] [1797011137.771140037] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011137.787261939] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011138.450574515] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.6026 Hz
+[controller_server-14] [INFO] [1797011138.469026911] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [INFO] [1797011138.469343764] [controller_server]: Optimizer reset
+[planner_server-16] [WARN] [1797011139.479675858] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011139.479750540] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (10.00, 0.00)
+[planner_server-16] [WARN] [1797011139.479765471] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011139.497068823] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1797011140.442302955] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011140.442504625] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (10.00, 0.00)
+[planner_server-16] [WARN] [1797011140.442554614] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1797011140.469221543] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-14] [INFO] [1797011140.469347588] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-17] [INFO] [1797011140.470532624] [behavior_server]: Running wait
+[bt_navigator-18] [WARN] [1797011140.470882416] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[aruco_detector-8] [INFO] [1797011144.758556895] [aruco_detector]: 73 images processed, 11 marker detections accepted in the last 10 s
+[cloud_self_filter-6] [INFO] [1797011144.760269746] [cloud_self_filter]: filter time per cloud: mean 8.58 ms over 200 clouds (last 3.74 ms)
+[behavior_server-17] [INFO] [1797011145.870812811] [behavior_server]: wait completed successfully
+[planner_server-16] [WARN] [1797011145.898680607] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011145.898747195] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (10.00, 0.00)
+[planner_server-16] [WARN] [1797011145.898771146] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1797011145.917000386] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[route_manager-22] [INFO] [1797011146.360177058] [route_manager]: route cancelled
+[bt_navigator-18] [ERROR] [1797011146.388949295] [bt_navigator_navigate_through_poses_rclcpp_node]: Failed to get result for compute_path_through_poses in node halt!
+[bt_navigator-18] [INFO] [1797011146.389156871] [bt_navigator]: [navigate_through_poses] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-18] [INFO] [1797011146.389410865] [bt_navigator]: Goal canceled
+[planner_server-16] [WARN] [1797011146.442547745] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-16] [WARN] [1797011146.442728555] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (10.00, 0.00)
+[planner_server-16] [INFO] [1797011146.442803793] [planner_server]: [compute_path_through_poses] [ActionServer] Client requested to cancel the goal. Cancelling.
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[velocity_smoother-20] [INFO] [1797011146.703078520] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-20] [INFO] [1797011146.703297370] [velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[velocity_smoother-20] [INFO] [1797011146.703469857] [velocity_smoother]: Deactivating
+[velocity_smoother-20] [INFO] [1797011146.703523238] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[planner_server-16] [INFO] [1797011146.703088101] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-16] [INFO] [1797011146.703210157] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-16] [INFO] [1797011146.703344374] [planner_server]: Deactivating
+[planner_server-16] [INFO] [1797011146.703424033] [global_costmap.global_costmap]: Deactivating
+[waypoint_follower-19] [INFO] [1797011146.703134628] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[waypoint_follower-19] [INFO] [1797011146.703308566] [waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
+[waypoint_follower-19] [INFO] [1797011146.703484959] [waypoint_follower]: Deactivating
+[waypoint_follower-19] [INFO] [1797011146.703531449] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[bt_navigator-18] [INFO] [1797011146.703179128] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-18] [INFO] [1797011146.703302995] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[bt_navigator-18] [INFO] [1797011146.703454347] [bt_navigator]: Deactivating
+[bt_navigator-18] [INFO] [1797011146.703505188] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[smoother_server-15] [INFO] [1797011146.703215079] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[smoother_server-15] [INFO] [1797011146.703367365] [smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[smoother_server-15] [INFO] [1797011146.703525557] [smoother_server]: Deactivating
+[smoother_server-15] [INFO] [1797011146.703573251] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[behavior_server-17] [INFO] [1797011146.703215456] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-17] [INFO] [1797011146.703324179] [behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[behavior_server-17] [INFO] [1797011146.703461022] [behavior_server]: Deactivating
+[behavior_server-17] [INFO] [1797011146.703517204] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1797011146.703295837] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-21] [INFO] [1797011146.703471730] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[lifecycle_manager-21] [INFO] [1797011146.703557385] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[INFO] [route_manager-22]: sending signal 'SIGINT' to process[route_manager-22]
+[INFO] [lifecycle_manager-21]: sending signal 'SIGINT' to process[lifecycle_manager-21]
+[INFO] [velocity_smoother-20]: sending signal 'SIGINT' to process[velocity_smoother-20]
+[INFO] [waypoint_follower-19]: sending signal 'SIGINT' to process[waypoint_follower-19]
+[ERROR] [route_manager-22]: process has died [pid 240, exit code -2, cmd '/data/ws/install/qnav_navigation/lib/qnav_navigation/route_manager --ros-args -r __node:=route_manager --params-file /tmp/launch_params_1neenrk6'].
+[INFO] [bt_navigator-18]: sending signal 'SIGINT' to process[bt_navigator-18]
+[INFO] [behavior_server-17]: sending signal 'SIGINT' to process[behavior_server-17]
+[INFO] [planner_server-16]: sending signal 'SIGINT' to process[planner_server-16]
+[INFO] [smoother_server-15]: sending signal 'SIGINT' to process[smoother_server-15]
+[INFO] [controller_server-14]: sending signal 'SIGINT' to process[controller_server-14]
+[INFO] [pose_fusion-13]: sending signal 'SIGINT' to process[pose_fusion-13]
+[ERROR] [smoother_server-15]: process has died [pid 119, exit code -2, cmd '/opt/ros/humble/lib/nav2_smoother/smoother_server --ros-args --log-level info --ros-args -r __node:=smoother_server --params-file /tmp/launch_params_9es9cziz -r /tf:=tf -r /tf_static:=tf_static'].
+[INFO] [landmark_map-12]: sending signal 'SIGINT' to process[landmark_map-12]
+[INFO] [lifecycle_manager-11]: sending signal 'SIGINT' to process[lifecycle_manager-11]
+[INFO] [amcl-10]: sending signal 'SIGINT' to process[amcl-10]
+[INFO] [map_server-9]: sending signal 'SIGINT' to process[map_server-9]
+[INFO] [aruco_detector-8]: sending signal 'SIGINT' to process[aruco_detector-8]
+[INFO] [pointcloud_to_laserscan_node-7]: sending signal 'SIGINT' to process[pointcloud_to_laserscan_node-7]
+[INFO] [cloud_self_filter-6]: sending signal 'SIGINT' to process[cloud_self_filter-6]
+[INFO] [odom_drift-5]: sending signal 'SIGINT' to process[odom_drift-5]
+[INFO] [robot_state_publisher-4]: sending signal 'SIGINT' to process[robot_state_publisher-4]
+[INFO] [parameter_bridge-3]: sending signal 'SIGINT' to process[parameter_bridge-3]
+[INFO] [ign-1]: sending signal 'SIGINT' to process[ign-1]
+[lifecycle_manager-11] [INFO] [1797011146.703526936] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-11] [INFO] [1797011146.703662386] [lifecycle_manager_localization]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_localization)
+[lifecycle_manager-11] [INFO] [1797011146.703744655] [lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[pointcloud_to_laserscan_node-7] [INFO] [1797011146.703617657] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-4] [INFO] [1797011146.703856435] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[amcl-10] [INFO] [1797011146.703862273] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[amcl-10] [INFO] [1797011146.704003387] [amcl]: Running Nav2 LifecycleNode rcl preshutdown (amcl)
+[amcl-10] [INFO] [1797011146.704161400] [amcl]: Deactivating
+[amcl-10] [INFO] [1797011146.704210112] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[amcl-10] [INFO] [1797011146.714649980] [amcl]: Cleaning up
+[amcl-10] [INFO] [1797011146.730742874] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[map_server-9] [INFO] [1797011146.704002641] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-9] [INFO] [1797011146.704178393] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-9] [INFO] [1797011146.704331131] [map_server]: Deactivating
+[map_server-9] [INFO] [1797011146.704373213] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[map_server-9] [INFO] [1797011146.716884075] [map_server]: Cleaning up
+[map_server-9] [INFO] [1797011146.716983706] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[controller_server-14] [INFO] [1797011146.704698037] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-14] [INFO] [1797011146.704786868] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-14] [INFO] [1797011146.704939983] [controller_server]: Deactivating
+[controller_server-14] [INFO] [1797011146.705017206] [MPPIController]: Deactivated MPPI Controller: FollowPath
+[controller_server-14] [INFO] [1797011146.705053345] [local_costmap.local_costmap]: Deactivating
+[controller_server-14] [INFO] [1797011146.720084846] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-14] [INFO] [1797011146.730682938] [controller_server]: Cleaning up
+[controller_server-14] [INFO] [1797011146.733224672] [MPPIController]: Cleaned up MPPI Controller: FollowPath
+[controller_server-14] [INFO] [1797011146.733413288] [local_costmap.local_costmap]: Cleaning up
+[parameter_bridge-3] [INFO] [1797011146.705212802] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-3] free(): corrupted unsorted chunks
+[behavior_server-17] [INFO] [1797011146.714016225] [behavior_server]: Cleaning up
+[behavior_server-17] [INFO] [1797011146.727697052] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[smoother_server-15] [INFO] [1797011146.714282429] [smoother_server]: Cleaning up
+[smoother_server-15] [INFO] [1797011146.736961764] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[smoother_server-15] [INFO] [1797011146.740659003] [smoother_server]: Destroying
+[waypoint_follower-19] [INFO] [1797011146.714357848] [waypoint_follower]: Cleaning up
+[waypoint_follower-19] [INFO] [1797011146.726901271] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[velocity_smoother-20] [INFO] [1797011146.715472983] [velocity_smoother]: Cleaning up
+[velocity_smoother-20] [INFO] [1797011146.715562765] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[bt_navigator-18] [INFO] [1797011146.715398698] [bt_navigator]: Cleaning up
+[velocity_smoother-20] [INFO] [1797011146.761671427] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[waypoint_follower-19] [INFO] [1797011146.764204341] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-14] [INFO] [1797011146.767229033] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[behavior_server-17] [INFO] [1797011146.768938451] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-14] [INFO] [1797011146.774648906] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-11] [INFO] [1797011146.779331848] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[amcl-10] [INFO] [1797011146.781028022] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-9] [INFO] [1797011146.782616215] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[pointcloud_to_laserscan_node-7] [INFO] [1797011146.785558830] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-4] [INFO] [1797011146.790280237] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[pose_fusion-13] Traceback (most recent call last):
+[pose_fusion-13]   File "/data/ws/install/qnav_localization/lib/qnav_localization/pose_fusion", line 33, in <module>
+[pose_fusion-13]     sys.exit(load_entry_point('qnav-localization', 'console_scripts', 'pose_fusion')())
+[pose_fusion-13]   File "/data/ws/build/qnav_localization/qnav_localization/pose_fusion.py", line 395, in main
+[pose_fusion-13]     node.destroy_node()
+[pose_fusion-13]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1685, in destroy_node
+[pose_fusion-13]     self.destroy_publisher(self._publishers[0])
+[pose_fusion-13]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1565, in destroy_publisher
+[pose_fusion-13]     publisher.destroy()
+[pose_fusion-13]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/publisher.py", line 99, in destroy
+[pose_fusion-13]     self.__publisher.destroy_when_not_in_use()
+[pose_fusion-13] KeyboardInterrupt
+[ERROR] [parameter_bridge-3]: process has died [pid 95, exit code -6, cmd '/opt/ros/humble/lib/ros_gz_bridge/parameter_bridge --ros-args -r __node:=gz_bridge --params-file /tmp/launch_params_jdvsyi7r --params-file /tmp/launch_params_vb3rxdt8'].
+[odom_drift-5] Traceback (most recent call last):
+[odom_drift-5]   File "/data/ws/install/qnav_sim/lib/qnav_sim/odom_drift", line 33, in <module>
+[odom_drift-5]     sys.exit(load_entry_point('qnav-sim', 'console_scripts', 'odom_drift')())
+[odom_drift-5]   File "/data/ws/build/qnav_sim/qnav_sim/odom_drift.py", line 110, in main
+[odom_drift-5]     node.destroy_node()
+[odom_drift-5]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1685, in destroy_node
+[odom_drift-5]     self.destroy_publisher(self._publishers[0])
+[odom_drift-5]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1565, in destroy_publisher
+[odom_drift-5]     publisher.destroy()
+[odom_drift-5]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/publisher.py", line 99, in destroy
+[odom_drift-5]     self.__publisher.destroy_when_not_in_use()
+[odom_drift-5] KeyboardInterrupt
+[map_server-9] [INFO] [1797011146.843115710] [map_server]: Destroying
+[amcl-10] [INFO] [1797011146.845301032] [amcl]: Destroying
+[lifecycle_manager-11] [INFO] [1797011146.847542581] [lifecycle_manager_localization]: Destroying lifecycle_manager_localization
+[behavior_server-17] [INFO] [1797011146.873168407] [behavior_server]: Destroying
+[bt_navigator-18] [INFO] [1797011146.879638177] [bt_navigator]: Completed Cleaning up
+[bt_navigator-18] [INFO] [1797011146.879697261] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[bt_navigator-18] [INFO] [1797011146.880673532] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [ign-1]: process has finished cleanly [pid 91]
+[waypoint_follower-19] [INFO] [1797011146.894785640] [waypoint_follower]: Destroying
+[bt_navigator-18] [INFO] [1797011146.895170280] [bt_navigator]: Destroying
+[velocity_smoother-20] [INFO] [1797011146.896903897] [velocity_smoother]: Destroying
+[controller_server-14] [INFO] [1797011146.912315900] [local_costmap.local_costmap]: Destroying
+[lifecycle_manager-21] [INFO] [1797011146.933075579] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-21] [INFO] [1797011146.938836052] [lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[controller_server-14] [INFO] [1797011146.941559913] [controller_server]: Destroying
+[planner_server-16] [INFO] [1797011147.424276626] [planner_server]: Deactivating plugin GridBased of type SmacPlanner2D
+[planner_server-16] [INFO] [1797011147.424317779] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-16] [INFO] [1797011147.434499408] [planner_server]: Cleaning up
+[planner_server-16] [INFO] [1797011147.448270347] [global_costmap.global_costmap]: Cleaning up
+[planner_server-16] [INFO] [1797011147.450960458] [planner_server]: Cleaning up plugin GridBased of type SmacPlanner2D
+[planner_server-16] [INFO] [1797011147.451378529] [planner_server]: Destroying plugin GridBased of type SmacPlanner2D
+[planner_server-16] [INFO] [1797011147.465806213] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-16] [INFO] [1797011147.469185359] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-16] [INFO] [1797011147.473843727] [global_costmap.global_costmap]: Destroying
+[planner_server-16] [INFO] [1797011147.502470714] [planner_server]: Destroying
+[aruco_detector-8] Traceback (most recent call last):
+[aruco_detector-8]   File "/data/ws/install/qnav_perception/lib/qnav_perception/aruco_detector", line 33, in <module>
+[aruco_detector-8]     sys.exit(load_entry_point('qnav-perception', 'console_scripts', 'aruco_detector')())
+[aruco_detector-8]   File "/data/ws/build/qnav_perception/qnav_perception/aruco_detector.py", line 139, in main
+[aruco_detector-8]     node.destroy_node()
+[aruco_detector-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1696, in destroy_node
+[aruco_detector-8]     self.__node.destroy_when_not_in_use()
+[aruco_detector-8] KeyboardInterrupt
+[landmark_map-12] Traceback (most recent call last):
+[landmark_map-12]   File "/data/ws/install/qnav_localization/lib/qnav_localization/landmark_map", line 33, in <module>
+[landmark_map-12]     sys.exit(load_entry_point('qnav-localization', 'console_scripts', 'landmark_map')())
+[landmark_map-12]   File "/data/ws/build/qnav_localization/qnav_localization/landmark_map.py", line 359, in main
+[landmark_map-12]     node.destroy_node()
+[landmark_map-12]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1696, in destroy_node
+[landmark_map-12]     self.__node.destroy_when_not_in_use()
+[landmark_map-12] KeyboardInterrupt
+[cloud_self_filter-6] Traceback (most recent call last):
+[cloud_self_filter-6]   File "/data/ws/install/qnav_perception/lib/qnav_perception/cloud_self_filter", line 33, in <module>
+[cloud_self_filter-6]     sys.exit(load_entry_point('qnav-perception', 'console_scripts', 'cloud_self_filter')())
+[cloud_self_filter-6]   File "/data/ws/build/qnav_perception/qnav_perception/cloud_self_filter.py", line 146, in main
+[INFO] [pointcloud_to_laserscan_node-7]: process has finished cleanly [pid 103]
+[cloud_self_filter-6]     node.destroy_node()
+[cloud_self_filter-6]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1696, in destroy_node
+[cloud_self_filter-6]     self.__node.destroy_when_not_in_use()
+[cloud_self_filter-6] KeyboardInterrupt
+[INFO] [robot_state_publisher-4]: process has finished cleanly [pid 97]
+[ERROR] [aruco_detector-8]: process has died [pid 105, exit code -2, cmd '/data/ws/install/qnav_perception/lib/qnav_perception/aruco_detector --ros-args -r __node:=aruco_detector --params-file /data/ws/install/qnav_perception/share/qnav_perception/config/perception.yaml --params-file /tmp/launch_params_e6taaj0w'].
+[ERROR] [landmark_map-12]: process has died [pid 113, exit code -2, cmd '/data/ws/install/qnav_localization/lib/qnav_localization/landmark_map --ros-args -r __node:=landmark_map --params-file /data/ws/install/qnav_localization/share/qnav_localization/config/localization.yaml --params-file /tmp/launch_params_49jigvvq --params-file /tmp/launch_params_f2_itzu4'].
+[ERROR] [cloud_self_filter-6]: process has died [pid 101, exit code -2, cmd '/data/ws/install/qnav_perception/lib/qnav_perception/cloud_self_filter --ros-args -r __node:=cloud_self_filter --params-file /data/ws/install/qnav_perception/share/qnav_perception/config/perception.yaml --params-file /tmp/launch_params_p9h_ilzf'].
+[INFO] [lifecycle_manager-11]: process has finished cleanly [pid 111]
+[INFO] [map_server-9]: process has finished cleanly [pid 107]
+[INFO] [amcl-10]: process has finished cleanly [pid 109]
+[ERROR] [pose_fusion-13]: process has died [pid 115, exit code -2, cmd '/data/ws/install/qnav_localization/lib/qnav_localization/pose_fusion --ros-args -r __node:=pose_fusion --params-file /data/ws/install/qnav_localization/share/qnav_localization/config/localization.yaml --params-file /tmp/launch_params_8t073cui'].
+[ERROR] [odom_drift-5]: process has died [pid 99, exit code -2, cmd '/data/ws/install/qnav_sim/lib/qnav_sim/odom_drift --ros-args --params-file /tmp/launch_params_tampqyrt -r ground_truth/odom:=/ground_truth/odom -r odom:=/odom'].
+[INFO] [behavior_server-17]: process has finished cleanly [pid 127]
+[INFO] [waypoint_follower-19]: process has finished cleanly [pid 233]
+[INFO] [velocity_smoother-20]: process has finished cleanly [pid 235]
+[INFO] [bt_navigator-18]: process has finished cleanly [pid 231]
+[INFO] [lifecycle_manager-21]: process has finished cleanly [pid 237]
+[INFO] [controller_server-14]: process has finished cleanly [pid 117]
+[INFO] [planner_server-16]: process has finished cleanly [pid 123]

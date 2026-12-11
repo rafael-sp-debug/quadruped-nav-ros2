@@ -1,0 +1,26 @@
+# ROS 2 / colcon
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Local data: workspaces, maps under test, logs, runtime homes
+.data*/
+
+# Official Unitree models are fetched by scripts/fetch_unitree_models.sh (BSD-3, ~100 MB)
+src/qnav_description/models/unitree/
+
+# Working notes
+.orquesta/
+
+# Secrets and editors
+.env
+*.key
+.vscode/
+.idea/
+.DS_Store

@@ -1,0 +1,24 @@
+# Shelf rows at y = -5, -1.7, 1.7, 5 (x -10..-2 and 2..10) leave aisles centred at y = -3.35, 0, 3.35
+# (>= 1.2 m clear each side), a cross aisle at |x| < 2 and end gaps at |x| in 10..11.9.
+frame: map
+routes:
+  aisles:            # serpentine through the three inner aisles
+    loop: false
+    waypoints:
+      - {name: a1_west,  x: -8.0, y: -3.35, yaw: 0.0}
+      - {name: a1_mid,   x:  0.0, y: -3.35, yaw: 0.0}
+      - {name: a1_east,  x:  8.0, y: -3.35, yaw: 0.0}
+      - {name: turn_east, x: 11.0, y: -1.7,  yaw: 1.5708, end_leg: true}
+      - {name: a2_east,  x:  8.0, y:  0.0,  yaw: 3.1416}
+      - {name: a2_mid,   x:  0.0, y:  0.0,  yaw: 3.1416}
+      - {name: a2_west,  x: -8.0, y:  0.0,  yaw: 3.1416}
+      - {name: turn_west, x: -11.0, y: 1.7, yaw: 1.5708, end_leg: true}
+      - {name: a3_west,  x: -8.0, y:  3.35, yaw: 0.0}
+      - {name: a3_mid,   x:  0.0, y:  3.35, yaw: 0.0}
+      - {name: a3_east,  x:  8.0, y:  3.35, yaw: 0.0}
+  cross_aisle:       # up and down the central cross aisle
+    loop: false
+    waypoints:
+      - {name: south, x: 0.0, y: -6.5, yaw: 1.5708}
+      - {name: centre, x: 0.0, y: 0.0, yaw: 1.5708}
+      - {name: north, x: 0.0, y: 5.8, yaw: 1.5708}

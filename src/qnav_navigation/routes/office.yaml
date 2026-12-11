@@ -1,0 +1,25 @@
+# Waypoints in the map frame (== Gazebo world frame, map built from a robot spawned at 0,0,0).
+# Layout: central corridor |y| < 1.2 with doors at x = -6.5, 0, 6.5 (north rooms) and -3.5, 3.5 (south rooms).
+# Every waypoint is >= 0.6 m from walls and furniture (checked against qnav_sim/tools/make_worlds.py).
+frame: map
+routes:
+  patrol:            # corridor and every room once, then loops
+    loop: true
+    waypoints:
+      - {name: corridor_west,  x: -8.0, y:  0.0, yaw: 0.0, end_leg: true}    # dead end: the route turns back
+      - {name: nw_room,        x: -6.5, y:  2.6, yaw: 1.5708, end_leg: true}
+      - {name: sw_door_hall,   x: -3.5, y:  0.0, yaw: 0.0}
+      - {name: sw_room,        x: -3.5, y: -2.8, yaw: -1.5708, end_leg: true}
+      - {name: corridor_mid,   x:  0.0, y:  0.0, yaw: 0.0}
+      - {name: mid_room,       x:  0.0, y:  2.6, yaw: 1.5708, end_leg: true}
+      - {name: se_door_hall,   x:  3.5, y:  0.0, yaw: 0.0}
+      - {name: se_room,        x:  3.5, y: -2.6, yaw: -1.5708, end_leg: true}
+      - {name: ne_door_hall,   x:  6.5, y:  0.0, yaw: 0.0}
+      - {name: ne_room,        x:  6.5, y:  2.4, yaw: 1.5708, end_leg: true}
+      - {name: corridor_east,  x:  8.5, y:  0.0, yaw: 3.1416, end_leg: true}  # dead end, then the loop restarts west
+  corridor_sweep:    # straight there-and-back along the corridor
+    loop: false
+    waypoints:
+      - {name: west_end, x: -8.0, y: 0.0, yaw: 0.0, end_leg: true}
+      - {name: east_end, x:  8.5, y: 0.0, yaw: 3.1416, end_leg: true}
+      - {name: west_end_again, x: -8.0, y: 0.0, yaw: 0.0}
