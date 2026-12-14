@@ -128,10 +128,10 @@ Before navigating, each world is mapped once. The robot walks a fixed tour while
 occupancy grid from the LiDAR scan and `landmark_map` places every ArUco marker it sees; at the end the
 occupancy map is saved with Nav2's `map_saver` and the marker map as YAML.
 
-[![Mapping the office: the A2 walking the tour in Gazebo (left) while the map is built in RViz (right)](docs/media/mapping_office_final.png)](docs/media/mapping_office.mp4)
+![Mapping the office: the A2 walking the tour in Gazebo (left) while the map is built in RViz (right), 12x](docs/media/mapping_office.gif)
 
-**▶ [Watch the mapping clip](docs/media/mapping_office.mp4)** (48 s, 4x speed): Gazebo chase camera on the left,
-the map growing in RViz on the right. The picture above is the last frame: the finished office map.
+**▶ [Watch the full mapping video](docs/media/mapping_office.mp4)** (48 s, 4x speed, higher resolution): Gazebo
+chase camera on the left, the map growing in RViz on the right. The GIF above is the same run at 12x.
 
 How to read the map view: light grey is free space, black lines are walls, dark grey is not seen yet; the red
 points are the current LiDAR scan. Each dot is a mapped marker, coloured by how sure the filter is of its
