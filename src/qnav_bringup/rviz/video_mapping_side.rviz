@@ -1,0 +1,358 @@
+# RViz2 view for the README mapping clip (1280x720, docks hidden): map growing, scan, robot, landmarks with
+# covariance ellipses. Derived from nav.rviz; TF axes, point cloud, plans and pose displays are switched off.
+Panels: []
+Visualization Manager:
+  Class: ''
+  Displays:
+  - Class: rviz_default_plugins/Grid
+    Name: Grid
+    Color: 160; 160; 164
+    Line Style:
+      Line Width: 0.03
+      Value: Lines
+    Cell Size: 1
+    Plane Cell Count: 40
+    Alpha: 0.25
+    Normal Cell Count: 0
+    Offset:
+      X: 0
+      Y: 0
+      Z: 0
+    Plane: XY
+    Reference Frame: <Fixed Frame>
+    Enabled: true
+  - Class: rviz_default_plugins/Map
+    Name: Map
+    Topic:
+      Depth: 5
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /map
+    Alpha: 0.8
+    Scheme: map
+    Draw Behind: true
+    Use Timestamp: false
+    Update Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /map_updates
+    Enabled: true
+  - Class: rviz_default_plugins/Map
+    Name: Global costmap
+    Enabled: false
+    Topic:
+      Depth: 5
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /global_costmap/costmap
+    Alpha: 0.5
+    Scheme: costmap
+    Draw Behind: false
+    Use Timestamp: false
+  - Class: rviz_default_plugins/Map
+    Name: Local costmap
+    Topic:
+      Depth: 5
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /local_costmap/costmap
+    Alpha: 0.6
+    Scheme: costmap
+    Draw Behind: false
+    Use Timestamp: false
+    Enabled: false
+  - Class: rviz_default_plugins/LaserScan
+    Name: Scan (/scan)
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+      Value: /scan
+    Style: Flat Squares
+    Color Transformer: FlatColor
+    Color: 230; 60; 60
+    Alpha: 1
+    Decay Time: 0
+    Size (m): 0.06
+    Use Fixed Frame: true
+    Autocompute Intensity Bounds: true
+    Use rainbow: true
+    Invert Rainbow: false
+    Position Transformer: XYZ
+    Channel Name: intensity
+    Selectable: true
+    Enabled: true
+  - Class: rviz_default_plugins/PointCloud2
+    Name: Filtered cloud (colour = height)
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+      Value: /points_filtered
+    Style: Points
+    Size (Pixels): 2
+    Color Transformer: AxisColor
+    Axis: Z
+    Use Fixed Frame: true
+    Use rainbow: true
+    Invert Rainbow: false
+    Min Color: 0; 0; 0
+    Max Color: 255; 255; 255
+    Alpha: 1
+    Decay Time: 0
+    Position Transformer: XYZ
+    Autocompute Value Bounds: false
+    Min Value: 0.0
+    Max Value: 1.5
+    Selectable: true
+    Enabled: false
+  - Class: rviz_default_plugins/RobotModel
+    Name: Robot
+    Description Topic:
+      Depth: 5
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /robot_description
+    Alpha: 1
+    Visual Enabled: true
+    Collision Enabled: false
+    Update Interval: 0
+    TF Prefix: ''
+    Description Source: Topic
+    Mass properties:
+      Inertia: false
+      Mass: false
+    Enabled: true
+  - Class: rviz_default_plugins/TF
+    Name: TF
+    Show Names: true
+    Show Axes: true
+    Show Arrows: false
+    Marker Scale: 0.5
+    Update Interval: 0
+    Frame Timeout: 15
+    Frames:
+      All Enabled: false
+      map:
+        Value: true
+      odom:
+        Value: true
+      base_footprint:
+        Value: true
+      lidar_l1_link:
+        Value: true
+      front_lidar_link:
+        Value: true
+      rear_lidar_link:
+        Value: true
+      front_camera_link:
+        Value: true
+      front_camera_optical_frame:
+        Value: false
+    Tree: {}
+    Enabled: false
+  - Class: rviz_default_plugins/Path
+    Name: Global plan
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /plan
+    Color: 25; 160; 255
+    Alpha: 1
+    Line Style: Lines
+    Line Width: 0.04
+    Pose Style: None
+    Buffer Length: 1
+    Offset:
+      X: 0
+      Y: 0
+      Z: 0.02
+    Enabled: false
+  - Class: rviz_default_plugins/Path
+    Name: Local plan
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /local_plan
+    Color: 255; 220; 0
+    Alpha: 1
+    Line Style: Lines
+    Line Width: 0.05
+    Pose Style: None
+    Buffer Length: 1
+    Offset:
+      X: 0
+      Y: 0
+      Z: 0.04
+    Enabled: false
+  - Class: rviz_default_plugins/MarkerArray
+    Name: Landmarks (enlarged)
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /doc/landmark_overlay
+    Namespaces: {}
+    Enabled: true
+  - Class: rviz_default_plugins/MarkerArray
+    Name: Routes
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /route_manager/routes
+    Namespaces: {}
+    Enabled: false
+  - Class: rviz_default_plugins/PoseWithCovariance
+    Name: Fused pose (/localization/pose)
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /localization/pose
+    Color: 0; 200; 90
+    Shape:
+      Alpha: 1
+      Axes Length: 0.5
+      Axes Radius: 0.03
+      Color: 0; 200; 90
+      Head Length: 0.3
+      Head Radius: 0.1
+      Shaft Length: 0.5
+      Shaft Radius: 0.04
+      Value: Arrow
+    Covariance:
+      Orientation:
+        Alpha: 0.5
+        Color: 255; 255; 127
+        Offset: 1
+        Scale: 1
+        Value: true
+      Position:
+        Alpha: 0.4
+        Color: 0; 200; 90
+        Scale: 1
+        Value: true
+      Value: true
+    Enabled: false
+  - Class: rviz_default_plugins/PoseWithCovariance
+    Name: AMCL pose (/amcl_pose)
+    Topic:
+      Depth: 5
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /amcl_pose
+    Color: 170; 60; 200
+    Shape:
+      Alpha: 1
+      Axes Length: 0.5
+      Axes Radius: 0.03
+      Color: 170; 60; 200
+      Head Length: 0.25
+      Head Radius: 0.08
+      Shaft Length: 0.4
+      Shaft Radius: 0.03
+      Value: Arrow
+    Covariance:
+      Orientation:
+        Alpha: 0.5
+        Color: 255; 255; 127
+        Offset: 1
+        Scale: 1
+        Value: true
+      Position:
+        Alpha: 0.3
+        Color: 170; 60; 200
+        Scale: 1
+        Value: true
+      Value: true
+    Enabled: false
+  - Class: rviz_default_plugins/Image
+    Name: ArUco detections
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+      Value: /aruco/debug_image
+    Normalize Range: true
+    Median window: 5
+    Min Value: 0
+    Max Value: 1
+    Enabled: false
+  Enabled: true
+  Global Options:
+    Background Color: 238; 238; 236
+    Fixed Frame: map
+    Frame Rate: 20
+  Name: root
+  Tools:
+  - Class: rviz_default_plugins/MoveCamera
+  - Class: rviz_default_plugins/Select
+  - Class: rviz_default_plugins/FocusCamera
+  - Class: rviz_default_plugins/Measure
+    Line color: 128; 128; 0
+  - Class: rviz_default_plugins/SetInitialPose
+    Covariance x: 0.25
+    Covariance y: 0.25
+    Covariance yaw: 0.0685
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /initialpose
+  - Class: rviz_default_plugins/SetGoal
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /goal_pose
+  Transformation:
+    Current:
+      Class: rviz_default_plugins/TF
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: Current View
+      Near Clip Distance: 0.01
+      Scale: 42
+      Value: TopDownOrtho (rviz_default_plugins)
+      X: 0.6
+      Y: 0
+      Angle: 0
+      Invert Z Axis: false
+      Enable Stereo Rendering:
+        Stereo Eye Separation: 0.06
+        Stereo Focal Distance: 1
+        Value: false
+    Saved: null
+Window Geometry:
+  Displays:
+    collapsed: false
+  Height: 810
+  Width: 988
+  X: 0
+  Y: 0
+  Views:
+    collapsed: false
+  Hide Left Dock: true
+  Hide Right Dock: true

@@ -29,6 +29,19 @@ if [ "${1:-}" = walk ]; then
   exit 0
 fi
 
+# Mapping clip (record_clip.sh mapside):   make_media.sh mapside <robot> <world> [speed] [left_skip]
+#   -> docs/media/mapping_<world>.mp4 (Gazebo chase view left, RViz map being built right) + mapping_<world>_final.png
+if [ "${1:-}" = mapside ]; then
+  ROBOT_=$2; WORLD_=$3; SPD=${4:-4}; LSKIP=${5:-6}
+  N=map_${ROBOT_}_${WORLD_}
+  ffmpeg -y -loglevel error -ss "$LSKIP" -i "$RAW/${N}_left.mp4" -i "$RAW/${N}_right.mp4" -filter_complex \
+    "[0:v]setpts=PTS/$SPD,fps=30,scale=640:480,$(tag "Gazebo - ${ROBOT_^^} walking the mapping tour (${SPD}x speed)" 8 8 16)[l];[1:v]crop=960:720:14:62,setpts=PTS/$SPD,fps=30,scale=640:480,$(tag "RViz - map being built by slam_toolbox, scan in red" 8 8 14),$(tag "Dots - ArUco landmarks as they are mapped" 8 40 13)[r];[l][r]hstack=inputs=2:shortest=1[v]" \
+    -map "[v]" -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -movflags +faststart -an "$OUT/mapping_${WORLD_}.mp4"
+  ffmpeg -y -loglevel error -sseof -2 -i "$RAW/${N}_right.mp4" -frames:v 1 -vf "crop=960:720:14:62" "$OUT/mapping_${WORLD_}_final.png"
+  ls -la "$OUT/mapping_${WORLD_}.mp4" "$OUT/mapping_${WORLD_}_final.png"
+  exit 0
+fi
+
 if [ -f "$RAW/mapping_raw.mp4" ]; then
   ffmpeg -y -loglevel error -i "$RAW/mapping_raw.mp4" -vf "$CROP,setpts=PTS/$MAP_SPEED,fps=20,$(tag "RViz - map, laser scan (red) and landmarks while the robot explores (${MAP_SPEED}x speed)" 12 12),$(tag "Landmark dot colour = position uncertainty (green precise, amber fair, red poor); ellipse = 2-sigma, drawn 10x larger" 12 56 17)" \
     -c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -movflags +faststart -an "$OUT/mapping_office.mp4"

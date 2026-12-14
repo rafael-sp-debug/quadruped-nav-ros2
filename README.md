@@ -30,8 +30,8 @@ One clip per robot, each in a different world (Gazebo chase camera left, RViz fo
 |---|---|---|
 | [go2_office.mp4](docs/media/go2_office.mp4) | [a2_warehouse.mp4](docs/media/a2_warehouse.mp4) | [as2_corridor.mp4](docs/media/as2_corridor.mp4) |
 
-Overview clips: [navigation in the office](docs/media/navigation_office.mp4) (overhead view, 2x) ·
-[mapping the office](docs/media/mapping_office.mp4) (RViz, 4x).
+Overview clips: [mapping the office](docs/media/mapping_office.mp4) (Gazebo + the map growing in RViz, 4x, see
+[Mapping](#mapping-a-world)) · [navigation in the office](docs/media/navigation_office.mp4) (overhead view, 2x).
 
 | | |
 |---|---|
@@ -121,6 +121,33 @@ with ArUco markers on the walls at camera height and their true poses saved for 
 | ![Go2, A2 and AS2 in the office](docs/media/robots_office.png) | ![Marker detected with its pose axes](docs/media/aruco_view.png) |
 
 ![RViz during navigation: map, costmaps, route graph, landmarks and plan](docs/media/rviz_navigation.png)
+
+### Mapping a world
+
+Before navigating, each world is mapped once. The robot walks a fixed tour while slam_toolbox builds the
+occupancy grid from the LiDAR scan and `landmark_map` places every ArUco marker it sees; at the end the
+occupancy map is saved with Nav2's `map_saver` and the marker map as YAML.
+
+[![Mapping the office: the A2 walking the tour in Gazebo (left) while the map is built in RViz (right)](docs/media/mapping_office_final.png)](docs/media/mapping_office.mp4)
+
+**▶ [Watch the mapping clip](docs/media/mapping_office.mp4)** (48 s, 4x speed): Gazebo chase camera on the left,
+the map growing in RViz on the right. The picture above is the last frame: the finished office map.
+
+How to read the map view: light grey is free space, black lines are walls, dark grey is not seen yet; the red
+points are the current LiDAR scan. Each dot is a mapped marker, coloured by how sure the filter is of its
+position (green precise, amber fair, red poor); the halo is its 2-sigma uncertainty, drawn 10x larger to be
+visible.
+
+| Step | What happens | Node / tool |
+|---|---|---|
+| 1. Drive | A tour on corridor and room centre lines, through every door and back (revisits give loop closures) | `scenario_runner` (or teleop / Nav2 on a real robot) |
+| 2. Build the grid | Scan matching between consecutive scans, loop closure when a place is seen again, Ceres pose-graph optimisation; 5 cm cells | `slam_toolbox` (online async) |
+| 3. Map markers | Each marker sighting, transformed with the current SLAM pose, updates that marker's Kalman filter; its uncertainty shrinks with every new view | `aruco_detector` → `landmark_map` |
+| 4. Save | `<world>.yaml/.pgm` and `<world>_landmarks.yaml` | `map_saver_cli`, `/landmark_map/save` |
+| 5. (optional) Survey | Re-map the markers while localising with AMCL on the saved map, so they share the exact frame navigation uses | `landmark_map` parameter `survey:=true`, as `tools/eval/run_benchmark.py --survey` runs it |
+
+The tour starts along the robot's heading and only turns once the scan has structure to lock on to: turning in
+place at the very start, with nothing yet in the map, left a heading offset in early tests.
 
 Odometry in simulation is not Gazebo's exact pose: `odom_drift` adds what a walking robot accumulates (stride
 scale error, sideways slip, heading drift per metre and per turn, noise). Without that, localisation has nothing

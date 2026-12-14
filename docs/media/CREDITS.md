@@ -12,7 +12,7 @@ How each file is produced (all inside the simulation image):
 
 | File | Script |
 |---|---|
-| `mapping_office.mp4` (4x speed) | `tools/docs/record_clip.sh mapping`, then `tools/docs/make_media.sh` |
+| `mapping_office.mp4` (4x speed), `mapping_office_final.png` | `ROBOT=a2 WORLD=office CHASE_ARGS='--side 0 --back 1.8 --height-above 2.7' tools/docs/record_clip.sh mapside`, then `tools/docs/make_media.sh mapside a2 office` |
 | `navigation_office.mp4` (2x speed), `rviz_navigation.png` | `tools/docs/record_clip.sh navigation`, then `tools/docs/make_media.sh` |
 | `go2_office.mp4`, `a2_warehouse.mp4`, `as2_corridor.mp4` (2x speed), `demo.gif` | `ROBOT=<robot> WORLD=<world> ROUTE=<route> CHASE_ARGS='--side 0 --back 1.8 --height-above 2.7' tools/docs/record_clip.sh walk` (3.1 m for the warehouse shelves), then `tools/docs/make_media.sh walk <robot> <world> "<title>"`; the GIF is a 9 s cut of `go2_office.mp4` |
 | `aruco_view.png` | `tools/docs/record_aruco.py` |
