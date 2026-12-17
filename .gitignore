@@ -15,6 +15,10 @@ __pycache__/
 # Official Unitree models are fetched by scripts/fetch_unitree_models.sh (BSD-3, ~100 MB)
 src/qnav_description/models/unitree/
 
+# Person detector and 3D people, fetched by scripts/fetch_perception_models.sh (Apache-2.0 and CC0, ~90 MB)
+src/qnav_perception/models/
+src/qnav_sim/models/people/
+
 # Working notes
 .orquesta/
 

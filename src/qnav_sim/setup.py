@@ -34,5 +34,7 @@ setup(
     license="MIT",
     tests_require=["pytest"],
     entry_points={"console_scripts": ["odom_drift = qnav_sim.odom_drift:main",
-                                      "leg_animator = qnav_sim.leg_animator:main"]},
+                                      "leg_animator = qnav_sim.leg_animator:main",
+                                      "truth_viz = qnav_sim.truth_viz:main",
+                                      "pedestrians = qnav_sim.pedestrians:main"]},
 )

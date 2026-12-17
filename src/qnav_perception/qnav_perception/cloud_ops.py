@@ -47,6 +47,13 @@ def box_from_footprint(footprint, margin: float = 0.05, z_max: float = 0.7) -> n
                      fp[:, 1].min() - margin, fp[:, 1].max() + margin, 0.0, z_max])
 
 
+def inside_box(p: np.ndarray, box) -> np.ndarray:
+    """Which points lie in the robot's body box (x0, x1, y0, y1, z0, z1)."""
+    x, y, z = p[:, 0], p[:, 1], p[:, 2]
+    x0, x1, y0, y1, z0, z1 = box
+    return (x >= x0) & (x <= x1) & (y >= y0) & (y <= y1) & (z >= z0) & (z <= z1)
+
+
 def crop_points(points: np.ndarray, body_box, min_z: float = 0.05, max_z: float = 1.5,
                 max_range: float = 12.0) -> np.ndarray:
     """Keep the points of a base_footprint cloud that describe the world, not the robot.
@@ -58,6 +65,53 @@ def crop_points(points: np.ndarray, body_box, min_z: float = 0.05, max_z: float 
     p = points[finite]
     x, y, z = p[:, 0], p[:, 1], p[:, 2]
     keep = (z >= min_z) & (z <= max_z) & (x * x + y * y <= max_range * max_range)
-    x0, x1, y0, y1, z0, z1 = body_box
-    keep &= ~((x >= x0) & (x <= x1) & (y >= y0) & (y <= y1) & (z >= z0) & (z <= z1))
+    keep &= ~inside_box(p, body_box)
     return p[keep]
+
+
+class CloudRounds:
+    """Collect one cloud of every LiDAR before merging them.
+
+    Each LiDAR gives one cloud per turn, in any order. A round is complete when every active LiDAR has contributed. If
+    one sends its next cloud first, another has missed its turn: what there is goes out and a new round begins. Nothing
+    is compared with a clock, so a simulator slower than real time or a late message cannot make a LiDAR disappear.
+    """
+
+    def __init__(self):
+        self.pending: dict = {}
+
+    def add(self, topic: str, cloud, active) -> dict | None:
+        """Add a cloud; return the finished round {topic: cloud}, or None while somebody is missing."""
+        done = None
+        if topic in self.pending:
+            done, self.pending = self.pending, {}
+        self.pending[topic] = cloud
+        if done is None and all(t in self.pending for t in active):
+            done, self.pending = self.pending, {}
+        return done
+
+
+def free_endpoints(seen: np.ndarray, obstacles: np.ndarray, max_range: float = 7.0, max_height: float = 0.6,
+                   margin: float = 0.1, bins: int = 720) -> np.ndarray:
+    """(N, 3) points up to which the way is proven free, one per direction around the robot.
+
+    seen: every return that is not the robot's own body, floor and far walls included; obstacles: the ones that were kept.
+    A beam that reached the floor or a distant wall crossed free space. The obstacle clouds do not contain those beams,
+    so without this nothing erases somebody who has walked away from a costmap when there is only open space behind
+    them. Returns higher than max_height prove nothing: their beam went over people's heads. Directions without any
+    return, such as those hidden by the robot's body, are left out.
+    """
+    def nearest_bin(p):
+        return np.floor((np.arctan2(p[:, 1], p[:, 0]) + np.pi) / (2 * np.pi) * bins).astype(int) % bins
+
+    reach, hit = np.zeros(bins), np.full(bins, np.inf)
+    low = seen[seen[:, 2] <= max_height]
+    np.maximum.at(reach, nearest_bin(low), np.hypot(low[:, 0], low[:, 1]))
+    np.minimum.at(hit, nearest_bin(obstacles), np.hypot(obstacles[:, 0], obstacles[:, 1]))
+    # the beams can be sparser than the bins: lend each direction what its neighbours saw
+    reach = np.maximum.reduce([reach, np.roll(reach, 1), np.roll(reach, -1)])
+    hit = np.minimum.reduce([hit, np.roll(hit, 1), np.roll(hit, -1)])
+    r = np.minimum(np.minimum(reach, hit - margin), max_range)
+    ok = r > margin
+    a = (np.arange(bins)[ok] + 0.5) * 2 * np.pi / bins - np.pi
+    return np.stack([r[ok] * np.cos(a), r[ok] * np.sin(a), np.full(ok.sum(), 0.3)], 1).astype(np.float32)

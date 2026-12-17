@@ -1,0 +1,5 @@
+<library path="qnav_people_layer">
+  <class type="qnav_prediction::PeopleLayer" base_class_type="nav2_costmap_2d::Layer">
+    <description>Makes the places where the robot would meet a walking person expensive for the planner</description>
+  </class>
+</library>

@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>qnav_prediction</name>
+  <version>0.1.0</version>
+  <description>Nav2 plugins that use where people are going: an MPPI critic and a costmap layer.</description>
+  <maintainer email="rafasotop15@gmail.com">Rafael Soto Padilla</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>pluginlib</depend>
+  <depend>nav2_costmap_2d</depend>
+  <depend>nav2_mppi_controller</depend>
+  <depend>qnav_interfaces</depend>
+  <depend>tf2_ros</depend>
+  <test_depend>ament_cmake_gtest</test_depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+    <nav2_mppi_controller plugin="${prefix}/critics.xml"/>
+    <nav2_costmap_2d plugin="${prefix}/layers.xml"/>
+  </export>
+</package>

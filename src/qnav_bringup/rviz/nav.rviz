@@ -1,6 +1,7 @@
 # RViz2 view for mapping / navigation: fixed frame map, top-down.
 # Colours: scan red, filtered cloud by height, global plan blue, local plan yellow,
-# fused pose green, AMCL pose purple, routes dark slate (active: orange, reached: green, skipped: red).
+# fused pose green, AMCL pose purple, truth path black, odometry path grey,
+# estimate path green, pedestrians brown, tracks pink, routes dark slate (active: orange, reached: green, skipped: red).
 Panels:
 - Class: rviz_common/Displays
   Name: Displays
@@ -308,6 +309,113 @@ Visualization Manager:
     Median window: 5
     Min Value: 0
     Max Value: 1
+    Enabled: true
+  - Class: rviz_default_plugins/Path
+    Name: Truth path (black)
+    Topic:
+      Depth: 5
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /viz/truth_path
+    Color: 17; 24; 39
+    Alpha: 1
+    Line Style: Billboards
+    Line Width: 0.04
+    Pose Style: None
+    Buffer Length: 1
+    Offset:
+      X: 0
+      Y: 0
+      Z: 0.03
+    Enabled: true
+  - Class: rviz_default_plugins/Path
+    Name: Odometry path (violet)
+    Topic:
+      Depth: 5
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /viz/odom_path
+    Color: 124; 58; 237
+    Alpha: 1
+    Line Style: Billboards
+    Line Width: 0.04
+    Pose Style: None
+    Buffer Length: 1
+    Offset:
+      X: 0
+      Y: 0
+      Z: 0.02
+    Enabled: true
+  - Class: rviz_default_plugins/Path
+    Name: Estimate path (green)
+    Topic:
+      Depth: 5
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /viz/estimate_path
+    Color: 22; 163; 74
+    Alpha: 1
+    Line Style: Billboards
+    Line Width: 0.04
+    Pose Style: None
+    Buffer Length: 1
+    Offset:
+      X: 0
+      Y: 0
+      Z: 0.04
+    Enabled: true
+  - Class: rviz_default_plugins/MarkerArray
+    Name: Uncertainty (ellipse, error)
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /viz/uncertainty
+    Namespaces: {}
+    Enabled: true
+  - Class: rviz_default_plugins/MarkerArray
+    Name: Headings (where each pose looks)
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /viz/headings
+    Namespaces: {}
+    Enabled: true
+  - Class: rviz_default_plugins/MarkerArray
+    Name: ArUco overlay (mapped vs seen)
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /viz/aruco_overlay
+    Namespaces: {}
+    Enabled: true
+  - Class: rviz_default_plugins/MarkerArray
+    Name: Pedestrians (ground truth)
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /people/markers
+    Namespaces: {}
+    Enabled: true
+  - Class: rviz_default_plugins/MarkerArray
+    Name: Tracks
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /tracking/markers
+    Namespaces: {}
     Enabled: true
   Enabled: true
   Global Options:

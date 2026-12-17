@@ -6,7 +6,7 @@ easy to read and change. Markers are DICT_4X4_50 ArUco tags, 0.20 m black square
 mounted on walls at 0.45 m (the height of the robots' front cameras). The true marker poses are written
 next to each world: they are only used to score the landmark filter, never fed to the robot.
 
-    python3 tools/make_worlds.py            # needs OpenCV (cv2.aruco)
+    python3 tools/make_worlds.py [world ...]      # needs OpenCV (cv2.aruco); no names = all
 
 It also rasterises every layout into maps/<world>_plan.pgm/.yaml (nav2 map_server format, map frame ==
 world frame). These "floor-plan" maps are exact, so a localisation benchmark that uses them measures the
@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import math
 import os
+import sys
 
 import cv2
 import numpy as np
@@ -102,6 +103,18 @@ def corridor():
     return walls, boxes, markers
 
 
+def hall():
+    # 24 x 11 m open lobby with four pillars: room to walk around somebody, so it tests how the robot deals with people
+    # who cross its way
+    walls = [((-12, -5.5), (12, -5.5)), ((-12, 5.5), (12, 5.5)), ((-12, -5.5), (-12, 5.5)), ((12, -5.5), (12, 5.5))]
+    boxes = [(x, y, 0.6, 0.6, 2.0) for x in (-4.0, 4.0) for y in (-3.6, 3.6)]
+    w = WALL_T / 2 + 0.006
+    markers = [(0, -12 + w, -1.2, 0.0), (1, -12 + w, 1.2, 0.0), (2, 12 - w, -1.2, math.pi), (3, 12 - w, 1.2, math.pi)]
+    for i, x in enumerate((-8.0, 0.0, 8.0)):
+        markers += [(4 + 2 * i, x, 5.5 - w, -math.pi / 2), (5 + 2 * i, x, -5.5 + w, math.pi / 2)]
+    return walls, boxes, markers
+
+
 PLAN_RES = 0.05         # floor-plan map resolution [m/cell]
 PLAN_MARGIN = 0.5       # free space kept around the outer walls [m]
 
@@ -148,7 +161,7 @@ def write_plan(name, walls, boxes):
                 "negate: 0\noccupied_thresh: 0.65\nfree_thresh: 0.25\n")
 
 
-WORLDS = {"office": office, "warehouse": warehouse, "corridor": corridor}
+WORLDS = {"office": office, "warehouse": warehouse, "corridor": corridor, "hall": hall}
 
 
 # ------------------------------------------------------------------------------------------------ SDF
@@ -259,9 +272,10 @@ def world_sdf(name, walls, boxes, markers):
 """
 
 
-def main() -> None:
+def main(names) -> None:
     ids = set()
-    for name, make in WORLDS.items():
+    for name in names or WORLDS:
+        make = WORLDS[name]
         walls, boxes, markers = make()
         with open(os.path.join(PKG, "worlds", f"{name}.sdf"), "w") as f:
             f.write(world_sdf(name, walls, boxes, markers))
@@ -280,4 +294,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])

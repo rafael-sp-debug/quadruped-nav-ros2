@@ -1,0 +1,10 @@
+# Back and forth through the middle of the hall, across the way of the people in worlds/hall_people.yaml.
+frame: map
+routes:
+  back_and_forth:
+    loop: true
+    waypoints:
+      - {name: west,      x: -9.0, y: 0.0, yaw: 0.0, end_leg: true}
+      - {name: mid_out,   x:  0.0, y: 0.0, yaw: 0.0}
+      - {name: east,      x:  9.0, y: 0.0, yaw: 3.1416, end_leg: true}
+      - {name: mid_back,  x:  0.0, y: 0.0, yaw: 3.1416}

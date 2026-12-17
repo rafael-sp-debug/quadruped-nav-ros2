@@ -1,0 +1,31 @@
+# Pedestrian script for the hall world (map frame == Gazebo world frame). Format as in office_people.yaml, plus
+# yields: false = this person does not step aside for the robot (they still avoid the walls and each other).
+# The robot goes back and forth along y = 0. Four people cross that line at right angles and one walks against it, all
+# at different speeds, so every lap meets them at other moments. Avoiding them is entirely up to the robot.
+frame: map
+people:
+  - name: crosser_1
+    speed: 1.0
+    yields: false
+    start_delay: 0.0
+    waypoints: [[-6.0, -4.5], [-6.0, 4.5]]
+  - name: crosser_2
+    speed: 1.2
+    yields: false
+    start_delay: 2.0
+    waypoints: [[-1.5, 4.5], [-1.5, -4.5]]
+  - name: crosser_3          # diagonally
+    speed: 0.8
+    yields: false
+    start_delay: 4.0
+    waypoints: [[0.5, -4.5], [3.0, 4.5]]
+  - name: crosser_4
+    speed: 1.1
+    yields: false
+    start_delay: 1.0
+    waypoints: [[6.5, 4.5], [6.5, -4.5]]
+  - name: against_1          # along the robot's own line
+    speed: 0.9
+    yields: false
+    start_delay: 6.0
+    waypoints: [[10.0, 0.2], [-10.0, 0.2]]

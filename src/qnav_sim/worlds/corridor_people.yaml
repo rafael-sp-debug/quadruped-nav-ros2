@@ -1,0 +1,24 @@
+# Pedestrian script for the corridor world (map frame == Gazebo world frame). Format as in office_people.yaml:
+# name (unique), speed [m/s], loop (true: repeat from the first waypoint, false: stop at the last),
+# start_delay [s], waypoints [[x, y], ...] (>= 2, map frame).
+# Room to pass: the clear width is 2.4 m, the widest robot is 0.46 m and a person 0.50 m. The robot walks along y = 0,
+# so people keep 0.75 m to its side: about 0.25 m free on both sides of them. Pillars at (-12, 1.05) and
+# (4, -1.05); the south lane bends around the second one. The robot starts at (-16.5, 0).
+frame: map
+people:
+  - name: walker_1           # north lane, shuttles between x = 14 and x = -8
+    speed: 1.0
+    loop: true
+    start_delay: 0.0
+    waypoints: [[14.0, 0.75], [-8.0, 0.75]]
+  - name: walker_2           # south lane, shuttles between x = 17 and x = -4, around the pillar at x = 4
+    speed: 1.2
+    loop: true
+    start_delay: 15.0
+    waypoints: [[17.0, -0.75], [5.2, -0.75], [4.4, -0.45], [3.6, -0.45], [2.8, -0.75], [-4.0, -0.75],
+                [2.8, -0.75], [3.6, -0.45], [4.4, -0.45], [5.2, -0.75]]
+  - name: walker_3           # south lane, west part
+    speed: 0.9
+    loop: true
+    start_delay: 30.0
+    waypoints: [[-6.0, -0.75], [-14.0, -0.75]]

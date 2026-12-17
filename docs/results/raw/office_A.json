@@ -6,6 +6,9 @@
  "route": "patrol",
  "rear_lidar": "true",
  "tag": "",
+ "people": false,
+ "dynamic_filter": false,
+ "prediction": true,
  "start_pose": [
   -8.0,
   0.0,
@@ -20,12 +23,12 @@
  "route_final": {
   "route": "patrol",
   "state": "running",
-  "waypoint": 8,
-  "waypoint_name": "ne_door_hall",
+  "waypoint": 9,
+  "waypoint_name": "ne_room",
   "total": 11,
   "lap": 0,
   "loop": true,
-  "retries": 3,
+  "retries": 4,
   "failures": [
    {
     "index": 6,
@@ -35,6 +38,11 @@
    {
     "index": 7,
     "name": "se_room",
+    "lap": 0
+   },
+   {
+    "index": 8,
+    "name": "ne_door_hall",
     "lap": 0
    }
   ]
@@ -57,11 +65,11 @@
   "ekf_recoveries": 0,
   "marker_relocalizations": 0,
   "odom_stale_events": 0,
-  "x": -1.403,
-  "y": -0.11,
-  "yaw": 0.754,
-  "sigma_xy": 0.9837,
-  "sigma_yaw": 0.3174
+  "x": 0.642,
+  "y": 1.952,
+  "yaw": -1.123,
+  "sigma_xy": 1.3048,
+  "sigma_yaw": 0.2225
  },
  "stats_at_start": {
   "marker_used": 0,

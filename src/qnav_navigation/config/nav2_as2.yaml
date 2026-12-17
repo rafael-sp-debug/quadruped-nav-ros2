@@ -111,6 +111,7 @@ controller_server:
       - PathAlignCritic
       - PathFollowCritic
       - PathAngleCritic
+      - PeopleCritic
       ConstraintCritic:
         enabled: true
         cost_power: 1
@@ -159,6 +160,16 @@ controller_server:
         threshold_to_consider: 0.5
         max_angle_to_furthest: 1.0
         mode: 0
+      PeopleCritic:
+        enabled: true
+        topic: /tracking/objects
+        max_age: 0.5
+        body_radius: 0.25
+        comfort_distance: 0.5
+        spread: 0.1
+        memory: 2.0
+        collision_weight: 200.0
+        comfort_weight: 30.0
 local_costmap:
   local_costmap:
     ros__parameters:
@@ -174,40 +185,39 @@ local_costmap:
       footprint: '[[0.340, 0.190], [0.340, -0.190], [-0.390, -0.190], [-0.390, 0.190]]'
       footprint_padding: 0.02
       plugins:
-      - voxel_layer
+      - obstacle_layer
       - inflation_layer
-      voxel_layer:
-        plugin: nav2_costmap_2d::VoxelLayer
+      obstacle_layer:
+        plugin: nav2_costmap_2d::ObstacleLayer
         enabled: true
-        publish_voxel_map: false
-        origin_z: 0.0
-        z_resolution: 0.1
-        z_voxels: 16
-        max_obstacle_height: 1.2
-        mark_threshold: 0
-        observation_sources: scan cloud
+        observation_sources: scan cloud free
         scan:
           topic: /scan
           data_type: LaserScan
-          clearing: true
+          clearing: false
           marking: true
           min_obstacle_height: 0.0
           max_obstacle_height: 2.0
-          raytrace_min_range: 0.0
-          raytrace_max_range: 4.0
           obstacle_min_range: 0.0
           obstacle_max_range: 3.5
         cloud:
           topic: /points_filtered
           data_type: PointCloud2
-          clearing: true
+          clearing: false
           marking: true
           min_obstacle_height: 0.1
           max_obstacle_height: 1.2
-          raytrace_min_range: 0.0
-          raytrace_max_range: 4.0
           obstacle_min_range: 0.0
           obstacle_max_range: 3.5
+        free:
+          topic: /points_free
+          data_type: PointCloud2
+          clearing: true
+          marking: false
+          min_obstacle_height: 0.0
+          max_obstacle_height: 2.0
+          raytrace_min_range: 0.0
+          raytrace_max_range: 4.0
       inflation_layer:
         plugin: nav2_costmap_2d::InflationLayer
         cost_scaling_factor: 4.0
@@ -229,28 +239,46 @@ global_costmap:
       - static_layer
       - obstacle_layer
       - inflation_layer
+      - people_layer
       static_layer:
         plugin: nav2_costmap_2d::StaticLayer
         map_subscribe_transient_local: true
       obstacle_layer:
         plugin: nav2_costmap_2d::ObstacleLayer
         enabled: true
-        observation_sources: scan
+        observation_sources: scan free
         scan:
           topic: /scan
           data_type: LaserScan
-          clearing: true
+          clearing: false
           marking: true
+          min_obstacle_height: 0.0
+          max_obstacle_height: 2.0
+          obstacle_min_range: 0.0
+          obstacle_max_range: 6.0
+        free:
+          topic: /points_free
+          data_type: PointCloud2
+          clearing: true
+          marking: false
           min_obstacle_height: 0.0
           max_obstacle_height: 2.0
           raytrace_min_range: 0.0
           raytrace_max_range: 6.5
-          obstacle_min_range: 0.0
-          obstacle_max_range: 6.0
       inflation_layer:
         plugin: nav2_costmap_2d::InflationLayer
         cost_scaling_factor: 3.0
         inflation_radius: 0.55
+      people_layer:
+        plugin: qnav_prediction::PeopleLayer
+        enabled: true
+        topic: /tracking/objects
+        max_age: 0.5
+        horizon: 5.0
+        cruise_speed: 0.7
+        tolerance: 1.5
+        reach: 0.8
+        max_cost: 200.0
       always_send_full_costmap: true
 planner_server:
   ros__parameters:

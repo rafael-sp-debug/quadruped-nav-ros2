@@ -16,7 +16,7 @@ from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import PointCloud2, PointField
 from tf2_ros import Buffer, TransformException, TransformListener
 
-from qnav_perception.cloud_ops import box_from_footprint, cloud_xyz, crop_points, transform_points
+from qnav_perception.cloud_ops import CloudRounds, box_from_footprint, cloud_xyz, crop_points, free_endpoints, inside_box, transform_points
 
 
 def _quat_matrix(q) -> np.ndarray:
@@ -42,7 +42,6 @@ class CloudSelfFilter(Node):
         self.min_z = d("min_z", 0.05).value
         self.max_z = d("max_z", 1.5).value
         self.max_range = d("max_range", 12.0).value
-        self.stale = d("stale_s", 0.1).value
 
         box = None
         if robot:
@@ -68,10 +67,11 @@ class CloudSelfFilter(Node):
         self.tf = Buffer()
         self.tf_listener = TransformListener(self.tf, self)
         self.pub = self.create_publisher(PointCloud2, self.output_topic, qos_profile_sensor_data)
-        self.cache: dict[str, tuple[float, np.ndarray]] = {}
-        for i, topic in enumerate(self.input_topics):
-            self.create_subscription(PointCloud2, topic, lambda m, t=topic, first=(i == 0): self.on_cloud(m, t, first),
-                                     qos_profile_sensor_data)
+        # how far the way is proven free in each direction: what the costmaps use to erase obstacles that have left
+        self.free_pub = self.create_publisher(PointCloud2, d("free_topic", "/points_free").value, qos_profile_sensor_data)
+        self.rounds = CloudRounds()
+        for topic in self.input_topics:
+            self.create_subscription(PointCloud2, topic, lambda m, t=topic: self.on_cloud(m, t), qos_profile_sensor_data)
         self.last_ms = 0.0
         self.sum_ms = 0.0
         self.count = 0
@@ -81,7 +81,7 @@ class CloudSelfFilter(Node):
         self.create_timer(10.0, self.report)
         self.create_timer(1.0, self.watchdog)
 
-    def on_cloud(self, msg: PointCloud2, topic: str, first: bool):
+    def on_cloud(self, msg: PointCloud2, topic: str):
         t0 = time.perf_counter()
         self.last_seen[topic] = time.monotonic()
         if topic in self.silent:
@@ -98,17 +98,21 @@ class CloudSelfFilter(Node):
         pts = cloud_xyz(msg.data, msg.point_step, fields, msg.width * msg.height, msg.is_bigendian)
         pts = pts[np.isfinite(pts).all(axis=1)]     # sensors report misses as inf/NaN; drop before the matmul
         pts = transform_points(pts, _quat_matrix(tr.rotation), [tr.translation.x, tr.translation.y, tr.translation.z])
+        seen = pts[~inside_box(pts, self.box)]
         pts = crop_points(pts, self.box, self.min_z, self.max_z, self.max_range)
-        now = time.monotonic()
-        self.cache[topic] = (now, pts)
-        if first:
-            parts = [p for (t, p) in self.cache.values() if now - t <= self.stale]
-            self.publish(msg.header.stamp, np.concatenate(parts) if parts else np.zeros((0, 3), np.float32))
+        complete = self.rounds.add(topic, (msg.header.stamp, pts, seen), [t for t in self.input_topics if t not in self.silent])
+        if complete:
+            # the first input gives the time of the merged cloud
+            stamp = next(complete[t][0] for t in self.input_topics if t in complete)
+            obstacles = np.concatenate([c[1] for c in complete.values()])
+            self.publish(self.pub, stamp, obstacles)
+            if self.free_pub.get_subscription_count():
+                self.publish(self.free_pub, stamp, free_endpoints(np.concatenate([c[2] for c in complete.values()]), obstacles))
         self.last_ms = (time.perf_counter() - t0) * 1e3
         self.sum_ms += self.last_ms
         self.count += 1
 
-    def publish(self, stamp, pts: np.ndarray):
+    def publish(self, pub, stamp, pts: np.ndarray):
         out = PointCloud2()
         out.header.stamp = stamp
         out.header.frame_id = self.target_frame
@@ -116,7 +120,7 @@ class CloudSelfFilter(Node):
         out.fields = [PointField(name=n, offset=4 * i, datatype=PointField.FLOAT32, count=1) for i, n in enumerate("xyz")]
         out.is_bigendian, out.point_step, out.row_step, out.is_dense = False, 12, 12 * len(pts), True
         out.data = np.ascontiguousarray(pts, np.float32).tobytes()
-        self.pub.publish(out)
+        pub.publish(out)
 
     def watchdog(self):
         """Make a dead LiDAR visible: a silent input otherwise just shrinks the scan without any error."""

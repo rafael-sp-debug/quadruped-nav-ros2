@@ -4,7 +4,7 @@ from glob import glob
 from setuptools import setup
 
 PACKAGE = "qnav_perception"
-DATA_DIRS = ["config", "launch"]
+DATA_DIRS = ["config", "launch", "models"]
 
 
 def tree(directory):
@@ -33,5 +33,6 @@ setup(
     description=open("package.xml").read().split("<description>")[1].split("</description>")[0],
     license="MIT",
     tests_require=["pytest"],
-    entry_points={"console_scripts": ["cloud_self_filter = qnav_perception.cloud_self_filter:main", "aruco_detector = qnav_perception.aruco_detector:main"]},
+    entry_points={"console_scripts": ["cloud_self_filter = qnav_perception.cloud_self_filter:main", "aruco_detector = qnav_perception.aruco_detector:main",
+                                      "person_detector = qnav_perception.person_detector:main"]},
 )

@@ -1,0 +1,21 @@
+# Pedestrian script for the warehouse world (map frame == Gazebo world frame). Format as in office_people.yaml:
+# name (unique), speed [m/s], loop (true: repeat from the first waypoint, false: stop at the last),
+# start_delay [s], waypoints [[x, y], ...] (>= 2, map frame).
+# Aisles centred at y = -3.35, 0, 3.35 (2.4 m clear) and a cross aisle at |x| < 2. The robot starts at (-8, -3.35).
+frame: map
+people:
+  - name: picker_south       # shuttles along the south aisle (y = -3.35), 0.75 m beside the robot's line
+    speed: 1.0
+    loop: true
+    start_delay: 0.0
+    waypoints: [[9.0, -2.6], [-4.0, -2.6]]
+  - name: picker_centre      # shuttles along the middle aisle (y = 0)
+    speed: 1.1
+    loop: true
+    start_delay: 8.0
+    waypoints: [[9.0, 0.75], [-9.0, 0.75]]
+  - name: forklift_walker    # up and down the cross aisle (x = 0)
+    speed: 0.9
+    loop: true
+    start_delay: 4.0
+    waypoints: [[0.4, -6.5], [0.4, 5.5]]

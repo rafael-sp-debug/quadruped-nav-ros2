@@ -18,6 +18,7 @@ def _setup(context):
     mode = LaunchConfiguration("mode").perform(context)
     landmarks = LaunchConfiguration("landmarks").perform(context)
     use_sim = {"use_sim_time": LaunchConfiguration("use_sim_time").perform(context).lower() == "true"}
+    scan_topic = LaunchConfiguration("scan_topic").perform(context)
     if mode not in ("localization", "mapping"):
         raise RuntimeError(f"mode must be localization or mapping, got {mode!r}")
 
@@ -28,7 +29,8 @@ def _setup(context):
     return [
         Node(package="nav2_map_server", executable="map_server", name="map_server", output="screen",
              parameters=[params, use_sim, {"yaml_filename": LaunchConfiguration("map").perform(context)}]),
-        Node(package="nav2_amcl", executable="amcl", name="amcl", output="screen", parameters=[params, use_sim]),
+        Node(package="nav2_amcl", executable="amcl", name="amcl", output="screen",
+             parameters=[params, use_sim, {"scan_topic": scan_topic}]),
         Node(package="nav2_lifecycle_manager", executable="lifecycle_manager", name="lifecycle_manager_localization",
              output="screen", parameters=[params, use_sim]),
         Node(package="qnav_localization", executable="landmark_map", name="landmark_map", output="screen",
@@ -45,6 +47,8 @@ def generate_launch_description():
         DeclareLaunchArgument("landmarks", default_value="landmarks.yaml",
                               description="landmark yaml: loaded in localization mode, written in both"),
         DeclareLaunchArgument("use_sim_time", default_value="true"),
+        DeclareLaunchArgument("scan_topic", default_value="/scan",
+                              description="LaserScan topic AMCL reads (/scan_static = moving objects removed)"),
         DeclareLaunchArgument("mode", default_value="localization", description="localization | mapping"),
         OpaqueFunction(function=_setup),
     ])

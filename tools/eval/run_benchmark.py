@@ -41,9 +41,10 @@ import time
 
 import numpy as np
 import rclpy
-from geometry_msgs.msg import PoseWithCovarianceStamped, Twist
+from geometry_msgs.msg import PoseArray, PoseWithCovarianceStamped, Twist
 from nav_msgs.msg import Odometry
 from qnav_bringup.scenario_runner import body_command
+from qnav_interfaces.msg import TrackedObjectArray
 from qnav_interfaces.srv import StartRoute
 from rcl_interfaces.msg import Parameter, ParameterType, ParameterValue
 from rcl_interfaces.srv import SetParameters
@@ -56,6 +57,7 @@ CONFIGS = {  # name -> (use_amcl, use_markers)
     "A": (False, False),
     "B": (True, False),
     "C": (True, True),
+    "D": (False, True),
 }
 # scenario -> robot, world, spawn pose (x, y, yaw), route, max sim seconds
 SCENARIOS = {
@@ -72,10 +74,24 @@ SCENARIOS = {
     # cannot tell where along the corridor it is
     "kidnapped_corridor": dict(robot="a2", world="corridor", pose=(-8.0, 0.0, 0.0), offset=(3.3, 0.0, 0.0),
                                route=None, max_time=150.0, path=[(-8.0, 0.0), (14.0, 0.0)]),
+    # same as the scenarios above, plus pedestrians (worlds/<world>_people.yaml) and the moving-object tracker
+    "office_people": dict(robot="a2", world="office", pose=(-8.0, 0.0, 0.0), route="patrol", max_time=240.0,
+                          people=True),
+    "corridor_people": dict(robot="a2", world="corridor", pose=(-16.5, 0.0, 0.0), route="end_to_end",
+                            max_time=300.0, people=True),
+    # people who never step aside cross the robot's way (worlds/hall_people.yaml): avoiding them is up to the robot
+    "hall_people": dict(robot="a2", world="hall", pose=(-9.0, 0.0, 0.0), route="back_and_forth", loop=True,
+                        max_time=240.0, people=True),
+    "hall": dict(robot="a2", world="hall", pose=(-9.0, 0.0, 0.0), route="back_and_forth", loop=True, max_time=240.0),
+    "kidnapped_people": dict(robot="a2", world="warehouse", pose=(-8.0, -3.35, 0.0), offset=(0.0, 3.35, 0.0),
+                             route=None, max_time=150.0, people=True,
+                             path=[(-8.0, -3.35), (8.0, -3.35), (-8.0, -3.35)]),
 }
 COLUMNS = ["t", "truth_x", "truth_y", "truth_yaw", "odom_x", "odom_y", "odom_yaw", "amcl_x", "amcl_y",
            "amcl_yaw", "loc_x", "loc_y", "loc_yaw", "cov_xy", "cov_yaw", "marker_used", "marker_rejected",
-           "amcl_used", "amcl_rejected", "route_state", "route_waypoint"]
+           "amcl_used", "amcl_rejected", "route_state", "route_waypoint", "loc_var_x", "loc_var_y", "loc_cov_xy"]
+PEOPLE_COLUMNS = ["t", "person", "x", "y"]
+TRACK_COLUMNS = ["t", "stamp", "id", "x", "y", "vx", "vy", "confirmed", "moving", "person"]
 
 
 def yaw_of(q) -> float:
@@ -108,8 +124,28 @@ class Bench(Node):
         self.init_pub = self.create_publisher(PoseWithCovarianceStamped, "/initialpose", 1)
         self.cmd = self.create_publisher(Twist, "/cmd_vel", 10)
         self.rows: list[list] = []
+        self.people_rows: list[list] = []
+        self.track_rows: list[list] = []
+        self.people = None          # latest /people/ground_truth
+        self.tracking_stats: dict = {}
         self.align = None          # map <- odom, from the true start pose
         self.t0 = None
+
+    def enable_people_topics(self):
+        """Subscribe to the pedestrian truth and the tracker output (only for scenarios with pedestrians)."""
+        self.create_subscription(PoseArray, "/people/ground_truth", lambda m: setattr(self, "people", m), 10)
+        self.create_subscription(TrackedObjectArray, "/tracking/objects", self.on_tracks, 10)
+        self.create_subscription(String, "/tracking/stats", lambda m: setattr(self, "tracking_stats", json.loads(m.data)), 5)
+
+    def on_tracks(self, msg):
+        if self.t0 is None:
+            return
+        # t and stamp share one origin: the node clock and the message stamps are both simulation time
+        stamp = msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9 - self.t0
+        t = self.now() - self.t0
+        for o in msg.objects:
+            self.track_rows.append([round(t, 3), round(stamp, 3), o.id, round(o.position.x, 4), round(o.position.y, 4),
+                                    round(o.velocity.x, 4), round(o.velocity.y, 4), o.confirmed, o.moving, o.person])
 
     # ------------------------------------------------------------------------------ helpers
     def now(self) -> float:
@@ -191,7 +227,11 @@ class Bench(Node):
             round(self.now() - self.t0, 3), *(round(v, 4) for v in truth), round(ox, 4), round(oy, 4), round(oyaw, 4),
             ax, ay, ayaw, tl.position.x, tl.position.y, yaw_of(tl.orientation), c[0] + c[7], c[35],
             s.get("marker_used", 0), s.get("marker_rejected", 0), s.get("amcl_used", 0), s.get("amcl_rejected", 0),
-            self.route.get("state", ""), self.route.get("waypoint", "")])
+            self.route.get("state", ""), self.route.get("waypoint", ""), c[0], c[7], c[1]])
+        if self.people is not None:
+            t = round(self.now() - self.t0, 3)
+            for i, p in enumerate(self.people.poses):
+                self.people_rows.append([t, i, round(p.position.x, 4), round(p.position.y, 4)])
 
     def record_until(self, done, max_time):
         """Sample at 10 Hz of sim time until done() or max_time sim seconds after the first sample."""
@@ -230,12 +270,18 @@ class Bench(Node):
         return step
 
 
-def start_launch(sc, landmarks_copy, log_path, rear_lidar="true"):
+def start_launch(sc, landmarks_copy, log_path, rear_lidar="true", dynamic_filter=False, predict=True):
     plan = f"{REPO}/src/qnav_sim/maps/{sc['world']}_plan.yaml"
     x, y, yaw = sc["pose"]
     cmd = ["ros2", "launch", "qnav_bringup", "navigation.launch.py", f"robot:={sc['robot']}",
            f"world:={sc['world']}", f"map:={plan}", f"landmarks:={landmarks_copy}", "rviz:=false",
            f"rear_lidar:={rear_lidar}", "walk:=false", f"x:={x}", f"y:={y}", f"yaw:={yaw}", f"initial_pose:={'false' if 'offset' in sc else 'true'}"]
+    if sc.get("people"):
+        cmd += ["people:=true", "tracking:=true"]
+    if not predict:
+        cmd.append("predict_people:=false")
+    if dynamic_filter:
+        cmd.append("dynamic_filter:=true")
     log = open(log_path, "w")
     return subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
                             start_new_session=True), log
@@ -255,16 +301,25 @@ def stop_launch(proc, log):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--scenario", required=True, choices=sorted(SCENARIOS))
-    ap.add_argument("--config", required=True, choices=sorted(CONFIGS), help="A odom, B amcl, C amcl+markers")
+    ap.add_argument("--config", required=True, choices=sorted(CONFIGS), help="A odom, B amcl, C amcl+markers, D markers only")
     ap.add_argument("--out", required=True, help="directory for <scenario>_<config>.csv / .json / launch log")
     ap.add_argument("--rear-lidar", default="true", choices=["true", "false"], help="A2 rear LiDAR (launch argument)")
     ap.add_argument("--survey", action="store_true",
                     help="survey the landmarks on the floor-plan map (AMCL only, config B) and save them to --survey-out")
     ap.add_argument("--survey-out", help="directory for <world>_landmarks_survey.yaml (with --survey)")
     ap.add_argument("--tag", default="", help="suffix for the output file names (e.g. rear_off)")
+    ap.add_argument("--dynamic-filter", action="store_true",
+                    help="launch with dynamic_filter:=true (AMCL reads the scan without moving objects); default tag 'dyn'")
+    ap.add_argument("--no-prediction", action="store_true",
+                    help="launch with predict_people:=false (people are plain obstacles); default tag 'nopred'")
     ap.add_argument("--max-time", type=float, help="override the scenario's sim-time limit [s]")
     opts = ap.parse_args()
     sc = SCENARIOS[opts.scenario]
+    if opts.dynamic_filter and not opts.tag:
+        opts.tag = "dyn"
+    if opts.no_prediction and not opts.tag:
+        opts.tag = "nopred"
+    people = bool(sc.get("people"))
     max_time = opts.max_time or sc["max_time"]
     os.makedirs(opts.out, exist_ok=True)
     name = f"{opts.scenario}_{opts.config}" + (f"_{opts.tag}" if opts.tag else "")
@@ -281,13 +336,18 @@ def main():
         # surveyed on the same floor-plan map (see --survey); the SLAM-run files live in qnav_bringup/maps
         shutil.copyfile(f"{REPO}/src/qnav_sim/maps/{sc['world']}_landmarks_survey.yaml", landmarks_copy)
 
-    proc, log = start_launch(sc, landmarks_copy, os.path.join(opts.out, f"{name}.launch.log"), opts.rear_lidar)
+    proc, log = start_launch(sc, landmarks_copy, os.path.join(opts.out, f"{name}.launch.log"), opts.rear_lidar, opts.dynamic_filter,
+                             not opts.no_prediction)
     rclpy.init()
     node = None
     meta = {"scenario": opts.scenario, "config": opts.config, "robot": sc["robot"], "world": sc["world"],
-            "route": sc["route"], "rear_lidar": opts.rear_lidar, "tag": opts.tag, "start_pose": sc["pose"], "max_time": max_time, "ended": None, "error": None}
+            "route": sc["route"], "rear_lidar": opts.rear_lidar, "tag": opts.tag, "people": people, "dynamic_filter": opts.dynamic_filter,
+            "prediction": not opts.no_prediction,
+            "start_pose": sc["pose"], "max_time": max_time, "ended": None, "error": None}
     try:
         node = Bench()
+        if people:
+            node.enable_people_topics()
         # --- ready: sensors, localizer seeded, landmarks usable, Nav2 up
         node.wait("simulation topics", lambda: node.truth is not None and node.odom is not None, 180)
         if "offset" in sc:
@@ -320,7 +380,7 @@ def main():
             deadline = time.time() + 180
             while True:
                 req = StartRoute.Request()
-                req.name, req.loop = sc["route"], opts.survey   # survey: loop, more sightings per marker
+                req.name, req.loop = sc["route"], opts.survey or sc.get("loop", False)   # survey: loop, more sightings per marker
                 res = node.call(start, req)
                 if res.accepted:
                     break
@@ -352,6 +412,15 @@ def main():
             w = csv.writer(f)
             w.writerow(COLUMNS)
             w.writerows(node.rows)
+        if people:
+            for suffix, cols, rows in (("people", PEOPLE_COLUMNS, node.people_rows),
+                                       ("tracks", TRACK_COLUMNS, node.track_rows)):
+                with open(os.path.join(opts.out, f"{name}_{suffix}.csv"), "w", newline="") as f:
+                    w = csv.writer(f)
+                    w.writerow(cols)
+                    w.writerows(rows)
+            meta["people_file"] = f"{name}_people.csv"
+            meta["tracking_stats_final"] = node.tracking_stats
         print(f"{name}: {len(node.rows)} samples, ended {meta['ended']}, sim {meta['sim_seconds']} s")
     except Exception as e:          # keep the failure on record, then fail loudly
         meta["error"] = repr(e)

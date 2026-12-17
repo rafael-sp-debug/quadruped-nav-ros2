@@ -1,4 +1,5 @@
-"""Perception chain: LiDAR self filter -> /points_filtered -> /scan, plus the ArUco detector.
+"""Perception chain: LiDAR self filter -> /points_filtered -> /scan, plus the ArUco detector
+and, with person_detection:=true, the person detector of the front camera.
 
     ros2 launch qnav_perception perception.launch.py robot:=a2 [rear_lidar:=true]
 """
@@ -23,7 +24,8 @@ def _setup(context):
     topics = [f"/{l['name']}/points" for l in cfg[robot]["lidars"] if rear or not l.get("optional")]
     params = os.path.join(get_package_share_directory("qnav_perception"), "config", "perception.yaml")
     common = {"use_sim_time": sim_time}
-    return [
+    people = LaunchConfiguration("person_detection").perform(context).lower() == "true"
+    nodes = [
         Node(package="qnav_perception", executable="cloud_self_filter", name="cloud_self_filter", output="screen",
              parameters=[params, {"robot": robot, "input_topics": topics, **common}]),
         Node(package="pointcloud_to_laserscan", executable="pointcloud_to_laserscan_node", name="pointcloud_to_laserscan",
@@ -34,6 +36,11 @@ def _setup(context):
         Node(package="qnav_perception", executable="aruco_detector", name="aruco_detector", output="screen",
              parameters=[params, common]),
     ]
+    if people:
+        nodes.append(Node(package="qnav_perception", executable="person_detector", name="person_detector",
+                          output="screen",
+                          parameters=[LaunchConfiguration("detector_params").perform(context) or params, common]))
+    return nodes
 
 
 def generate_launch_description():
@@ -41,5 +48,9 @@ def generate_launch_description():
         DeclareLaunchArgument("robot", default_value="a2", description="go2 | a2 | as2"),
         DeclareLaunchArgument("use_sim_time", default_value="true"),
         DeclareLaunchArgument("rear_lidar", default_value="false", description="include the optional rear LiDAR (a2)"),
+        DeclareLaunchArgument("person_detection", default_value="false",
+                              description="find people in the front camera image (/camera/people)"),
+        DeclareLaunchArgument("detector_params", default_value="",
+                              description="YAML of the person_detector node, to use another network; empty = perception.yaml"),
         OpaqueFunction(function=_setup),
     ])

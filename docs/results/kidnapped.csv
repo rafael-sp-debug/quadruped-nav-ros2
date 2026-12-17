@@ -1,5 +1,5 @@
 scenario,config,initial_error_m,recovery_time_s,final_error_m,max_error_m,marker_relocalizations,landmarks_usable,duration_s
-kidnapped,B,3.35,,3.527,3.53,0,0,68.9
-kidnapped,C,3.34,,3.481,3.48,0,0,68.9
-kidnapped_corridor,B,3.29,,3.493,3.49,0,5,43.9
-kidnapped_corridor,C,3.3,28.7,0.14,3.74,1,5,43.9
+kidnapped,B,3.34,,3.431,3.44,0,0,68.9
+kidnapped,C,3.34,,3.475,3.48,0,0,68.9
+kidnapped_corridor,B,3.3,,3.78,3.78,0,5,43.9
+kidnapped_corridor,C,3.29,28.2,0.168,3.43,1,5,43.8

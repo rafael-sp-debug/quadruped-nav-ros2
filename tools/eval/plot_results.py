@@ -10,6 +10,8 @@ Writes
     docs/benchmark_robots.svg                  (b2) the same numbers for the three robots in the office
     docs/benchmark_landmarks.svg               (c) landmark map error and uncertainty per marker
     docs/benchmark_kidnapped.svg               (d) recovery from a wrong start pose
+    docs/benchmark_uncertainty.svg             (e) real error vs the error the filter expects, and how its uncertainty evolves
+    docs/results/consistency.csv               share of time the real error is inside the filter's 95 % radius
 
 Needs numpy, PyYAML and matplotlib (all in the simulation image):
 
@@ -31,15 +33,15 @@ import numpy as np  # noqa: E402
 import yaml  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-RAW = os.path.join(ROOT, "docs", "results", "raw")
+RAW = os.environ.get("QNAV_RESULTS_RAW") or os.path.join(ROOT, "docs", "results", "raw")
 RES = os.path.join(ROOT, "docs", "results")
 DOCS = os.path.join(ROOT, "docs")
 
 TEXT = "#222222"
-COLOURS = {"A": "#7f7f7f", "B": "#1f77b4", "C": "#2ca02c"}
+COLOURS = {"A": "#7c3aed", "B": "#1f77b4", "C": "#16a34a", "D": "#e8710a"}
 LABELS = {"A": "Odometry only", "B": "Odometry + AMCL (LiDAR map matching)",
-          "C": "Odometry + AMCL + ArUco markers"}
-SHORT = {"A": "odometry only", "B": "AMCL", "C": "AMCL + ArUco"}
+          "C": "Odometry + AMCL + ArUco markers", "D": "Odometry + ArUco markers (no LiDAR matching)"}
+SHORT = {"A": "odometry only", "B": "AMCL", "C": "AMCL + ArUco", "D": "ArUco only"}
 WORLD_TITLES = {"corridor": "Corridor (40 m, featureless)", "warehouse": "Warehouse (repetitive aisles)",
                 "office": "Office (rooms and doors)"}
 RECOVER_M = 0.3
@@ -268,7 +270,7 @@ def chart_robots(rows):
         return
     fig, ax = plt.subplots(figsize=(6.6, 4.6))
     metrics = [("pos_rmse_m", "RMSE"), ("pos_p95_m", "95th percentile"), ("pos_max_m", "worst case")]
-    palette = ["#2ca02c", "#e69f00", "#9467bd"]   # one colour per robot (not the localizer colours)
+    palette = ["#16a34a", "#e69f00", "#0b7285"]   # one colour per robot (not the localizer colours)
     width = 0.8 / len(picks)
     ymax = max(r[m] for _, r in picks for m, _ in metrics)
     for i, (lab, r) in enumerate(picks):
@@ -300,7 +302,7 @@ def chart_landmarks(rows):
                 ax.set_visible(False)
                 continue
             xs = np.arange(len(rs))
-            ax.bar(xs, [100 * r["error_m"] for r in rs], 0.7, color="#d55e00", label="error vs. true position")
+            ax.bar(xs, [100 * r["error_m"] for r in rs], 0.7, color="#d62839", label="error vs. true position")
             ax.plot(xs, [100 * r["sigma_m"] for r in rs], "D", color="#0b2d5c", ms=5,
                     label="filter's own uncertainty (1 sigma)")
             top = max(100 * max(r["error_m"], r["sigma_m"]) for r in rs)
@@ -382,6 +384,262 @@ def kidnapped_table(data):
     return rows
 
 
+# ------------------------------------------------------------------------------------------- pedestrians
+PEOPLE = [("office", "Office"), ("corridor", "Corridor")]
+DYN = [("", "C", "#16a34a", "nobody around"), ("_people", "C", "#8c564b", "pedestrians"),
+       ("_people", "C_dyn", "#d6336c", "pedestrians + moving-object filter")]
+
+
+def dynamic_table(data):
+    from tracking_eval import people_gap
+    rows = []
+    for scen, _ in PEOPLE + [("kidnapped", "")]:
+        for suffix, cfg, _, label in DYN:
+            if (scen + suffix, cfg) not in data:
+                continue
+            meta, d = data[(scen + suffix, cfg)]
+            e = errors(d)["loc"]
+            s = stats(e)
+            rt = recovery_time(d["t"], e) if scen == "kidnapped" else None
+            rf = meta.get("route_final") or {}
+            dist = float(np.sum(np.hypot(np.diff(d["truth_x"]), np.diff(d["truth_y"]))))
+            rows.append({"scenario": scen + suffix, "config": cfg, "condition": label,
+                         "pos_rmse_m": round(s["rmse"], 3), "pos_p95_m": round(s["p95"], 3), "pos_max_m": round(s["max"], 3),
+                         "recovery_time_s": "" if rt is None else round(rt, 1), "distance_m": round(dist, 1),
+                         "duration_s": round(float(d["t"][-1]), 1), "retries": rf.get("retries", ""),
+                         "skipped_waypoints": len(rf.get("failures", [])), "contacts": "", "min_gap_m": ""})
+            stem = os.path.join(RAW, f"{scen}{suffix}_{cfg}")
+            if suffix and os.path.isfile(stem + "_people.csv"):
+                contacts, gap = people_gap(stem, meta["robot"], d)
+                rows[-1].update(contacts=contacts, min_gap_m=round(gap, 2))
+    return rows
+
+
+def tracking_table(data):
+    from tracking_eval import score
+    rows = []
+    for (scen, cfg), (meta, d) in sorted(data.items()):
+        stem = os.path.join(RAW, scen + "_" + cfg)
+        if not scen.endswith("_people") or not os.path.isfile(stem + "_tracks.csv"):
+            continue
+        m = score(stem, meta["world"], d)
+        rows.append({"scenario": scen, "config": cfg, "gt_visible": m["gt_visible"],
+                     **{k: round(m[k], 3) for k in ("recall", "precision", "mota", "motp_m")},
+                     "id_switches": m["id_switches"], "false_positives": m["false_positives"],
+                     "mean_tracks": round(m["mean_tracks"], 2),
+                     **{k: round(m[k], 3) for k in ("person_recall", "person_precision", "recognised_in_front")},
+                     "person_false_positives": m["person_false_positives"]})
+    return rows
+
+
+def labelled_bars(ax, groups, series, fmt):
+    """series: [(label, colour, values)], one value per group."""
+    style(ax)
+    width = 0.8 / len(series)
+    for i, (label, colour, vals) in enumerate(series):
+        x = np.arange(len(groups)) - 0.4 + (i + 0.5) * width
+        ax.bar(x, vals, width * 0.92, color=colour, label=label)
+        for xi, v in zip(x, vals):
+            ax.annotate(fmt(v), (xi, max(v, 0)), (0, 3), textcoords="offset points", ha="center", fontsize=9)
+    ax.set_xticks(np.arange(len(groups)), groups)
+    ax.margins(y=0.15)
+
+
+def chart_dynamic(rows):
+    by = {(r["scenario"], r["config"]): r for r in rows}
+    worlds = [(w, t) for w, t in PEOPLE if all((w + s, c) in by for s, c, _, _ in DYN)]
+    if not worlds:
+        print("no pedestrian runs: benchmark_dynamic.svg not written")
+        return
+    fig, axes = plt.subplots(1, 3, figsize=(15, 5.4))
+    for ax, key, title, unit in ((axes[0], "pos_rmse_m", "Typical position error (RMSE)", 100),
+                                 (axes[1], "pos_p95_m", "Bad moments (95 % of errors are smaller)", 100),
+                                 (axes[2], None, "Distance walked per minute", 1)):
+        val = (lambda r: unit * r[key]) if key else (lambda r: 60 * r["distance_m"] / r["duration_s"])
+        labelled_bars(ax, [t for _, t in worlds], [(lab, col, [val(by[(w + s, c)]) for w, _ in worlds])
+                                                   for s, c, col, lab in DYN], lambda v: f"{v:.0f}")
+        ax.set_title(title, fontsize=11, color=TEXT)
+        ax.set_ylabel("cm (lower is better)" if key else "m/min (higher is better)")
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, title="Colour key", loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 0.93))
+    fig.suptitle("Do people walking around hurt localisation, and does removing them from the scan help?",
+                 fontsize=13, color=TEXT)
+    fig.tight_layout(rect=(0, 0.12, 1, 0.82))
+    footnote(fig, "\nAll runs use odometry + AMCL + ArUco. Pedestrians follow a fixed script, but the robot meets them at "
+                  "different moments in each run.\nPeople step aside, but in the office they still slow the robot down.")
+    fig.savefig(os.path.join(DOCS, "benchmark_dynamic.svg"))
+    plt.close(fig)
+
+
+def chart_tracking(rows):
+    if not rows:
+        print("no pedestrian runs: benchmark_tracking.svg not written")
+        return
+    names = {"office_people": "Office", "corridor_people": "Corridor"}
+    rows = [r for r in rows if r["scenario"] in names]     # a lost robot cannot place people on the map: see tracking.csv
+    groups = [names[r["scenario"]] + ("\n(filter on)" if r["config"].endswith("dyn") else "\n(filter off)")
+              for r in rows]
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(15, 5.6), gridspec_kw={"width_ratios": [2.2, 1]})
+    labelled_bars(ax, groups, [
+        ("visible people that had a track", "#1f77b4", [100 * r["recall"] for r in rows]),
+        ("tracks that were really people, LiDAR alone", "#f08c00", [100 * r["precision"] for r in rows]),
+        ("the same, only tracks the camera recognised", "#2f9e44", [100 * r["person_precision"] for r in rows])],
+                  lambda v: f"{v:.0f}")
+    ax.set_ylabel("% (higher is better)")
+    ax.set_ylim(0, 112)
+    ax.legend(title="Colour key", frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3)
+    labelled_bars(bx, groups, [("", "#d6336c", [100 * r["motp_m"] for r in rows])], lambda v: f"{v:.0f}")
+    bx.set_ylabel("cm (lower is better)")
+    bx.set_title("Distance between a track and its person", fontsize=11, color=TEXT)
+    bx.tick_params(axis="x", labelsize=8)
+    fig.suptitle("How well are moving people tracked?", fontsize=13, color=TEXT)
+    fig.tight_layout(rect=(0, 0.12, 1, 0.96))
+    footnote(fig, "\nA person counts while within 8 m of the robot with a free line of sight; a track matches within 0.5 m. "
+                  "Tracks inherit the robot's own localisation error.")
+    fig.savefig(os.path.join(DOCS, "benchmark_tracking.svg"))
+    plt.close(fig)
+
+
+CROSSING = [("nopred", "#868e96", "people are only obstacles where they stand"),
+            ("", "#2f9e44", "the robot also predicts where they will be")]
+
+
+def crossing_table(data):
+    """People who do not step aside, with and without prediction: runs hall_people_C_<n> and hall_people_C_nopred<n>."""
+    from crossing_eval import score
+    rows = []
+    for (scen, cfg) in sorted(data):
+        tag = cfg.partition("_")[2]
+        run = tag.removeprefix("nopred")
+        if scen == "hall_people" and run.isdigit():
+            rows.append({"prediction": not tag.startswith("nopred"), "run": int(run),
+                         **score(os.path.join(RAW, f"{scen}_{cfg}"))})
+    return rows
+
+
+def chart_crossing(rows):
+    by = {(r["prediction"], r["run"]): r for r in rows}
+    runs_ = [n for n in sorted({r["run"] for r in rows}) if (True, n) in by and (False, n) in by]
+    if not runs_:
+        print("no pairs of hall_people runs: benchmark_crossing.svg not written")
+        return
+    fig, axes = plt.subplots(1, 3, figsize=(15, 5.4))
+    for ax, key, title, ylabel, fmt in (
+            (axes[0], "contacts", "Times a person and the robot touched", "contacts (lower is better)", "{:.0f}"),
+            (axes[1], "median_closest_m", "How close people typically came", "cm (higher is better)", "{:.0f}"),
+            (axes[2], "distance_m", "Distance walked", "m (higher is better)", "{:.0f}")):
+        k = 100 if key == "median_closest_m" else 1
+        labelled_bars(ax, [f"run {n}" for n in runs_],
+                      [(label, colour, [k * by[(tag == "", n)][key] for n in runs_]) for tag, colour, label in CROSSING],
+                      fmt.format)
+        ax.set_title(title, fontsize=11, color=TEXT)
+        ax.set_ylabel(ylabel)
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, title="Colour key", loc="upper center", ncol=2, frameon=False, bbox_to_anchor=(0.5, 0.93))
+    fig.suptitle("Does predicting people help when they do not step aside?", fontsize=13, color=TEXT)
+    fig.tight_layout(rect=(0, 0.12, 1, 0.82))
+    footnote(fig, "\nFive people cross the hall or walk against the robot and never react to it. 4 minutes per run. "
+                  "Distance between bodies, from the true positions; typical = median over the encounters (closer than 1.5 m).")
+    fig.savefig(os.path.join(DOCS, "benchmark_crossing.svg"))
+    plt.close(fig)
+
+
+CHI2_95_2DOF = 5.991          # 95 % quantile of chi-square with 2 degrees of freedom
+
+
+def uncertainty_stats(d):
+    """Real position error, the filter's 95 % radius and whether the error is inside it.
+
+    With the full 2x2 covariance (loc_var_x, loc_var_y, loc_cov_xy) the test is exact (Mahalanobis distance squared
+    <= 5.991). With only the trace (cov_xy = var_x + var_y) it assumes an isotropic covariance: r95 = sqrt(5.991 * cov_xy / 2).
+    The plotted radius always uses the trace, so the band reads the same for both methods.
+    """
+    err = errors(d)["loc"]
+    r95 = np.sqrt(CHI2_95_2DOF * d["cov_xy"] / 2)
+    if all(k in d for k in ("loc_var_x", "loc_var_y", "loc_cov_xy")):
+        ex, ey = d["loc_x"] - d["truth_x"], d["loc_y"] - d["truth_y"]
+        vx, vy, cxy = d["loc_var_x"], d["loc_var_y"], d["loc_cov_xy"]
+        det = vx * vy - cxy ** 2
+        m2 = (vy * ex ** 2 - 2 * cxy * ex * ey + vx * ey ** 2) / det
+        inside, method = m2 <= CHI2_95_2DOF, "exact"
+    else:
+        inside, method = err <= r95, "isotropic"
+    return err, r95, inside, method
+
+
+def corrections(d):
+    """Times at which a marker correction was accepted (the cumulative counter goes up)."""
+    used = d["marker_used"]
+    return d["t"][1:][np.diff(used) > 0]
+
+
+def consistency_table(data):
+    rows = []
+    for w in ("corridor", "warehouse", "office"):
+        for cfg in "ABCD":
+            if (w, cfg) not in data:
+                continue
+            _, d = data[(w, cfg)]
+            err, r95, inside, method = uncertainty_stats(d)
+            ok = np.isfinite(err) & np.isfinite(r95)
+            rows.append({"scenario": w, "config": cfg,
+                         "pct_inside_95": round(100 * float(np.mean(inside[ok])), 1),
+                         "mean_sigma_xy_m": round(float(np.sqrt(np.nanmean(d["cov_xy"] / 2))), 3),
+                         "median_error_over_r95": round(float(np.median(err[ok] / r95[ok])), 2),
+                         "method": method,
+                         "marker_corrections": int(d["marker_used"][-1] - d["marker_used"][0])})
+    return rows
+
+
+def chart_uncertainty(data):
+    worlds = [w for w in ("corridor", "warehouse", "office") if (w, "C") in data]
+    if not worlds:
+        return
+    fig, axes = plt.subplots(2, len(worlds), figsize=(5.6 * len(worlds), 8.6), squeeze=False)
+    for col, w in enumerate(worlds):
+        top, bot = axes[0][col], axes[1][col]
+        style(top)
+        style(bot)
+        _, d = data[(w, "C")]
+        err, r95, _, _ = uncertainty_stats(d)
+        top.fill_between(d["t"], 0, r95, color="#cfe8cf", lw=0)
+        top.plot(d["t"], err, color=COLOURS["C"], lw=1.4)
+        tc = corrections(d)
+        top.plot(tc, np.zeros(len(tc)), "|", color="black", ms=9, mew=1.0, clip_on=False)
+        top.set_ylim(bottom=-0.01 * max(np.nanmax(err), np.nanmax(r95)))
+        top.set_title(WORLD_TITLES[w], fontsize=11, color=TEXT)
+        top.set_xlabel("time since the route started (s)")
+        top.set_ylabel("position error (m)" if col == 0 else "")
+        for cfg in "ABCD":
+            if (w, cfg) not in data:
+                continue
+            _, dd = data[(w, cfg)]
+            bot.plot(dd["t"], np.sqrt(dd["cov_xy"] / 2), color=COLOURS[cfg], lw=1.6)
+        bot.set_yscale("log")
+        bot.set_xlabel("time since the route started (s)")
+        bot.set_ylabel("uncertainty the filter reports (m, log scale)" if col == 0 else "")
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
+    handles = [Line2D([], [], color=COLOURS["C"], lw=1.6), Patch(color="#cfe8cf"),
+               Line2D([], [], color="black", marker="|", ls="", ms=9)]
+    labels = ["top row: real error of the full stack (odometry + AMCL + ArUco)",
+              "top row: error the filter expects, 95 % of the time",
+              "top row: a marker correction was accepted"]
+    for cfg in "ABCD":
+        if any((w, cfg) in data for w in worlds):
+            handles.append(Line2D([], [], color=COLOURS[cfg], lw=1.6))
+            labels.append("bottom row: " + LABELS[cfg])
+    fig.legend(handles, labels, title="Colour key", loc="upper center", ncol=2, frameon=False,
+               bbox_to_anchor=(0.5, 0.945))
+    fig.suptitle("Does the filter know how wrong it is?  Top: does the green line stay inside the band?  "
+                 "Bottom: does the uncertainty keep growing or stay bounded?", fontsize=11.5, y=0.995, color=TEXT)
+    fig.tight_layout(rect=(0, 0.05, 1, 0.83))
+    footnote(fig, "\nBand radius assumes the same uncertainty in x and y: sqrt(5.991 x (var_x + var_y) / 2). "
+                  "Bottom row: sqrt((var_x + var_y) / 2). One run per line.")
+    fig.savefig(os.path.join(DOCS, "benchmark_uncertainty.svg"))
+    plt.close(fig)
+
+
 def main():
     os.makedirs(RES, exist_ok=True)
     data = runs()
@@ -404,11 +662,26 @@ def main():
     chart_robots(rows)
     chart_landmarks(lm)
     chart_kidnapped(data)
+    cons = consistency_table(data)
+    write_csv(os.path.join(RES, "consistency.csv"), cons)
+    chart_uncertainty(data)
+    dyn, trk = dynamic_table(data), tracking_table(data)
+    if trk:
+        write_csv(os.path.join(RES, "dynamic.csv"), dyn)
+        write_csv(os.path.join(RES, "tracking.csv"), trk)
+    chart_dynamic(dyn)
+    chart_tracking(trk)
+    crossing = crossing_table(data)
+    if crossing:
+        write_csv(os.path.join(RES, "crossing.csv"), crossing)
+    chart_crossing(crossing)
     for r in rows:
         print(f"{r['scenario']:>11} {r['config']}  rmse {r['pos_rmse_m']:.3f}  p95 {r['pos_p95_m']:.3f}  "
               f"max {r['pos_max_m']:.3f}  final {r['pos_final_m']:.3f}  {r['route_state'] or r['ended']}")
     for k in kid:
         print("kidnapped", k)
+    for c in cons:
+        print("consistency", c)
     print(lm_summary)
 
 

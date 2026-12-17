@@ -1,0 +1,34 @@
+# Pedestrian script for the office world (map frame == Gazebo world frame).
+#   frame: map
+#   people:
+#     - name: <id>            # ^[a-z][a-z0-9_]*$, unique
+#       speed: <m/s>          # 0.3 .. 1.8
+#       loop: <bool>          # true: after the last waypoint go back to the first and repeat; false: stop at the last
+#       start_delay: <s>      # simulation seconds after the node starts (optional, default 0)
+#       waypoints: [[x, y], ...]   # at least 2 points in the map frame; the person spawns on the first one
+# The walkers keep 0.75 m from the corridor centre line the robot uses; the visitors stay inside their rooms. Nobody uses
+# a door: at 1.2 m it is too narrow for a person and the robot at once, and two that want to cross it in opposite
+# directions would wait for each other. Corridor |y| < 1.2 (doors north at x = -6.5, 0, 6.5, south at -3.5, 3.5).
+# The robot starts at (-8, 0).
+frame: map
+people:
+  - name: walker_1           # east on the south lane, back west on the north lane
+    speed: 1.1
+    loop: true
+    start_delay: 0.0
+    waypoints: [[-6.0, -0.75], [8.0, -0.75], [8.0, 0.75], [-6.0, 0.75]]
+  - name: walker_2           # same lanes, slower and half a lap apart
+    speed: 0.9
+    loop: true
+    start_delay: 5.0
+    waypoints: [[6.0, 0.75], [-5.0, 0.75], [-5.0, -0.75], [6.0, -0.75]]
+  - name: visitor_mid_room   # paces at the side of the middle north room while the robot visits it
+    speed: 0.8
+    loop: true
+    start_delay: 0.0
+    waypoints: [[1.8, 2.1], [1.8, 4.9]]
+  - name: visitor_sw_room    # the same in the south-west room
+    speed: 0.7
+    loop: true
+    start_delay: 0.0
+    waypoints: [[-1.6, -2.2], [-1.6, -4.7]]

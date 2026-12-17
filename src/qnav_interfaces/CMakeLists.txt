@@ -6,7 +6,8 @@ find_package(std_msgs REQUIRED)
 find_package(geometry_msgs REQUIRED)
 rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/MarkerObservation.msg" "msg/MarkerObservationArray.msg"
-  "msg/Landmark.msg" "msg/LandmarkArray.msg"
+  "msg/Landmark.msg" "msg/LandmarkArray.msg" "msg/TrackedObject.msg" "msg/TrackedObjectArray.msg"
+  "msg/PersonDetection.msg" "msg/PersonDetectionArray.msg"
   "srv/StartRoute.srv" "srv/ListRoutes.srv"
   DEPENDENCIES std_msgs geometry_msgs)
 ament_export_dependencies(rosidl_default_runtime)

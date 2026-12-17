@@ -6,6 +6,9 @@
  "route": "aisles",
  "rear_lidar": "true",
  "tag": "",
+ "people": false,
+ "dynamic_filter": false,
+ "prediction": true,
  "start_pose": [
   -8.0,
   -3.35,
@@ -28,7 +31,7 @@
   "retries": 0,
   "failures": []
  },
- "sim_seconds": 101.6,
+ "sim_seconds": 102.3,
  "stats_final": {
   "initialised": true,
   "amcl_used": 324,
@@ -41,16 +44,16 @@
   "tf_lookup_failures": 1,
   "stale_dropped": 0,
   "turning_skipped": 0,
-  "marker_unknown": 78,
-  "rate_limited": 8,
+  "marker_unknown": 90,
+  "rate_limited": 10,
   "ekf_recoveries": 0,
   "marker_relocalizations": 0,
   "odom_stale_events": 0,
-  "x": 7.624,
-  "y": 3.221,
-  "yaw": 0.083,
-  "sigma_xy": 0.1112,
-  "sigma_yaw": 0.04
+  "x": 7.403,
+  "y": 3.169,
+  "yaw": 0.002,
+  "sigma_xy": 0.1061,
+  "sigma_yaw": 0.0396
  },
  "stats_at_start": {
   "marker_used": 0,

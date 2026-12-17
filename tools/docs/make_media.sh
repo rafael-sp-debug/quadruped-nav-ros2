@@ -1,64 +1,98 @@
 #!/usr/bin/env bash
 # Turn the raw recordings of record_clip.sh (in /data/rec) into the files in docs/media. Runs inside the image (ffmpeg).
+# Every clip has the same layout: title, speed and colour key on top (clip_frame.py), Gazebo left, RViz right.
 #
-#   TTY=" " docker/run.sh "bash /ws/src/repo/tools/docs/make_media.sh"
+#   TTY=" " docker/run.sh "bash /ws/src/repo/tools/docs/make_media.sh <mode> ..."
 #
-# Knobs: MAP_SPEED (mapping speed-up, default 4), NAV_SPEED (default 2), NAV_SECONDS (recorded seconds used, default 90),
-# NAV_SKIP (seconds skipped at the start), ARUCO (name of the still in /data/rec/stills to publish as aruco_view.png),
-# RVIZ_STILL (second of nav_right.mp4 for rviz_navigation.png).
+#   walk <robot> <world> "<title>" [speed] [seconds] [left_skip]     -> <robot>_<world>.mp4
+#   uncertainty|people <robot> <world> [speed] [seconds] [left_skip] -> <mode>_<world>.mp4 + .gif (+ .png still)
+#   mapside <robot> <world> [speed] [left_skip]                      -> mapping_<world>.mp4 + .gif
+#   navigation [speed] [seconds] [left_skip]                         -> navigation_office.mp4 + rviz_navigation.png
+#   demo                                                             -> demo.gif, a cut of go2_office.mp4
 #
-# Walking clips (record_clip.sh walk):   make_media.sh walk <robot> <world> "<title>" [speed] [seconds] [left_skip]
-#   -> docs/media/<robot>_<world>.mp4, Gazebo chase view left, RViz follow view right, "<title>" and speed as overlay.
+# left_skip: seconds dropped from the Gazebo recording to line it up with RViz; worked out from the recordings if omitted.
+# GIF_START / GIF_SECONDS pick the GIF cut and STILL the still, in seconds of the finished clip.
+# CLIP_FONTS: folder with Ubuntu-{R,M,B}.ttf (default: DejaVu Sans, which is in the image).
 set -euo pipefail
 RAW=/data/rec
 OUT=/ws/src/repo/docs/media
-FONT=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
-MAP_SPEED=${MAP_SPEED:-4}; NAV_SPEED=${NAV_SPEED:-2}; NAV_SECONDS=${NAV_SECONDS:-90}; NAV_SKIP=${NAV_SKIP:-0}
+TOOLS=$(cd "$(dirname "$0")" && pwd)
+TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
+export CLIP_FONTS=${CLIP_FONTS:-/data/fonts}
+# the RViz window is 988x810 so that the view without menu, toolbar and docks is exactly 960x720
+RVIZ_CROP="crop=960:720:14:62"
 mkdir -p "$OUT"
-# RViz window chrome (walk clips: the window is 988x810 so that the cropped panel is exactly 960x720) (menu + toolbar on top, status bar below, dock handles at the sides) is cropped away
-CROP="crop=iw-28:ih-90:14:62"
-tag() { echo "drawtext=fontfile=$FONT:text='$1':x=$2:y=$3:fontsize=${4:-22}:fontcolor=white:box=1:boxcolor=0x14181eC0:boxborderw=8"; }
 
-if [ "${1:-}" = walk ]; then
-  ROBOT_=$2; WORLD_=$3; TITLE=$4; SPD=${5:-2}; SECS=${6:-72}; LSKIP=${7:-6}
-  N=${ROBOT_}_${WORLD_}
-  ffmpeg -y -loglevel error -ss "$LSKIP" -t "$SECS" -i "$RAW/${N}_left.mp4" -ss 0 -t "$SECS" -i "$RAW/${N}_right.mp4" -filter_complex \
-    "[0:v]setpts=PTS/$SPD,fps=30,scale=640:480,$(tag "$TITLE - ${SPD}x speed" 8 8 16)[l];[1:v]crop=960:720:14:62,setpts=PTS/$SPD,fps=30,scale=640:480,$(tag "RViz - robot model, costmaps, plans, route graph, landmarks" 8 8 14)[r];[l][r]hstack=inputs=2[v]" \
-    -map "[v]" -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -movflags +faststart -an "$OUT/$N.mp4"
-  ls -la "$OUT/$N.mp4"
-  exit 0
-fi
+# left_skip <name>: seconds to drop from the Gazebo recording so that both halves show the same instant; negative: to
+# drop from the RViz recording instead. From the recorded start times, or, for recordings without them, from the two
+# lengths (both recordings are stopped together; good to about 0.15 s).
+left_skip() {
+  local l=$RAW/$1_left.mp4 r=$RAW/$1_right.mp4
+  if [ -s "$l.t0" ] && [ -s "$r.t0" ]; then awk 'NR==FNR{l=$1;next}{printf "%.3f", $1-l}' "$l.t0" "$r.t0"
+  else
+    { ffprobe -v error -show_entries format=duration -of csv=p=0 "$l"; ffprobe -v error -show_entries format=duration -of csv=p=0 "$r"; } |
+      awk 'NR==1{l=$1} NR==2{printf "%.3f", l-$1}'
+  fi
+}
+# set_skips <left_skip>: LS / RS = seconds dropped from the left / right recording
+set_skips() { LS=$(awk -v d="$1" 'BEGIN{print (d>0)?d:0}'); RS=$(awk -v d="$1" 'BEGIN{print (d<0)?-d:0}'); echo "skip: Gazebo $LS s, RViz $RS s"; }
 
-# Mapping clip (record_clip.sh mapside):   make_media.sh mapside <robot> <world> [speed] [left_skip]
-#   -> docs/media/mapping_<world>.mp4 (Gazebo chase view left, RViz map being built right) + mapping_<world>.gif
-if [ "${1:-}" = mapside ]; then
-  ROBOT_=$2; WORLD_=$3; SPD=${4:-4}; LSKIP=${5:-6}
-  N=map_${ROBOT_}_${WORLD_}
-  ffmpeg -y -loglevel error -ss "$LSKIP" -i "$RAW/${N}_left.mp4" -i "$RAW/${N}_right.mp4" -filter_complex \
-    "[0:v]setpts=PTS/$SPD,fps=30,scale=640:480,$(tag "Gazebo - ${ROBOT_^^} walking the mapping tour (${SPD}x speed)" 8 8 16)[l];[1:v]crop=960:720:14:62,setpts=PTS/$SPD,fps=30,scale=640:480,$(tag "RViz - map being built by slam_toolbox, scan in red" 8 8 14),$(tag "Dots - ArUco landmarks as they are mapped" 8 40 13)[r];[l][r]hstack=inputs=2:shortest=1[v]" \
-    -map "[v]" -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -movflags +faststart -an "$OUT/mapping_${WORLD_}.mp4"
-  # README animation: the same two views at GIF_SPEED (default 12x), 8 fps, 64 colours
-  GS=${GIF_SPEED:-12}
-  ffmpeg -y -loglevel error -ss "$LSKIP" -i "$RAW/${N}_left.mp4" -i "$RAW/${N}_right.mp4" -filter_complex \
-    "[0:v]setpts=PTS/$GS,fps=8,scale=400:300,$(tag "Gazebo - ${ROBOT_^^} walking (${GS}x)" 6 6 12)[l];[1:v]crop=960:720:14:62,setpts=PTS/$GS,fps=8,scale=400:300,$(tag "RViz - map being built" 6 6 12)[r];[l][r]hstack=inputs=2:shortest=1,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4" \
-    "$OUT/mapping_${WORLD_}.gif"
-  ls -la "$OUT/mapping_${WORLD_}.mp4" "$OUT/mapping_${WORLD_}.gif"
-  exit 0
-fi
+# compose <kind> <title> <speed> <seconds> <left.mp4> <right.mp4> <out.mp4>: both views under the header.
+# SPLIT / LEFT_VF / RIGHT_VF change the views, HUD=<csv> adds the card with live numbers, CAMERA=<mp4> the front camera
+# as an inset in the RViz view.
+compose() {
+  local split=${SPLIT:-720} hud=() frame=$TMP/frame.png h
+  if [ -n "${HUD:-}" ]; then
+    hud=(--hud "$HUD" --start "$(awk -v t="$(cat "$6.t0")" -v s="$RS" 'BEGIN{printf "%.3f", t+s}')")
+  fi
+  local more=() skip
+  if [ -n "${CAMERA:-}" ]; then
+    hud+=(--camera)
+    skip=$(awk -v a="$(cat "$6.t0")" -v s="$RS" -v c="$(cat "$CAMERA.t0")" 'BEGIN{printf "%.3f", a+s-c}')
+    more=(-ss "$skip" -t "$4" -i "$CAMERA")
+  fi
+  h=$(python3 "$TOOLS/clip_frame.py" "$1" "$frame" --title "$2" --speed "$3" --split "$split" "${hud[@]}")
+  local graph="[0:v]${LEFT_VF:-null},setpts=PTS/$3,fps=30,scale=$split:540[l];[1:v]${RIGHT_VF:-$RVIZ_CROP},setpts=PTS/$3,fps=30,scale=$((1440 - split)):540[r];[l][r]hstack=inputs=2:shortest=1,pad=1440:$((540 + h)):0:$h[v];"
+  if [ -n "${CAMERA:-}" ]; then
+    # 352x220, bottom left of the RViz view: same place as the frame drawn by clip_frame.py
+    graph+="[2:v]setpts=PTS/$3,fps=30,scale=352:220[c];[v][c]overlay=$((split + 14)):$((h + 540 - 14 - 220)):eof_action=repeat[w];[w][3:v]overlay=0:0"
+  else graph+="[v][2:v]overlay=0:0"; fi
+  if [ -n "${HUD:-}" ]; then graph+=",ass=$frame.ass"; [ -d "$CLIP_FONTS" ] && graph+=":fontsdir=$CLIP_FONTS"; fi
+  ffmpeg -y -loglevel error -ss "$LS" -t "$4" -i "$5" -ss "$RS" -t "$4" -i "$6" "${more[@]}" -i "$frame" -filter_complex "$graph[o]" \
+    -map "[o]" -c:v libx264 -preset slow -crf 25 -pix_fmt yuv420p -movflags +faststart -an "$7"
+  ls -la "$7"
+}
+# gif <in.mp4> <out.gif> <start> <seconds> <width> <fps>
+gif() {
+  ffmpeg -y -loglevel error -ss "$3" -t "$4" -i "$1" -vf "fps=$6,scale=$5:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=rectangle" "$2"
+  ls -la "$2"
+}
 
-if [ -f "$RAW/mapping_raw.mp4" ]; then
-  ffmpeg -y -loglevel error -i "$RAW/mapping_raw.mp4" -vf "$CROP,setpts=PTS/$MAP_SPEED,fps=20,$(tag "RViz - map, laser scan (red) and landmarks while the robot explores (${MAP_SPEED}x speed)" 12 12),$(tag "Landmark dot colour = position uncertainty (green precise, amber fair, red poor); ellipse = 2-sigma, drawn 10x larger" 12 56 17)" \
-    -c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -movflags +faststart -an "$OUT/mapping_office.mp4"
-fi
-
-if [ -f "$RAW/nav_right.mp4" ]; then
-  ffmpeg -y -loglevel error -ss "$NAV_SKIP" -t "$NAV_SECONDS" -i "$RAW/nav_left.mp4" -ss "$NAV_SKIP" -t "$NAV_SECONDS" -i "$RAW/nav_right.mp4" -filter_complex \
-    "[0:v]setpts=PTS/$NAV_SPEED,fps=20[l];[1:v]$CROP,scale=-2:720,setpts=PTS/$NAV_SPEED,fps=20,$(tag "RViz - map, costmaps, plans, routes, fused pose (${NAV_SPEED}x speed)" 12 12),$(tag "Dot - landmark, coloured by uncertainty. Green - fused pose. Blue / yellow line - global / local plan" 12 56 15)[r];[l][r]hstack=inputs=2[v]" \
-    -map "[v]" -c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -movflags +faststart -an "$OUT/navigation_office.mp4"
-  # README top animation: a 12 s cut of the navigation clip
-  ffmpeg -y -loglevel error -ss "${GIF_START:-8}" -t 12 -i "$OUT/navigation_office.mp4" \
-    -vf "fps=12,scale=900:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4" "$OUT/demo.gif"
-  ffmpeg -y -loglevel error -ss "${RVIZ_STILL:-60}" -i "$RAW/nav_right.mp4" -frames:v 1 -vf "$CROP" "$OUT/rviz_navigation.png"
-fi
-if [ -n "${ARUCO:-}" ]; then cp "$RAW/stills/$ARUCO" "$OUT/aruco_view.png"; fi
-ls -la "$OUT"
+case "${1:?usage: make_media.sh walk|uncertainty|people|mapside|navigation|demo ...}" in
+walk)
+  N=$2_$3; set_skips "${7:-$(left_skip "$N")}"
+  compose walk "$4" "${5:-2}" "${6:-72}" "$RAW/${N}_left.mp4" "$RAW/${N}_right.mp4" "$OUT/$N.mp4";;
+uncertainty|people)
+  N=$1_$2_$3; DST=$OUT/$1_$3; set_skips "${6:-$(left_skip "$N")}"
+  if [ "$1" = uncertainty ]; then TITLE="Where the robot is, and where it thinks it is"; HUD=$RAW/$N.hud.csv
+  else TITLE="Finding people with the LiDAR and the front camera"; CAMERA=$RAW/${N}_camera.mp4; fi
+  if [ "$1-$3" = people-hall ]; then TITLE="Walking among people who do not step aside"; fi
+  compose "$1" "$TITLE" "${4:-2}" "${5:-110}" "$RAW/${N}_left.mp4" "$RAW/${N}_right.mp4" "$DST.mp4"
+  gif "$DST.mp4" "$DST.gif" "${GIF_START:-8}" "${GIF_SECONDS:-12}" 1000 10
+  if [ "$1" = uncertainty ]; then ffmpeg -y -loglevel error -ss "${STILL:-12}" -i "$DST.mp4" -frames:v 1 "$DST.png"; fi;;
+mapside)
+  N=map_$2_$3; set_skips "${5:-$(left_skip "$N")}"
+  TITLE="The ${2^^} mapping the $3"
+  compose mapping "$TITLE" "${4:-4}" 9999 "$RAW/${N}_left.mp4" "$RAW/${N}_right.mp4" "$OUT/mapping_$3.mp4"
+  compose mapping "$TITLE" "${GIF_SPEED:-12}" 9999 "$RAW/${N}_left.mp4" "$RAW/${N}_right.mp4" "$TMP/fast.mp4"
+  gif "$TMP/fast.mp4" "$OUT/mapping_$3.gif" 0 999 900 8;;
+navigation)
+  set_skips "${4:-$(left_skip nav)}"
+  # overhead camera, 640x720 with a caption strip of 40 px on top; older RViz window of 960x720 with its docks
+  SPLIT=640 LEFT_VF="crop=640:540:0:110" RIGHT_VF="crop=932:630:14:62" \
+    compose navigation "Following a route in the office" "${2:-2}" "${3:-90}" "$RAW/nav_left.mp4" "$RAW/nav_right.mp4" "$OUT/navigation_office.mp4"
+  ffmpeg -y -loglevel error -ss "${STILL:-60}" -i "$RAW/nav_right.mp4" -frames:v 1 -vf "crop=932:630:14:62" "$OUT/rviz_navigation.png";;
+demo)
+  gif "$OUT/go2_office.mp4" "$OUT/demo.gif" "${GIF_START:-6}" "${GIF_SECONDS:-9}" 800 9;;
+*) echo "unknown mode $1" >&2; exit 2;;
+esac

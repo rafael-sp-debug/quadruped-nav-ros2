@@ -16,6 +16,7 @@ import math
 import os
 import subprocess
 import sys
+import time
 
 import numpy as np
 import rclpy
@@ -118,6 +119,9 @@ class Chase(Node):
     def on_image(self, m):
         if m.encoding != "rgb8":
             raise RuntimeError(f"unexpected camera encoding {m.encoding}")
+        if self.frames == 0:                                 # start time of the file, to line it up with the RViz capture
+            with open(self.a.out + ".t0", "w") as f:
+                f.write(f"{time.time():.3f}\n")
         self.ff.stdin.write(bytes(m.data))
         self.frames += 1
 

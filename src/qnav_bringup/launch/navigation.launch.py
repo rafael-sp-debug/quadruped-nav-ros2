@@ -7,7 +7,9 @@ The robot is spawned at x, y, yaw and the same pose is sent once to /initialpose
 to skip it, e.g. when placing the pose by hand in RViz).
 """
 import os
+import tempfile
 
+import yaml
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, OpaqueFunction
@@ -18,9 +20,22 @@ from launch_ros.actions import Node
 from qnav_bringup.launch_utils import include_optional, truthy
 
 
+def without_prediction(params: str) -> str:
+    """A copy of the Nav2 parameters with both people plugins switched off."""
+    with open(params) as f:
+        tree = yaml.safe_load(f)
+    tree["controller_server"]["ros__parameters"]["FollowPath"]["PeopleCritic"]["enabled"] = False
+    tree["global_costmap"]["global_costmap"]["ros__parameters"]["people_layer"]["enabled"] = False
+    with tempfile.NamedTemporaryFile("w", prefix="nav2_", suffix=".yaml", delete=False) as f:
+        yaml.safe_dump(tree, f)
+    return f.name
+
+
 def _setup(context):
     cfg = {k: LaunchConfiguration(k).perform(context)
-           for k in ("robot", "world", "map", "landmarks", "x", "y", "yaw", "gui", "rear_lidar", "walk", "initial_pose")}
+           for k in ("robot", "world", "map", "landmarks", "x", "y", "yaw", "gui", "rear_lidar", "walk", "initial_pose",
+                                     "people", "people_file", "tracking", "person_detection", "detector_params", "dynamic_filter", "predict_people",
+                                     "truth_viz", "rviz")}
     share = get_package_share_directory("qnav_bringup")
     nav_share = get_package_share_directory("qnav_navigation")
     robot, world = cfg["robot"], cfg["world"]
@@ -32,12 +47,28 @@ def _setup(context):
         if not os.path.isfile(path):
             raise RuntimeError(f"{what} file not found: {path}")
 
+    if not truthy(cfg["predict_people"]):
+        params = without_prediction(params)
+
+    # dynamic_filter implies tracking: without the tracker nobody publishes /scan_static and AMCL would get no scan.
+    dynamic = truthy(cfg["dynamic_filter"])
+    tracking = dynamic or truthy(cfg["tracking"])
+    person_detection = tracking and truthy(cfg["person_detection"] or "true")
+    truth_viz = truthy(cfg["truth_viz"] or cfg["rviz"])
+
     actions = include_optional("qnav_sim", "sim.launch.py", {
-        k: cfg[k] for k in ("robot", "world", "x", "y", "yaw", "gui", "rear_lidar", "walk")})
+        **{k: cfg[k] for k in ("robot", "world", "x", "y", "yaw", "gui", "rear_lidar", "walk", "people", "people_file")}})
     actions += include_optional("qnav_perception", "perception.launch.py", {
-        "robot": robot, "rear_lidar": cfg["rear_lidar"], "use_sim_time": "true"})
+        "robot": robot, "rear_lidar": cfg["rear_lidar"], "use_sim_time": "true",
+        "person_detection": str(person_detection).lower(), "detector_params": cfg["detector_params"]})
     actions += include_optional("qnav_localization", "localization.launch.py", {
-        "mode": "localization", "map": map_yaml, "landmarks": landmarks, "use_sim_time": "true"})
+        "mode": "localization", "map": map_yaml, "landmarks": landmarks, "use_sim_time": "true",
+        "scan_topic": "/scan_static" if dynamic else "/scan"})
+    if tracking:
+        actions += include_optional("qnav_tracking", "tracking.launch.py", {"use_sim_time": "true"})
+    if truth_viz:
+        actions.append(Node(package="qnav_sim", executable="truth_viz", name="truth_viz", output="log",
+                            parameters=[{"use_sim_time": True}]))
     actions += include_optional("nav2_bringup", "navigation_launch.py", {
         "params_file": params, "use_sim_time": "true", "autostart": "true"})
     actions.append(Node(package="qnav_navigation", executable="route_manager", name="route_manager",
@@ -70,5 +101,21 @@ def generate_launch_description():
         DeclareLaunchArgument("yaw", default_value="0.0"),
         DeclareLaunchArgument("initial_pose", default_value="true",
                               description="publish the spawn pose once on /initialpose"),
+        DeclareLaunchArgument("people", default_value="false",
+                              description="spawn the scripted pedestrians of people_file (visual only)"),
+        DeclareLaunchArgument("people_file", default_value="",
+                              description="people script; empty = qnav_sim worlds/<world>_people.yaml"),
+        DeclareLaunchArgument("tracking", default_value="false",
+                              description="run the moving-object tracker (/tracking/objects, /tracking/markers)"),
+        DeclareLaunchArgument("person_detection", default_value="",
+                              description="with tracking: recognise people in the front camera; empty = true"),
+        DeclareLaunchArgument("detector_params", default_value="",
+                              description="YAML of the person_detector node, to use another network"),
+        DeclareLaunchArgument("dynamic_filter", default_value="false",
+                              description="implies tracking; AMCL reads /scan_static (moving objects removed)"),
+        DeclareLaunchArgument("predict_people", default_value="true",
+                              description="with tracking: plan and steer around where people are going, not where they are"),
+        DeclareLaunchArgument("truth_viz", default_value="",
+                              description="ground truth vs estimate paths and uncertainty ellipse; empty = value of rviz"),
         OpaqueFunction(function=_setup),
     ])

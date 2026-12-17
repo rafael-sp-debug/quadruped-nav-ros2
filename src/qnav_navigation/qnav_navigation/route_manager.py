@@ -230,6 +230,8 @@ class RouteManager(Node):
                 a.scale.x, a.scale.y, a.scale.z = 0.45, 0.07, 0.07
                 a.color = _colour(c)
                 arr.markers.append(a)
+                if active and not is_active:
+                    continue          # routes share places: their names would be drawn over the active numbers
                 t = marker(600 + i, Marker.TEXT_VIEW_FACING, "label")
                 t.pose.position.x, t.pose.position.y, t.pose.position.z = w.x, w.y, 0.55
                 t.scale.z = 0.3

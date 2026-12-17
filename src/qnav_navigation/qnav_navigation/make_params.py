@@ -63,17 +63,23 @@ def _footprint_string(polygon) -> str:
 
 
 def _scan_source(max_range: float) -> dict:
-    return {"topic": "/scan", "data_type": "LaserScan", "clearing": True, "marking": True,
+    return {"topic": "/scan", "data_type": "LaserScan", "clearing": False, "marking": True,
             "min_obstacle_height": 0.0, "max_obstacle_height": 2.0,
-            "raytrace_min_range": 0.0, "raytrace_max_range": max_range + 0.5,
             "obstacle_min_range": 0.0, "obstacle_max_range": max_range}
 
 
 def _cloud_source(max_range: float) -> dict:
-    return {"topic": "/points_filtered", "data_type": "PointCloud2", "clearing": True, "marking": True,
+    return {"topic": "/points_filtered", "data_type": "PointCloud2", "clearing": False, "marking": True,
             "min_obstacle_height": 0.1, "max_obstacle_height": 1.2,
-            "raytrace_min_range": 0.0, "raytrace_max_range": max_range + 0.5,
             "obstacle_min_range": 0.0, "obstacle_max_range": max_range}
+
+
+def _free_source(max_range: float) -> dict:
+    """What erases obstacles. Scan and cloud only hold hits, so with open space behind somebody who left nothing would
+    erase them and everybody would leave a wall behind; /points_free also says where beams met nothing."""
+    return {"topic": "/points_free", "data_type": "PointCloud2", "clearing": True, "marking": False,
+            "min_obstacle_height": 0.0, "max_obstacle_height": 2.0,
+            "raytrace_min_range": 0.0, "raytrace_max_range": max_range + 0.5}
 
 
 def build_params(robot: str, config: dict | None = None) -> dict:
@@ -93,13 +99,10 @@ def build_params(robot: str, config: dict | None = None) -> dict:
         "global_frame": "odom", "robot_base_frame": "base_footprint", **sim,
         "rolling_window": True, "width": 4, "height": 4, "resolution": 0.05,
         "footprint": footprint, "footprint_padding": 0.02,
-        "plugins": ["voxel_layer", "inflation_layer"],
-        "voxel_layer": {
-            "plugin": "nav2_costmap_2d::VoxelLayer", "enabled": True, "publish_voxel_map": False,
-            "origin_z": 0.0, "z_resolution": 0.1, "z_voxels": 16, "max_obstacle_height": 1.2,
-            "mark_threshold": 0, "observation_sources": "scan cloud",
-            "scan": _scan_source(3.5), "cloud": _cloud_source(3.5),
-        },
+        "plugins": ["obstacle_layer", "inflation_layer"],
+        "obstacle_layer": {"plugin": "nav2_costmap_2d::ObstacleLayer", "enabled": True,
+                           "observation_sources": "scan cloud free", "scan": _scan_source(3.5),
+                           "cloud": _cloud_source(3.5), "free": _free_source(3.5)},
         "inflation_layer": {"plugin": "nav2_costmap_2d::InflationLayer", "cost_scaling_factor": 4.0,
                             "inflation_radius": 0.45},
         "always_send_full_costmap": True,
@@ -109,12 +112,17 @@ def build_params(robot: str, config: dict | None = None) -> dict:
         "global_frame": "map", "robot_base_frame": "base_footprint", **sim,
         "resolution": 0.05, "footprint": footprint, "footprint_padding": 0.02,
         "track_unknown_space": True,
-        "plugins": ["static_layer", "obstacle_layer", "inflation_layer"],
+        "plugins": ["static_layer", "obstacle_layer", "inflation_layer", "people_layer"],
         "static_layer": {"plugin": "nav2_costmap_2d::StaticLayer", "map_subscribe_transient_local": True},
         "obstacle_layer": {"plugin": "nav2_costmap_2d::ObstacleLayer", "enabled": True,
-                           "observation_sources": "scan", "scan": _scan_source(6.0)},
+                           "observation_sources": "scan free", "scan": _scan_source(6.0),
+                           "free": _free_source(6.0)},
         "inflation_layer": {"plugin": "nav2_costmap_2d::InflationLayer", "cost_scaling_factor": 3.0,
                             "inflation_radius": 0.55},
+        # where the robot would meet a walking person (needs tracking:=true, otherwise it does nothing)
+        "people_layer": {"plugin": "qnav_prediction::PeopleLayer", "enabled": True, "topic": "/tracking/objects",
+                         "max_age": 0.5, "horizon": 5.0, "cruise_speed": 0.7, "tolerance": 1.5, "reach": 0.8,
+                         "max_cost": 200.0},
         "always_send_full_costmap": True,
     }
     mppi = {
@@ -126,7 +134,7 @@ def build_params(robot: str, config: dict | None = None) -> dict:
         "temperature": 0.3, "gamma": 0.015, "motion_model": "Omni",
         "visualize": False, "reset_period": 1.0, "regenerate_noises": True,
         "critics": ["ConstraintCritic", "ObstaclesCritic", "GoalCritic", "GoalAngleCritic",
-                    "PathAlignCritic", "PathFollowCritic", "PathAngleCritic"],
+                    "PathAlignCritic", "PathFollowCritic", "PathAngleCritic", "PeopleCritic"],
         "ConstraintCritic": {"enabled": True, "cost_power": 1, "cost_weight": 4.0},
         "GoalCritic": {"enabled": True, "cost_power": 1, "cost_weight": 5.0, "threshold_to_consider": 1.0},
         "GoalAngleCritic": {"enabled": True, "cost_power": 1, "cost_weight": 3.0,
@@ -144,6 +152,10 @@ def build_params(robot: str, config: dict | None = None) -> dict:
         "PathAngleCritic": {"enabled": True, "cost_power": 1, "cost_weight": 2.0,
                             "offset_from_furthest": 4, "threshold_to_consider": 0.5,
                             "max_angle_to_furthest": 1.0, "mode": 0},
+        # compares each trajectory with where people will be at the same instant (needs tracking:=true)
+        "PeopleCritic": {"enabled": True, "topic": "/tracking/objects", "max_age": 0.5, "body_radius": 0.25,
+                         "comfort_distance": 0.5, "spread": 0.1, "memory": 2.0, "collision_weight": 200.0,
+                         "comfort_weight": 30.0},
     }
     return {
         "bt_navigator": {"ros__parameters": {

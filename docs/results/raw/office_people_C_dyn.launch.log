@@ -1,0 +1,1070 @@
+[INFO] [launch]: All log files can be found below /data/home/.ros/log/2026-12-16-22-24-25-786330-4a7e5938fa15-78
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [ign-1]: process started with pid [90]
+[INFO] [ros2-2]: process started with pid [92]
+[INFO] [parameter_bridge-3]: process started with pid [94]
+[INFO] [robot_state_publisher-4]: process started with pid [96]
+[INFO] [odom_drift-5]: process started with pid [98]
+[INFO] [ros2-6]: process started with pid [100]
+[INFO] [ros2-7]: process started with pid [102]
+[INFO] [ros2-8]: process started with pid [104]
+[INFO] [ros2-9]: process started with pid [106]
+[INFO] [pedestrians-10]: process started with pid [108]
+[INFO] [cloud_self_filter-11]: process started with pid [110]
+[INFO] [pointcloud_to_laserscan_node-12]: process started with pid [112]
+[INFO] [aruco_detector-13]: process started with pid [114]
+[INFO] [person_detector-14]: process started with pid [116]
+[INFO] [map_server-15]: process started with pid [118]
+[INFO] [amcl-16]: process started with pid [121]
+[INFO] [lifecycle_manager-17]: process started with pid [124]
+[INFO] [landmark_map-18]: process started with pid [183]
+[INFO] [pose_fusion-19]: process started with pid [186]
+[INFO] [moving_object_tracker-20]: process started with pid [188]
+[INFO] [controller_server-21]: process started with pid [190]
+[INFO] [smoother_server-22]: process started with pid [193]
+[INFO] [planner_server-23]: process started with pid [195]
+[INFO] [behavior_server-24]: process started with pid [197]
+[INFO] [bt_navigator-25]: process started with pid [199]
+[INFO] [waypoint_follower-26]: process started with pid [201]
+[INFO] [velocity_smoother-27]: process started with pid [203]
+[INFO] [lifecycle_manager-28]: process started with pid [229]
+[INFO] [route_manager-29]: process started with pid [244]
+[INFO] [initial_pose-30]: process started with pid [267]
+[map_server-15] [INFO] [1797459866.095719865] [map_server]: 
+[map_server-15] 	map_server lifecycle node launched. 
+[map_server-15] 	Waiting on external lifecycle transitions to activate
+[map_server-15] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-15] [INFO] [1797459866.095791642] [map_server]: Creating
+[amcl-16] [INFO] [1797459866.093343234] [amcl]: 
+[amcl-16] 	amcl lifecycle node launched. 
+[amcl-16] 	Waiting on external lifecycle transitions to activate
+[amcl-16] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-16] [INFO] [1797459866.093716476] [amcl]: Creating
+[lifecycle_manager-17] [INFO] [1797459866.091597131] [lifecycle_manager_localization]: Creating
+[lifecycle_manager-17] [INFO] [1797459866.092679871] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[lifecycle_manager-17] [INFO] [1797459866.095933710] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-17] [INFO] [1797459866.095961614] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[controller_server-21] [INFO] [1797459866.113530635] [controller_server]: 
+[controller_server-21] 	controller_server lifecycle node launched. 
+[controller_server-21] 	Waiting on external lifecycle transitions to activate
+[controller_server-21] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-21] [INFO] [1797459866.119590625] [controller_server]: Creating controller server
+[controller_server-21] [INFO] [1797459866.129800481] [local_costmap.local_costmap]: 
+[controller_server-21] 	local_costmap lifecycle node launched. 
+[controller_server-21] 	Waiting on external lifecycle transitions to activate
+[controller_server-21] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-26] [INFO] [1797459866.120272548] [waypoint_follower]: 
+[waypoint_follower-26] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-26] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-26] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-26] [INFO] [1797459866.120980791] [waypoint_follower]: Creating
+[planner_server-23] [INFO] [1797459866.121962102] [planner_server]: 
+[planner_server-23] 	planner_server lifecycle node launched. 
+[planner_server-23] 	Waiting on external lifecycle transitions to activate
+[planner_server-23] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-23] [INFO] [1797459866.133913556] [planner_server]: Creating
+[robot_state_publisher-4] [WARN] [1797459866.124171179] [kdl_parser]: The root link base_footprint has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-4] [INFO] [1797459866.124325044] [robot_state_publisher]: got segment FL_calf
+[robot_state_publisher-4] [INFO] [1797459866.124385429] [robot_state_publisher]: got segment FL_foot
+[robot_state_publisher-4] [INFO] [1797459866.124402815] [robot_state_publisher]: got segment FL_hip
+[robot_state_publisher-4] [INFO] [1797459866.124415805] [robot_state_publisher]: got segment FL_thigh
+[robot_state_publisher-4] [INFO] [1797459866.124428103] [robot_state_publisher]: got segment FR_calf
+[robot_state_publisher-4] [INFO] [1797459866.124440419] [robot_state_publisher]: got segment FR_foot
+[robot_state_publisher-4] [INFO] [1797459866.124452715] [robot_state_publisher]: got segment FR_hip
+[robot_state_publisher-4] [INFO] [1797459866.124465013] [robot_state_publisher]: got segment FR_thigh
+[robot_state_publisher-4] [INFO] [1797459866.124477413] [robot_state_publisher]: got segment RL_calf
+[robot_state_publisher-4] [INFO] [1797459866.124489216] [robot_state_publisher]: got segment RL_foot
+[robot_state_publisher-4] [INFO] [1797459866.124501055] [robot_state_publisher]: got segment RL_hip
+[robot_state_publisher-4] [INFO] [1797459866.124512440] [robot_state_publisher]: got segment RL_thigh
+[robot_state_publisher-4] [INFO] [1797459866.124524100] [robot_state_publisher]: got segment RR_calf
+[robot_state_publisher-4] [INFO] [1797459866.124536084] [robot_state_publisher]: got segment RR_foot
+[robot_state_publisher-4] [INFO] [1797459866.124547715] [robot_state_publisher]: got segment RR_hip
+[robot_state_publisher-4] [INFO] [1797459866.124561422] [robot_state_publisher]: got segment RR_thigh
+[robot_state_publisher-4] [INFO] [1797459866.124574501] [robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-4] [INFO] [1797459866.124587515] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-4] [INFO] [1797459866.124600337] [robot_state_publisher]: got segment front_camera_link
+[robot_state_publisher-4] [INFO] [1797459866.124612879] [robot_state_publisher]: got segment front_camera_optical_frame
+[robot_state_publisher-4] [INFO] [1797459866.124626172] [robot_state_publisher]: got segment front_lidar_link
+[robot_state_publisher-4] [INFO] [1797459866.124638899] [robot_state_publisher]: got segment rear_lidar_link
+[map_server-15] [INFO] [1797459866.124852003] [map_server]: Configuring
+[map_server-15] [INFO] [1797459866.124922152] [map_io]: Loading yaml file: /ws/src/repo/src/qnav_sim/maps/office_plan.yaml
+[map_server-15] [INFO] [1797459866.125210754] [map_io]: resolution: 0.05
+[map_server-15] [INFO] [1797459866.125223594] [map_io]: origin[0]: -10.6
+[map_server-15] [INFO] [1797459866.125229876] [map_io]: origin[1]: -6.6
+[map_server-15] [INFO] [1797459866.125244241] [map_io]: origin[2]: 0
+[map_server-15] [INFO] [1797459866.125250557] [map_io]: free_thresh: 0.25
+[map_server-15] [INFO] [1797459866.125256558] [map_io]: occupied_thresh: 0.65
+[map_server-15] [INFO] [1797459866.125262574] [map_io]: mode: trinary
+[map_server-15] [INFO] [1797459866.125268945] [map_io]: negate: 0
+[map_server-15] [INFO] [1797459866.125553068] [map_io]: Loading image_file: /ws/src/repo/src/qnav_sim/maps/office_plan.pgm
+[lifecycle_manager-28] [INFO] [1797459866.127815957] [lifecycle_manager_navigation]: Creating
+[lifecycle_manager-28] [INFO] [1797459866.129700218] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[behavior_server-24] [INFO] [1797459866.135569249] [behavior_server]: 
+[behavior_server-24] 	behavior_server lifecycle node launched. 
+[behavior_server-24] 	Waiting on external lifecycle transitions to activate
+[behavior_server-24] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-22] [INFO] [1797459866.135591331] [smoother_server]: 
+[smoother_server-22] 	smoother_server lifecycle node launched. 
+[smoother_server-22] 	Waiting on external lifecycle transitions to activate
+[smoother_server-22] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[velocity_smoother-27] [INFO] [1797459866.137908279] [velocity_smoother]: 
+[velocity_smoother-27] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-27] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-27] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-21] [INFO] [1797459866.137995447] [local_costmap.local_costmap]: Creating Costmap
+[map_server-15] [INFO] [1797459866.140988673] [map_io]: Read map /ws/src/repo/src/qnav_sim/maps/office_plan.pgm: 424 X 264 map @ 0.05 m/cell
+[smoother_server-22] [INFO] [1797459866.147589868] [smoother_server]: Creating smoother server
+[planner_server-23] [INFO] [1797459866.147751917] [global_costmap.global_costmap]: 
+[planner_server-23] 	global_costmap lifecycle node launched. 
+[planner_server-23] 	Waiting on external lifecycle transitions to activate
+[planner_server-23] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-23] [INFO] [1797459866.148884458] [global_costmap.global_costmap]: Creating Costmap
+[bt_navigator-25] [INFO] [1797459866.149629110] [bt_navigator]: 
+[bt_navigator-25] 	bt_navigator lifecycle node launched. 
+[bt_navigator-25] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-25] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-25] [INFO] [1797459866.149826123] [bt_navigator]: Creating
+[lifecycle_manager-17] [INFO] [1797459866.149713447] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-16] [INFO] [1797459866.150310407] [amcl]: Configuring
+[amcl-16] [INFO] [1797459866.150403365] [amcl]: initTransforms
+[amcl-16] [INFO] [1797459866.160370352] [amcl]: initPubSub
+[amcl-16] [INFO] [1797459866.164297923] [amcl]: Subscribed to map topic.
+[lifecycle_manager-17] [INFO] [1797459866.167389512] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-15] [INFO] [1797459866.167596573] [map_server]: Activating
+[map_server-15] [INFO] [1797459866.168040495] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-16] [INFO] [1797459866.169543934] [amcl]: Received a 424 X 264 map @ 0.050 m/pix
+[lifecycle_manager-28] [INFO] [1797459866.173220885] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-28] [INFO] [1797459866.173292950] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-21] [INFO] [1797459866.173515871] [controller_server]: Configuring controller interface
+[controller_server-21] [INFO] [1797459866.173661680] [controller_server]: getting goal checker plugins..
+[controller_server-21] [INFO] [1797459866.173738745] [controller_server]: Controller frequency set to 10.0000Hz
+[controller_server-21] [INFO] [1797459866.173773646] [local_costmap.local_costmap]: Configuring
+[controller_server-21] [INFO] [1797459866.177069292] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[controller_server-21] [INFO] [1797459866.182045455] [local_costmap.local_costmap]: Subscribed to Topics: scan cloud free
+[controller_server-21] [INFO] [1797459866.193727647] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-21] [INFO] [1797459866.193786363] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-21] [INFO] [1797459866.194437262] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-21] [INFO] [1797459866.203411965] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-21] [INFO] [1797459866.205281447] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-21] [INFO] [1797459866.205863035] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-21] [INFO] [1797459866.207211228] [controller_server]: Created controller : FollowPath of type nav2_mppi_controller::MPPIController
+[controller_server-21] [INFO] [1797459866.212900378] [controller_server]: Controller period is equal to model dt. Control sequence shifting is ON
+[controller_server-21] [INFO] [1797459866.216158820] [controller_server]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[controller_server-21] [INFO] [1797459866.216215566] [controller_server]: Critic loaded : mppi::critics::ConstraintCritic
+[controller_server-21] [INFO] [1797459866.217720553] [controller_server]: ObstaclesCritic instantiated with 1 power and 20.000000 / 1.500000 weights. Critic will collision check based on footprint cost.
+[controller_server-21] [INFO] [1797459866.217763419] [controller_server]: Critic loaded : mppi::critics::ObstaclesCritic
+[controller_server-21] [INFO] [1797459866.218052737] [controller_server]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-21] [INFO] [1797459866.218080545] [controller_server]: Critic loaded : mppi::critics::GoalCritic
+[controller_server-21] [INFO] [1797459866.218372352] [controller_server]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, and 0.500000 angular threshold.
+[controller_server-21] [INFO] [1797459866.218407787] [controller_server]: Critic loaded : mppi::critics::GoalAngleCritic
+[controller_server-21] [INFO] [1797459866.218921917] [controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[controller_server-21] [INFO] [1797459866.218949915] [controller_server]: Critic loaded : mppi::critics::PathAlignCritic
+[controller_server-21] [INFO] [1797459866.219304447] [controller_server]: Critic loaded : mppi::critics::PathFollowCritic
+[controller_server-21] [INFO] [1797459866.221636996] [controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Reversing allowed.
+[controller_server-21] [INFO] [1797459866.221689865] [controller_server]: Critic loaded : mppi::critics::PathAngleCritic
+[controller_server-21] [INFO] [1797459866.228200806] [controller_server]: PeopleCritic on, people from /tracking/objects
+[controller_server-21] [INFO] [1797459866.228260907] [controller_server]: Critic loaded : mppi::critics::PeopleCritic
+[controller_server-21] [INFO] [1797459866.229604283] [controller_server]: Optimizer reset
+[controller_server-21] [INFO] [1797459866.233934895] [MPPIController]: Configured MPPI Controller: FollowPath
+[controller_server-21] [INFO] [1797459866.233967531] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-28] [INFO] [1797459866.240015109] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-22] [INFO] [1797459866.240303518] [smoother_server]: Configuring smoother server
+[smoother_server-22] [INFO] [1797459866.251071324] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-22] [INFO] [1797459866.252895112] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-28] [INFO] [1797459866.258217556] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-23] [INFO] [1797459866.258503055] [planner_server]: Configuring
+[planner_server-23] [INFO] [1797459866.258559045] [global_costmap.global_costmap]: Configuring
+[planner_server-23] [INFO] [1797459866.265474128] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-23] [INFO] [1797459866.269187294] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-23] [INFO] [1797459866.269823667] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-23] [INFO] [1797459866.269851790] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-23] [INFO] [1797459866.270158835] [global_costmap.global_costmap]: Subscribed to Topics: scan free
+[lifecycle_manager-17] [INFO] [1797459866.271933256] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-17] [INFO] [1797459866.271987253] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-16] [INFO] [1797459866.272253449] [amcl]: Activating
+[amcl-16] [INFO] [1797459866.272303831] [amcl]: Creating bond (amcl) to lifecycle manager.
+[planner_server-23] [INFO] [1797459866.275421555] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-23] [INFO] [1797459866.275551904] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-23] [INFO] [1797459866.277081189] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-23] [INFO] [1797459866.277119076] [global_costmap.global_costmap]: Using plugin "people_layer"
+[planner_server-23] [INFO] [1797459866.281012181] [global_costmap.global_costmap]: PeopleLayer on
+[planner_server-23] [INFO] [1797459866.281061339] [global_costmap.global_costmap]: Initialized plugin "people_layer"
+[planner_server-23] [INFO] [1797459866.288046627] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 424 X 264 at 0.050000 m/pix
+[planner_server-23] [INFO] [1797459866.293979681] [planner_server]: Created global planner plugin GridBased of type nav2_smac_planner/SmacPlanner2D
+[planner_server-23] [INFO] [1797459866.294046831] [planner_server]: Configuring GridBased of type SmacPlanner2D
+[planner_server-23] [INFO] [1797459866.296472005] [planner_server]: Configured plugin GridBased of type SmacPlanner2D with tolerance 0.30, maximum iterations 1000000, max on approach iterations 1000, and allowing unknown traversal.
+[planner_server-23] [INFO] [1797459866.296527785] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-28] [INFO] [1797459866.308965698] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[ros2-9] [INFO] [1797459866.309042317] [ros_gz_sim]: Requesting list of world names.
+[behavior_server-24] [INFO] [1797459866.309474703] [behavior_server]: Configuring
+[ros2-8] [INFO] [1797459866.316614946] [ros_gz_sim]: Requesting list of world names.
+[behavior_server-24] [INFO] [1797459866.317705763] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[ros2-7] [INFO] [1797459866.317817606] [ros_gz_sim]: Requesting list of world names.
+[behavior_server-24] [INFO] [1797459866.318615666] [behavior_server]: Configuring spin
+[behavior_server-24] [INFO] [1797459866.321472595] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[behavior_server-24] [INFO] [1797459866.322279486] [behavior_server]: Configuring backup
+[behavior_server-24] [INFO] [1797459866.324527828] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[behavior_server-24] [INFO] [1797459866.325195287] [behavior_server]: Configuring wait
+[lifecycle_manager-28] [INFO] [1797459866.328140214] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-25] [INFO] [1797459866.328321666] [bt_navigator]: Configuring
+[ros2-6] [INFO] [1797459866.359516504] [ros_gz_sim]: Requesting list of world names.
+[lifecycle_manager-28] [INFO] [1797459866.371311634] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-26] [INFO] [1797459866.371523323] [waypoint_follower]: Configuring
+[lifecycle_manager-17] [INFO] [1797459866.375763549] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-17] [INFO] [1797459866.375810232] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-17] [INFO] [1797459866.375823285] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[waypoint_follower-26] [INFO] [1797459866.378619594] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[waypoint_follower-26] [INFO] [1797459866.378968639] [waypoint_follower]: Waypoint pause duration is set to zero, disabling task executor plugin.
+[lifecycle_manager-28] [INFO] [1797459866.379390672] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-27] [INFO] [1797459866.379619963] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-28] [INFO] [1797459866.381820448] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-21] [INFO] [1797459866.382015297] [controller_server]: Activating
+[controller_server-21] [INFO] [1797459866.382059525] [local_costmap.local_costmap]: Activating
+[controller_server-21] [INFO] [1797459866.382101985] [local_costmap.local_costmap]: Checking transform
+[controller_server-21] [INFO] [1797459866.382128881] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[ros2-2] [INFO] [1797459866.407089003] [ros_gz_sim]: Requesting list of world names.
+[landmark_map-18] [INFO] [1797459866.626300586] [landmark_map]: mode=localization pose source=amcl file=/tmp/office_landmarks.yaml loaded=10 markers
+[pose_fusion-19] [INFO] [1797459866.657492325] [pose_fusion]: waiting for /initialpose or the first /amcl_pose
+[route_manager-29] [INFO] [1797459866.674573887] [route_manager]: loaded 2 route(s) from /data/ws/install/qnav_navigation/share/qnav_navigation/routes/office.yaml: patrol, corridor_sweep
+[cloud_self_filter-11] [INFO] [1797459866.692167351] [cloud_self_filter]: body box x[-0.57,0.47] y[-0.31,0.31] z[0.00,0.70]
+[pedestrians-10] [INFO] [1797459866.771991007] [pedestrians]: 4 pedestrians from /data/ws/install/qnav_sim/share/qnav_sim/worlds/office_people.yaml: walker_1, walker_2, visitor_mid_room, visitor_sw_room
+[person_detector-14] [INFO] [1797459866.772185376] [person_detector]: person detector: qnav_perception.yolox:YoloxDetector {'model': '', 'size': 640, 'min_score': 0.5, 'nms_iou': 0.45, 'threads': 4}
+[moving_object_tracker-20] [INFO] [1797459866.823452446] [moving_object_tracker]: map received: 424x264 at 0.05000000074505806 m
+[pointcloud_to_laserscan_node-12] [INFO] [1797459866.863498464] [pointcloud_to_laserscan]: Got a subscriber to laserscan, starting pointcloud subscriber
+[controller_server-21] [INFO] [1797459866.882206027] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[parameter_bridge-3] [INFO] [1797459867.134486960] [gz_bridge]: Creating GZ->ROS Bridge: [/clock (ignition.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797459867.138374746] [gz_bridge]: Creating ROS->GZ Bridge: [/cmd_vel (geometry_msgs/msg/Twist) -> /model/robot/cmd_vel (ignition.msgs.Twist)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797459867.142161305] [gz_bridge]: Creating GZ->ROS Bridge: [/model/robot/ground_truth (ignition.msgs.Odometry) -> /ground_truth/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797459867.144877630] [gz_bridge]: Creating GZ->ROS Bridge: [/front_camera/image (ignition.msgs.Image) -> /front_camera/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797459867.148174901] [gz_bridge]: Creating GZ->ROS Bridge: [/front_camera/camera_info (ignition.msgs.CameraInfo) -> /front_camera/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797459867.150663153] [gz_bridge]: Creating GZ->ROS Bridge: [/front_lidar/scan/points (ignition.msgs.PointCloudPacked) -> /front_lidar/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797459867.153251754] [gz_bridge]: Creating GZ->ROS Bridge: [/rear_lidar/scan/points (ignition.msgs.PointCloudPacked) -> /rear_lidar/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797459867.155125059] [gz_bridge]: Creating ROS->GZ Bridge: [/people/walker_1/cmd_vel (geometry_msgs/msg/Twist) -> /model/walker_1/cmd_vel (ignition.msgs.Twist)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797459867.156971310] [gz_bridge]: Creating GZ->ROS Bridge: [/model/walker_1/odometry (ignition.msgs.Odometry) -> /people/walker_1/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797459867.159700925] [gz_bridge]: Creating ROS->GZ Bridge: [/people/walker_2/cmd_vel (geometry_msgs/msg/Twist) -> /model/walker_2/cmd_vel (ignition.msgs.Twist)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797459867.161919529] [gz_bridge]: Creating GZ->ROS Bridge: [/model/walker_2/odometry (ignition.msgs.Odometry) -> /people/walker_2/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797459867.164252612] [gz_bridge]: Creating ROS->GZ Bridge: [/people/visitor_mid_room/cmd_vel (geometry_msgs/msg/Twist) -> /model/visitor_mid_room/cmd_vel (ignition.msgs.Twist)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797459867.166741803] [gz_bridge]: Creating GZ->ROS Bridge: [/model/visitor_mid_room/odometry (ignition.msgs.Odometry) -> /people/visitor_mid_room/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797459867.169358230] [gz_bridge]: Creating ROS->GZ Bridge: [/people/visitor_sw_room/cmd_vel (geometry_msgs/msg/Twist) -> /model/visitor_sw_room/cmd_vel (ignition.msgs.Twist)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797459867.171629842] [gz_bridge]: Creating GZ->ROS Bridge: [/model/visitor_sw_room/odometry (ignition.msgs.Odometry) -> /people/visitor_sw_room/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[controller_server-21] [INFO] [1797459867.382198745] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[ros2-8] [INFO] [1797459867.449279941] [ros_gz_sim]: Requested creation of entity.
+[ros2-8] [INFO] [1797459867.449415707] [ros_gz_sim]: OK creation of entity.
+[ros2-9] [INFO] [1797459867.449411403] [ros_gz_sim]: Requested creation of entity.
+[ros2-9] [INFO] [1797459867.449506658] [ros_gz_sim]: OK creation of entity.
+[ros2-2] [INFO] [1797459867.449411475] [ros_gz_sim]: Requested creation of entity.
+[ros2-2] [INFO] [1797459867.449506808] [ros_gz_sim]: OK creation of entity.
+[ros2-6] [INFO] [1797459867.449413258] [ros_gz_sim]: Requested creation of entity.
+[ros2-6] [INFO] [1797459867.449506719] [ros_gz_sim]: OK creation of entity.
+[ros2-7] [INFO] [1797459867.452197945] [ros_gz_sim]: Requested creation of entity.
+[ros2-7] [INFO] [1797459867.452328483] [ros_gz_sim]: OK creation of entity.
+[INFO] [ros2-6]: process has finished cleanly [pid 100]
+[INFO] [ros2-9]: process has finished cleanly [pid 106]
+[INFO] [ros2-8]: process has finished cleanly [pid 104]
+[INFO] [ros2-2]: process has finished cleanly [pid 92]
+[INFO] [ros2-7]: process has finished cleanly [pid 102]
+[controller_server-21] [INFO] [1797459867.882308791] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-21] [INFO] [1797459868.382324877] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-21] [INFO] [1797459868.882280374] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-21] [INFO] [1797459869.382301537] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-21] [INFO] [1797459869.882277999] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-21] [INFO] [1797459870.382283936] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-21] [INFO] [1797459870.882270761] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-21] [INFO] [1797459871.382277092] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-21] [INFO] [1797459871.882203403] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[moving_object_tracker-20] [WARN] [1797459871.910242389] [moving_object_tracker]: no transform map->base_footprint: "map" passed to lookupTransform argument target_frame does not exist. ; scan passed through
+[pose_fusion-19] [WARN] [1797459871.922087563] [pose_fusion]: odom lookup failed: "odom" passed to lookupTransform argument target_frame does not exist. 
+[parameter_bridge-3] [INFO] [1797459871.938590185] [gz_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[amcl-16] [INFO] [1797459872.001780158] [amcl]: createLaserObject
+[moving_object_tracker-20] [WARN] [1797459872.051406682] [moving_object_tracker]: camera image skipped, no transform at its stamp: "map" passed to lookupTransform argument target_frame does not exist. 
+[controller_server-21] [INFO] [1797459872.382266854] [local_costmap.local_costmap]: start
+[controller_server-21] [WARN] [1797459872.583309730] [controller_server]: Parameter controller_server.verbose not found
+[controller_server-21] [INFO] [1797459872.583771715] [controller_server]: Optimizer reset
+[controller_server-21] [INFO] [1797459872.583880118] [MPPIController]: Activated MPPI Controller: FollowPath
+[controller_server-21] [INFO] [1797459872.583895028] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-28] [INFO] [1797459872.685620273] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-28] [INFO] [1797459872.685662330] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-22] [INFO] [1797459872.685894542] [smoother_server]: Activating
+[smoother_server-22] [INFO] [1797459872.685928962] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-28] [INFO] [1797459872.788017611] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-28] [INFO] [1797459872.788047812] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-23] [INFO] [1797459872.788203968] [planner_server]: Activating
+[planner_server-23] [INFO] [1797459872.788254741] [global_costmap.global_costmap]: Activating
+[planner_server-23] [INFO] [1797459872.788271857] [global_costmap.global_costmap]: Checking transform
+[planner_server-23] [INFO] [1797459872.788296766] [global_costmap.global_costmap]: Timed out waiting for transform from base_footprint to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-16] [INFO] [1797459872.886775623] [amcl]: initialPoseReceived
+[amcl-16] [INFO] [1797459872.886969776] [amcl]: Setting pose (1.000000): -8.000 0.000 0.000
+[pose_fusion-19] [INFO] [1797459872.891581836] [pose_fusion]: initial pose set to (-8.00, 0.00, 0.00)
+[initial_pose-30] [INFO] [1797459872.936686284] [initial_pose]: initial pose sent (1): x=-8.00 y=0.00 yaw=0.00 (2 subscriber(s))
+[planner_server-23] [INFO] [1797459873.288450530] [global_costmap.global_costmap]: start
+[amcl-16] [INFO] [1797459873.910938345] [amcl]: initialPoseReceived
+[amcl-16] [INFO] [1797459873.911104322] [amcl]: Setting pose (2.008000): -8.000 0.000 0.000
+[initial_pose-30] [INFO] [1797459873.913046085] [initial_pose]: initial pose sent (2): x=-8.00 y=0.00 yaw=0.00 (2 subscriber(s))
+[pose_fusion-19] [INFO] [1797459873.916762763] [pose_fusion]: initial pose set to (-8.00, 0.00, 0.00)
+[planner_server-23] [INFO] [1797459874.339157444] [planner_server]: Activating plugin GridBased of type SmacPlanner2D
+[planner_server-23] [INFO] [1797459874.339622943] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-28] [INFO] [1797459874.441189968] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-28] [INFO] [1797459874.441224729] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-24] [INFO] [1797459874.441421657] [behavior_server]: Activating
+[behavior_server-24] [INFO] [1797459874.441443861] [behavior_server]: Activating spin
+[behavior_server-24] [INFO] [1797459874.441453266] [behavior_server]: Activating backup
+[behavior_server-24] [INFO] [1797459874.441460416] [behavior_server]: Activating wait
+[behavior_server-24] [INFO] [1797459874.441469366] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-28] [INFO] [1797459874.543550608] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-28] [INFO] [1797459874.543616029] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-25] [INFO] [1797459874.543995223] [bt_navigator]: Activating
+[bt_navigator-25] [INFO] [1797459874.592974099] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-28] [INFO] [1797459874.695627698] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-28] [INFO] [1797459874.695674144] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-26] [INFO] [1797459874.695929809] [waypoint_follower]: Activating
+[waypoint_follower-26] [INFO] [1797459874.695967683] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-28] [INFO] [1797459874.797918257] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-28] [INFO] [1797459874.798108195] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-27] [INFO] [1797459874.798869485] [velocity_smoother]: Activating
+[velocity_smoother-27] [INFO] [1797459874.799021952] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[amcl-16] [INFO] [1797459874.900461195] [amcl]: initialPoseReceived
+[amcl-16] [INFO] [1797459874.900539068] [amcl]: Setting pose (3.000000): -8.000 0.000 0.000
+[initial_pose-30] [INFO] [1797459874.900991396] [initial_pose]: initial pose sent (3): x=-8.00 y=0.00 yaw=0.00 (2 subscriber(s))
+[pose_fusion-19] [INFO] [1797459874.902401664] [pose_fusion]: initial pose set to (-8.00, 0.00, 0.00)
+[lifecycle_manager-28] [INFO] [1797459874.912000859] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-28] [INFO] [1797459874.912058332] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-28] [INFO] [1797459874.912074169] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[INFO] [initial_pose-30]: process has finished cleanly [pid 267]
+[cloud_self_filter-11] [INFO] [1797459882.023626534] [cloud_self_filter]: filter time per cloud: mean 5.24 ms over 198 clouds (last 11.12 ms)
+[person_detector-14] [INFO] [1797459882.027912609] [person_detector]: 42 images, 84 people found in the last 10 s, 133 ms each
+[aruco_detector-13] [INFO] [1797459882.046260115] [aruco_detector]: 76 images processed, 0 marker detections accepted in the last 10 s
+[route_manager-29] [INFO] [1797459883.548568524] [route_manager]: starting route 'patrol' (11 waypoints, loop=True)
+[route_manager-29] [INFO] [1797459883.548911285] [route_manager]: leg: waypoints 0..0 of 'patrol'
+[bt_navigator-25] [INFO] [1797459883.606597960] [bt_navigator]: Begin navigating from current location through 1 poses to (-8.00, 0.00)
+[controller_server-21] [INFO] [1797459883.627557070] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-21] [WARN] [1797459883.627651827] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-21] [INFO] [1797459883.628601799] [controller_server]: Optimizer reset
+[controller_server-21] [INFO] [1797459883.634933955] [controller_server]: Reached the goal!
+[bt_navigator-25] [INFO] [1797459883.666928936] [bt_navigator]: Goal succeeded
+[route_manager-29] [INFO] [1797459883.667710549] [route_manager]: leg: waypoints 1..1 of 'patrol'
+[bt_navigator-25] [INFO] [1797459883.668208302] [bt_navigator]: Begin navigating from current location through 1 poses to (-6.50, 2.60)
+[controller_server-21] [INFO] [1797459883.688651839] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-21] [INFO] [1797459884.788791279] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459885.788784685] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459886.788775950] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459887.888775566] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459888.888771964] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459889.888776835] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459890.591897520] [controller_server]: Reached the goal!
+[bt_navigator-25] [INFO] [1797459890.628402416] [bt_navigator]: Goal succeeded
+[route_manager-29] [INFO] [1797459890.629136731] [route_manager]: leg: waypoints 2..3 of 'patrol'
+[bt_navigator-25] [INFO] [1797459890.629491907] [bt_navigator]: Begin navigating from current location through 2 poses to (-3.50, -2.80)
+[controller_server-21] [INFO] [1797459890.650334222] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-21] [INFO] [1797459891.751738918] [controller_server]: Passing new path to controller.
+[aruco_detector-13] [INFO] [1797459892.269291204] [aruco_detector]: 75 images processed, 0 marker detections accepted in the last 10 s
+[cloud_self_filter-11] [INFO] [1797459892.269291199] [cloud_self_filter]: filter time per cloud: mean 4.96 ms over 200 clouds (last 5.33 ms)
+[person_detector-14] [INFO] [1797459892.269548269] [person_detector]: 42 images, 44 people found in the last 10 s, 132 ms each
+[controller_server-21] [INFO] [1797459892.750500772] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459893.750500206] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459894.651826703] [controller_server]: Optimizer reset
+[controller_server-21] [INFO] [1797459894.653665762] [controller_server]: Optimizer reset
+[controller_server-21] [ERROR] [1797459894.653745952] [controller_server]: Optimizer fail to compute path
+[controller_server-21] [WARN] [1797459894.653792749] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-21] [INFO] [1797459894.669831968] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-21] [INFO] [1797459894.670426637] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-21] [INFO] [1797459894.790601408] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459894.795336356] [controller_server]: Optimizer reset
+[controller_server-21] [INFO] [1797459894.800344412] [controller_server]: Optimizer reset
+[controller_server-21] [ERROR] [1797459894.800437593] [controller_server]: Optimizer fail to compute path
+[controller_server-21] [WARN] [1797459894.800543433] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-21] [INFO] [1797459894.829843114] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-23] [INFO] [1797459894.830093642] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-23] [WARN] [1797459895.305593978] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.3148 Hz
+[controller_server-21] [INFO] [1797459895.321340485] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-21] [INFO] [1797459896.421592248] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459896.723060116] [controller_server]: Optimizer reset
+[controller_server-21] [INFO] [1797459896.724800243] [controller_server]: Optimizer reset
+[controller_server-21] [ERROR] [1797459896.724868038] [controller_server]: Optimizer fail to compute path
+[controller_server-21] [WARN] [1797459896.724936268] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-21] [INFO] [1797459896.739791549] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-21] [INFO] [1797459896.740250487] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-21] [INFO] [1797459897.440368334] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459898.440364406] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459899.440373337] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459900.540389435] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459901.540369244] [controller_server]: Passing new path to controller.
+[cloud_self_filter-11] [INFO] [1797459902.527547599] [cloud_self_filter]: filter time per cloud: mean 5.25 ms over 200 clouds (last 6.29 ms)
+[aruco_detector-13] [INFO] [1797459902.529982393] [aruco_detector]: 76 images processed, 5 marker detections accepted in the last 10 s
+[person_detector-14] [INFO] [1797459902.533980625] [person_detector]: 43 images, 55 people found in the last 10 s, 138 ms each
+[controller_server-21] [INFO] [1797459902.540400675] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459903.540383297] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459904.640410585] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459905.640369838] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459906.640371079] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459907.740375017] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459908.740378677] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459909.547446324] [controller_server]: Reached the goal!
+[bt_navigator-25] [INFO] [1797459909.579723488] [bt_navigator]: Goal succeeded
+[route_manager-29] [INFO] [1797459909.581147323] [route_manager]: leg: waypoints 4..5 of 'patrol'
+[bt_navigator-25] [INFO] [1797459909.581633067] [bt_navigator]: Begin navigating from current location through 2 poses to (0.00, 2.60)
+[controller_server-21] [INFO] [1797459909.602326039] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-21] [INFO] [1797459910.702500635] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459911.702472036] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459912.702484547] [controller_server]: Passing new path to controller.
+[person_detector-14] [INFO] [1797459912.754930315] [person_detector]: 42 images, 37 people found in the last 10 s, 151 ms each
+[cloud_self_filter-11] [INFO] [1797459912.755187519] [cloud_self_filter]: filter time per cloud: mean 4.91 ms over 200 clouds (last 6.27 ms)
+[aruco_detector-13] [INFO] [1797459912.755763451] [aruco_detector]: 76 images processed, 20 marker detections accepted in the last 10 s
+[controller_server-21] [INFO] [1797459913.802508615] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459914.802471466] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459914.904800910] [controller_server]: Optimizer reset
+[controller_server-21] [INFO] [1797459914.907136725] [controller_server]: Optimizer reset
+[controller_server-21] [ERROR] [1797459914.907197920] [controller_server]: Optimizer fail to compute path
+[controller_server-21] [WARN] [1797459914.907275399] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-21] [INFO] [1797459914.921968283] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-21] [INFO] [1797459914.922634248] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-21] [INFO] [1797459915.822771294] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459916.822753897] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459917.922775561] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459918.922795568] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459919.922763006] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459921.022762066] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459922.022770087] [controller_server]: Passing new path to controller.
+[aruco_detector-13] [INFO] [1797459923.017427963] [aruco_detector]: 76 images processed, 19 marker detections accepted in the last 10 s
+[cloud_self_filter-11] [INFO] [1797459923.018083165] [cloud_self_filter]: filter time per cloud: mean 5.36 ms over 200 clouds (last 9.93 ms)
+[person_detector-14] [INFO] [1797459923.018184675] [person_detector]: 43 images, 55 people found in the last 10 s, 157 ms each
+[controller_server-21] [INFO] [1797459923.022770966] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459924.022765801] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459925.122818308] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459926.122776203] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459926.226146185] [controller_server]: Reached the goal!
+[bt_navigator-25] [INFO] [1797459926.261891889] [bt_navigator]: Goal succeeded
+[route_manager-29] [INFO] [1797459926.263004871] [route_manager]: leg: waypoints 6..7 of 'patrol'
+[bt_navigator-25] [INFO] [1797459926.263412059] [bt_navigator]: Begin navigating from current location through 2 poses to (3.50, -2.60)
+[controller_server-21] [INFO] [1797459926.284217140] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-21] [INFO] [1797459927.384399978] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459928.384404127] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459929.384395852] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459930.484392166] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459931.484411552] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459932.484417240] [controller_server]: Passing new path to controller.
+[aruco_detector-13] [INFO] [1797459933.270895487] [aruco_detector]: 75 images processed, 25 marker detections accepted in the last 10 s
+[person_detector-14] [INFO] [1797459933.270975115] [person_detector]: 42 images, 27 people found in the last 10 s, 156 ms each
+[cloud_self_filter-11] [INFO] [1797459933.271676295] [cloud_self_filter]: filter time per cloud: mean 5.14 ms over 200 clouds (last 6.47 ms)
+[controller_server-21] [INFO] [1797459933.484384074] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459934.584388172] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459935.584395412] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459936.584382550] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459937.684391209] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459938.684386428] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459939.684386567] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459940.784388744] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459941.784407397] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459942.784397827] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459943.486610322] [controller_server]: Reached the goal!
+[bt_navigator-25] [INFO] [1797459943.523651786] [bt_navigator]: Goal succeeded
+[route_manager-29] [INFO] [1797459943.524326054] [route_manager]: leg: waypoints 8..9 of 'patrol'
+[bt_navigator-25] [INFO] [1797459943.524669767] [bt_navigator]: Begin navigating from current location through 2 poses to (6.50, 2.40)
+[aruco_detector-13] [INFO] [1797459943.530220297] [aruco_detector]: 76 images processed, 0 marker detections accepted in the last 10 s
+[cloud_self_filter-11] [INFO] [1797459943.530382141] [cloud_self_filter]: filter time per cloud: mean 5.04 ms over 200 clouds (last 6.09 ms)
+[person_detector-14] [INFO] [1797459943.530430566] [person_detector]: 42 images, 18 people found in the last 10 s, 146 ms each
+[controller_server-21] [INFO] [1797459943.545355836] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-21] [INFO] [1797459944.645530279] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459945.645531915] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459946.645524478] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459947.745521490] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459947.847603649] [controller_server]: Optimizer reset
+[controller_server-21] [INFO] [1797459947.849169391] [controller_server]: Optimizer reset
+[controller_server-21] [ERROR] [1797459947.849204513] [controller_server]: Optimizer fail to compute path
+[controller_server-21] [WARN] [1797459947.849255799] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-21] [INFO] [1797459947.865006293] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-21] [INFO] [1797459947.865645275] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-21] [WARN] [1797459947.990386664] [controller_server]: Control loop missed its desired rate of 10.0000Hz
+[controller_server-21] [INFO] [1797459948.765783088] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459949.765801089] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459950.765790963] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459951.865784712] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459952.865796849] [controller_server]: Passing new path to controller.
+[aruco_detector-13] [INFO] [1797459953.769453247] [aruco_detector]: 75 images processed, 13 marker detections accepted in the last 10 s
+[person_detector-14] [INFO] [1797459953.769479589] [person_detector]: 43 images, 22 people found in the last 10 s, 145 ms each
+[cloud_self_filter-11] [INFO] [1797459953.770970109] [cloud_self_filter]: filter time per cloud: mean 5.03 ms over 200 clouds (last 7.42 ms)
+[controller_server-21] [INFO] [1797459953.865814316] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459954.865787875] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459955.965788266] [controller_server]: Passing new path to controller.
+[planner_server-23] [WARN] [1797459956.921054029] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-23] [WARN] [1797459956.921208813] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.50, 2.40)
+[planner_server-23] [WARN] [1797459956.921260347] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-23] [INFO] [1797459956.934925441] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-23] [WARN] [1797459957.297065305] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.8090 Hz
+[controller_server-21] [INFO] [1797459957.365807658] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459958.365806359] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459959.465784565] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459960.465800702] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459961.465784155] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459962.372265653] [controller_server]: Reached the goal!
+[bt_navigator-25] [INFO] [1797459962.404855826] [bt_navigator]: Goal succeeded
+[route_manager-29] [INFO] [1797459962.405493942] [route_manager]: leg: waypoints 10..10 of 'patrol'
+[bt_navigator-25] [INFO] [1797459962.405876138] [bt_navigator]: Begin navigating from current location through 1 poses to (8.50, 0.00)
+[controller_server-21] [INFO] [1797459962.426566628] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-21] [INFO] [1797459963.526714968] [controller_server]: Passing new path to controller.
+[person_detector-14] [INFO] [1797459964.022663724] [person_detector]: 43 images, 11 people found in the last 10 s, 152 ms each
+[cloud_self_filter-11] [INFO] [1797459964.023055534] [cloud_self_filter]: filter time per cloud: mean 4.96 ms over 200 clouds (last 9.22 ms)
+[aruco_detector-13] [INFO] [1797459964.023066181] [aruco_detector]: 76 images processed, 30 marker detections accepted in the last 10 s
+[controller_server-21] [INFO] [1797459964.526720002] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459965.526709632] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459966.626737370] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459966.833029139] [controller_server]: Optimizer reset
+[controller_server-21] [INFO] [1797459966.837496476] [controller_server]: Optimizer reset
+[controller_server-21] [ERROR] [1797459966.837553690] [controller_server]: Optimizer fail to compute path
+[controller_server-21] [WARN] [1797459966.837627025] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-21] [INFO] [1797459966.856180409] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-21] [INFO] [1797459966.856661670] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-21] [WARN] [1797459966.990074289] [controller_server]: Control loop missed its desired rate of 10.0000Hz
+[controller_server-21] [INFO] [1797459967.556794568] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459968.656840186] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459969.656803941] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459970.656792283] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459971.756824284] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459972.756806771] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459973.756827273] [controller_server]: Passing new path to controller.
+[aruco_detector-13] [INFO] [1797459974.256210493] [aruco_detector]: 76 images processed, 52 marker detections accepted in the last 10 s
+[cloud_self_filter-11] [INFO] [1797459974.257301115] [cloud_self_filter]: filter time per cloud: mean 5.53 ms over 200 clouds (last 15.48 ms)
+[person_detector-14] [INFO] [1797459974.257450297] [person_detector]: 42 images, 0 people found in the last 10 s, 151 ms each
+[controller_server-21] [INFO] [1797459974.756787549] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459975.166402645] [controller_server]: Reached the goal!
+[bt_navigator-25] [INFO] [1797459975.206104869] [bt_navigator]: Goal succeeded
+[route_manager-29] [INFO] [1797459975.207283068] [route_manager]: leg: waypoints 0..0 of 'patrol'
+[bt_navigator-25] [INFO] [1797459975.208102305] [bt_navigator]: Begin navigating from current location through 1 poses to (-8.00, 0.00)
+[controller_server-21] [INFO] [1797459975.229157904] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-21] [INFO] [1797459976.329327915] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459977.329323077] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459978.329322637] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459979.329337290] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459980.429373528] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459981.429345672] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459982.429323153] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459983.529368342] [controller_server]: Passing new path to controller.
+[aruco_detector-13] [INFO] [1797459984.510973131] [aruco_detector]: 76 images processed, 38 marker detections accepted in the last 10 s
+[person_detector-14] [INFO] [1797459984.511019086] [person_detector]: 42 images, 68 people found in the last 10 s, 153 ms each
+[cloud_self_filter-11] [INFO] [1797459984.511599350] [cloud_self_filter]: filter time per cloud: mean 5.35 ms over 200 clouds (last 9.97 ms)
+[controller_server-21] [INFO] [1797459984.529331492] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459985.529322088] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459986.629339228] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459987.629325245] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459988.629324530] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459989.629327845] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459990.729323795] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459991.729325589] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459992.729323356] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459993.829323965] [controller_server]: Passing new path to controller.
+[aruco_detector-13] [INFO] [1797459994.765998656] [aruco_detector]: 75 images processed, 25 marker detections accepted in the last 10 s
+[cloud_self_filter-11] [INFO] [1797459994.766113922] [cloud_self_filter]: filter time per cloud: mean 4.80 ms over 200 clouds (last 6.49 ms)
+[person_detector-14] [INFO] [1797459994.766677719] [person_detector]: 43 images, 7 people found in the last 10 s, 148 ms each
+[controller_server-21] [INFO] [1797459994.829328705] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459995.829344450] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459996.829328804] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459997.929372254] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459998.931279460] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797459999.929324668] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460001.029327516] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460002.029330255] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460003.029324997] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460004.029324204] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460004.745828217] [controller_server]: Reached the goal!
+[bt_navigator-25] [INFO] [1797460004.778535399] [bt_navigator]: Goal succeeded
+[route_manager-29] [INFO] [1797460004.780678929] [route_manager]: leg: waypoints 1..1 of 'patrol'
+[bt_navigator-25] [INFO] [1797460004.781015861] [bt_navigator]: Begin navigating from current location through 1 poses to (-6.50, 2.60)
+[controller_server-21] [INFO] [1797460004.801840221] [controller_server]: Received a goal, begin computing control effort.
+[aruco_detector-13] [INFO] [1797460004.974392304] [aruco_detector]: 76 images processed, 65 marker detections accepted in the last 10 s
+[person_detector-14] [INFO] [1797460004.974667018] [person_detector]: 42 images, 8 people found in the last 10 s, 148 ms each
+[cloud_self_filter-11] [INFO] [1797460004.974869029] [cloud_self_filter]: filter time per cloud: mean 5.43 ms over 200 clouds (last 7.21 ms)
+[controller_server-21] [INFO] [1797460005.902011649] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460006.901999030] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460007.901996398] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460009.001997331] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460010.001995138] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460011.001993213] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460012.102012338] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460013.101997555] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460013.604815152] [controller_server]: Reached the goal!
+[bt_navigator-25] [INFO] [1797460013.641228351] [bt_navigator]: Goal succeeded
+[route_manager-29] [INFO] [1797460013.642035358] [route_manager]: leg: waypoints 2..3 of 'patrol'
+[bt_navigator-25] [INFO] [1797460013.642501537] [bt_navigator]: Begin navigating from current location through 2 poses to (-3.50, -2.80)
+[controller_server-21] [INFO] [1797460013.663249355] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-21] [INFO] [1797460014.763414200] [controller_server]: Passing new path to controller.
+[cloud_self_filter-11] [INFO] [1797460015.247030511] [cloud_self_filter]: filter time per cloud: mean 5.03 ms over 200 clouds (last 6.84 ms)
+[aruco_detector-13] [INFO] [1797460015.248895040] [aruco_detector]: 76 images processed, 0 marker detections accepted in the last 10 s
+[person_detector-14] [INFO] [1797460015.251770702] [person_detector]: 43 images, 40 people found in the last 10 s, 155 ms each
+[controller_server-21] [INFO] [1797460015.763385400] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460016.763434104] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460017.268304783] [controller_server]: Optimizer reset
+[controller_server-21] [INFO] [1797460017.273643193] [controller_server]: Optimizer reset
+[controller_server-21] [ERROR] [1797460017.273823385] [controller_server]: Optimizer fail to compute path
+[controller_server-21] [WARN] [1797460017.275083012] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-21] [INFO] [1797460017.293163579] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-21] [INFO] [1797460017.295621313] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-21] [INFO] [1797460017.499292592] [controller_server]: Optimizer reset
+[controller_server-21] [INFO] [1797460017.501940480] [controller_server]: Optimizer reset
+[controller_server-21] [ERROR] [1797460017.501995165] [controller_server]: Optimizer fail to compute path
+[controller_server-21] [WARN] [1797460017.502034875] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-24] [INFO] [1797460017.513148891] [behavior_server]: Running spin
+[behavior_server-24] [INFO] [1797460017.513270076] [behavior_server]: Turning 1.57 for spin behavior.
+[behavior_server-24] [WARN] [1797460017.613610064] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-24] [WARN] [1797460017.613656942] [behavior_server]: spin failed
+[behavior_server-24] [WARN] [1797460017.613677255] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[behavior_server-24] [INFO] [1797460017.642934179] [behavior_server]: Running wait
+[behavior_server-24] [INFO] [1797460022.743106446] [behavior_server]: wait completed successfully
+[controller_server-21] [INFO] [1797460022.804829440] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-21] [INFO] [1797460022.805369387] [controller_server]: Optimizer reset
+[controller_server-21] [INFO] [1797460023.905114216] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460024.905126718] [controller_server]: Passing new path to controller.
+[cloud_self_filter-11] [INFO] [1797460025.422198735] [cloud_self_filter]: filter time per cloud: mean 5.17 ms over 200 clouds (last 14.09 ms)
+[person_detector-14] [INFO] [1797460025.424589418] [person_detector]: 42 images, 14 people found in the last 10 s, 147 ms each
+[aruco_detector-13] [INFO] [1797460025.428385377] [aruco_detector]: 76 images processed, 0 marker detections accepted in the last 10 s
+[controller_server-21] [INFO] [1797460025.905261380] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460027.005099852] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460028.005103939] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460029.005125880] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460030.105119107] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460031.105131561] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460032.105127849] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460033.105117254] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460034.205098933] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460034.308014799] [controller_server]: Reached the goal!
+[bt_navigator-25] [INFO] [1797460034.342805363] [bt_navigator]: Goal succeeded
+[route_manager-29] [INFO] [1797460034.345413980] [route_manager]: leg: waypoints 4..5 of 'patrol'
+[bt_navigator-25] [INFO] [1797460034.346442241] [bt_navigator]: Begin navigating from current location through 2 poses to (0.00, 2.60)
+[controller_server-21] [INFO] [1797460034.370045006] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-21] [INFO] [1797460035.470444544] [controller_server]: Passing new path to controller.
+[cloud_self_filter-11] [INFO] [1797460035.695759372] [cloud_self_filter]: filter time per cloud: mean 4.77 ms over 200 clouds (last 6.69 ms)
+[person_detector-14] [INFO] [1797460035.696686892] [person_detector]: 42 images, 47 people found in the last 10 s, 145 ms each
+[aruco_detector-13] [INFO] [1797460035.701560049] [aruco_detector]: 75 images processed, 6 marker detections accepted in the last 10 s
+[controller_server-21] [INFO] [1797460036.470480428] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460037.470428233] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460038.570431415] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460039.570435384] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460040.570425411] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460041.670427003] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460042.670441240] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460043.670424478] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460044.770425255] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460045.770426400] [controller_server]: Passing new path to controller.
+[cloud_self_filter-11] [INFO] [1797460045.926144549] [cloud_self_filter]: filter time per cloud: mean 5.54 ms over 200 clouds (last 5.87 ms)
+[aruco_detector-13] [INFO] [1797460045.926218899] [aruco_detector]: 75 images processed, 2 marker detections accepted in the last 10 s
+[person_detector-14] [INFO] [1797460045.926363581] [person_detector]: 43 images, 29 people found in the last 10 s, 143 ms each
+[controller_server-21] [INFO] [1797460046.770426303] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460047.770425512] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460048.870424931] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460049.870547074] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460050.870443897] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460051.675242934] [controller_server]: Reached the goal!
+[bt_navigator-25] [INFO] [1797460051.706736149] [bt_navigator]: Goal succeeded
+[route_manager-29] [INFO] [1797460051.707508504] [route_manager]: leg: waypoints 6..7 of 'patrol'
+[bt_navigator-25] [INFO] [1797460051.707866878] [bt_navigator]: Begin navigating from current location through 2 poses to (3.50, -2.60)
+[controller_server-21] [INFO] [1797460051.728622400] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-21] [INFO] [1797460052.828770633] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460053.828718270] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460054.828766500] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460055.230661994] [controller_server]: Optimizer reset
+[controller_server-21] [INFO] [1797460055.233481771] [controller_server]: Optimizer reset
+[controller_server-21] [ERROR] [1797460055.233536640] [controller_server]: Optimizer fail to compute path
+[controller_server-21] [WARN] [1797460055.233590308] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-21] [INFO] [1797460055.248165828] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-21] [INFO] [1797460055.248852541] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-21] [WARN] [1797460055.391559279] [controller_server]: Control loop missed its desired rate of 10.0000Hz
+[controller_server-21] [INFO] [1797460055.451068017] [controller_server]: Optimizer reset
+[controller_server-21] [INFO] [1797460055.452721604] [controller_server]: Optimizer reset
+[controller_server-21] [ERROR] [1797460055.452761375] [controller_server]: Optimizer fail to compute path
+[controller_server-21] [WARN] [1797460055.452814999] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-24] [INFO] [1797460055.468366272] [behavior_server]: Running backup
+[behavior_server-24] [INFO] [1797460055.468520318] [behavior_server]: DriveOnHeading: no acceleration or deceleration limits set
+[behavior_server-24] [WARN] [1797460055.468616444] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-24] [WARN] [1797460055.468633290] [behavior_server]: backup failed
+[behavior_server-24] [WARN] [1797460055.468648765] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[controller_server-21] [INFO] [1797460055.498110134] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-23] [INFO] [1797460055.498369729] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[cloud_self_filter-11] [INFO] [1797460056.182516409] [cloud_self_filter]: filter time per cloud: mean 4.96 ms over 200 clouds (last 10.59 ms)
+[person_detector-14] [INFO] [1797460056.183698989] [person_detector]: 42 images, 34 people found in the last 10 s, 149 ms each
+[aruco_detector-13] [INFO] [1797460056.184264242] [aruco_detector]: 76 images processed, 18 marker detections accepted in the last 10 s
+[planner_server-23] [WARN] [1797460056.300920598] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.2755 Hz
+[controller_server-21] [INFO] [1797460056.318849148] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-21] [INFO] [1797460057.419048474] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460058.419047831] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460059.419048009] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460060.519055929] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460061.519065154] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460062.519133997] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460063.619047350] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460064.619059629] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460065.619069797] [controller_server]: Passing new path to controller.
+[aruco_detector-13] [INFO] [1797460066.413623881] [aruco_detector]: 76 images processed, 33 marker detections accepted in the last 10 s
+[cloud_self_filter-11] [INFO] [1797460066.414063391] [cloud_self_filter]: filter time per cloud: mean 5.00 ms over 200 clouds (last 7.31 ms)
+[person_detector-14] [INFO] [1797460066.415278603] [person_detector]: 43 images, 39 people found in the last 10 s, 151 ms each
+[controller_server-21] [INFO] [1797460066.619070965] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460067.719087034] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460068.719050162] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460069.719129270] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460070.819065392] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460071.819056139] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460071.921390146] [controller_server]: Reached the goal!
+[bt_navigator-25] [INFO] [1797460071.958124521] [bt_navigator]: Goal succeeded
+[route_manager-29] [INFO] [1797460071.959073013] [route_manager]: leg: waypoints 8..9 of 'patrol'
+[bt_navigator-25] [INFO] [1797460071.959489137] [bt_navigator]: Begin navigating from current location through 2 poses to (6.50, 2.40)
+[controller_server-21] [INFO] [1797460071.980515610] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-21] [INFO] [1797460073.080637125] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460074.080658942] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460075.080655670] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460076.180636978] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460076.282134101] [controller_server]: Optimizer reset
+[controller_server-21] [INFO] [1797460076.284130099] [controller_server]: Optimizer reset
+[controller_server-21] [ERROR] [1797460076.284183395] [controller_server]: Optimizer fail to compute path
+[controller_server-21] [WARN] [1797460076.284235735] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-21] [INFO] [1797460076.300139111] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-21] [INFO] [1797460076.301351358] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-21] [WARN] [1797460076.403612637] [controller_server]: Control loop missed its desired rate of 10.0000Hz
+[aruco_detector-13] [INFO] [1797460076.660288433] [aruco_detector]: 75 images processed, 0 marker detections accepted in the last 10 s
+[person_detector-14] [INFO] [1797460076.660612102] [person_detector]: 42 images, 0 people found in the last 10 s, 148 ms each
+[cloud_self_filter-11] [INFO] [1797460076.661076960] [cloud_self_filter]: filter time per cloud: mean 5.26 ms over 200 clouds (last 17.40 ms)
+[controller_server-21] [INFO] [1797460077.201557007] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460078.201540006] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460079.201538702] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460080.301554690] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460081.301547732] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460082.301558761] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460083.003100153] [controller_server]: Optimizer reset
+[controller_server-21] [INFO] [1797460083.005190425] [controller_server]: Optimizer reset
+[controller_server-21] [ERROR] [1797460083.005244180] [controller_server]: Optimizer fail to compute path
+[controller_server-21] [WARN] [1797460083.005289748] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-24] [INFO] [1797460083.020006351] [behavior_server]: Running spin
+[behavior_server-24] [INFO] [1797460083.020107821] [behavior_server]: Turning 1.57 for spin behavior.
+[behavior_server-24] [WARN] [1797460084.820314084] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-24] [WARN] [1797460084.820343715] [behavior_server]: spin failed
+[behavior_server-24] [WARN] [1797460084.820350818] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[behavior_server-24] [INFO] [1797460084.849821642] [behavior_server]: Running wait
+[aruco_detector-13] [INFO] [1797460086.831774785] [aruco_detector]: 76 images processed, 30 marker detections accepted in the last 10 s
+[person_detector-14] [INFO] [1797460086.831799863] [person_detector]: 42 images, 0 people found in the last 10 s, 154 ms each
+[cloud_self_filter-11] [INFO] [1797460086.831979464] [cloud_self_filter]: filter time per cloud: mean 4.77 ms over 200 clouds (last 5.64 ms)
+[behavior_server-24] [INFO] [1797460089.950029278] [behavior_server]: wait completed successfully
+[controller_server-21] [INFO] [1797460090.001726678] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-21] [INFO] [1797460090.002355656] [controller_server]: Optimizer reset
+[controller_server-21] [INFO] [1797460091.102033767] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460092.102030521] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460092.807879869] [controller_server]: Reached the goal!
+[bt_navigator-25] [INFO] [1797460092.839742310] [bt_navigator]: Goal succeeded
+[route_manager-29] [INFO] [1797460092.840861536] [route_manager]: leg: waypoints 10..10 of 'patrol'
+[bt_navigator-25] [INFO] [1797460092.841326367] [bt_navigator]: Begin navigating from current location through 1 poses to (8.50, 0.00)
+[controller_server-21] [INFO] [1797460092.862250067] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-21] [INFO] [1797460093.962396981] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460094.962435938] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460095.962396522] [controller_server]: Passing new path to controller.
+[planner_server-23] [WARN] [1797460096.964933842] [planner_server]: GridBased: failed to create plan, no valid path found.
+[planner_server-23] [WARN] [1797460096.964997584] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (8.50, 0.00)
+[planner_server-23] [WARN] [1797460096.965009661] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-23] [INFO] [1797460096.981597520] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[cloud_self_filter-11] [INFO] [1797460097.116424603] [cloud_self_filter]: filter time per cloud: mean 4.92 ms over 200 clouds (last 9.23 ms)
+[person_detector-14] [INFO] [1797460097.122571446] [person_detector]: 43 images, 0 people found in the last 10 s, 149 ms each
+[aruco_detector-13] [INFO] [1797460097.143127974] [aruco_detector]: 76 images processed, 0 marker detections accepted in the last 10 s
+[planner_server-23] [WARN] [1797460097.293020132] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 3.2468 Hz
+[controller_server-21] [INFO] [1797460097.362408898] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460097.466872253] [controller_server]: Optimizer reset
+[controller_server-21] [INFO] [1797460097.469869971] [controller_server]: Optimizer reset
+[controller_server-21] [ERROR] [1797460097.469952363] [controller_server]: Optimizer fail to compute path
+[controller_server-21] [WARN] [1797460097.470018190] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-21] [INFO] [1797460097.481829997] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-21] [INFO] [1797460097.483556912] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-21] [INFO] [1797460097.585780366] [controller_server]: Optimizer reset
+[controller_server-21] [INFO] [1797460097.587819202] [controller_server]: Optimizer reset
+[controller_server-21] [ERROR] [1797460097.587878649] [controller_server]: Optimizer fail to compute path
+[controller_server-21] [WARN] [1797460097.587941591] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-24] [INFO] [1797460097.601712351] [behavior_server]: Running backup
+[behavior_server-24] [WARN] [1797460097.601874686] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-24] [WARN] [1797460097.601901516] [behavior_server]: backup failed
+[behavior_server-24] [WARN] [1797460097.601915338] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[controller_server-21] [INFO] [1797460097.631601318] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-23] [INFO] [1797460097.631812345] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-23] [WARN] [1797460098.304796733] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 1.6026 Hz
+[controller_server-21] [INFO] [1797460098.322423474] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-21] [INFO] [1797460099.422703213] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460100.422643441] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460101.422639670] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460102.522646786] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460103.522683623] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460104.522674435] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460105.522667873] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460106.525521882] [controller_server]: Reached the goal!
+[bt_navigator-25] [INFO] [1797460106.561613771] [bt_navigator]: Goal succeeded
+[route_manager-29] [INFO] [1797460106.562470617] [route_manager]: leg: waypoints 0..0 of 'patrol'
+[bt_navigator-25] [INFO] [1797460106.562838854] [bt_navigator]: Begin navigating from current location through 1 poses to (-8.00, 0.00)
+[controller_server-21] [INFO] [1797460106.583992357] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-21] [INFO] [1797460106.684171219] [controller_server]: Passing new path to controller.
+[cloud_self_filter-11] [INFO] [1797460107.310115449] [cloud_self_filter]: filter time per cloud: mean 5.51 ms over 200 clouds (last 7.68 ms)
+[person_detector-14] [INFO] [1797460107.310302310] [person_detector]: 42 images, 11 people found in the last 10 s, 149 ms each
+[aruco_detector-13] [INFO] [1797460107.310518118] [aruco_detector]: 75 images processed, 54 marker detections accepted in the last 10 s
+[controller_server-21] [INFO] [1797460107.684138997] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460108.684151761] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460109.684151591] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460110.784135212] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460111.784171303] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460112.784158476] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460113.884138129] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460114.884151946] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460115.884142508] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460116.984132949] [controller_server]: Passing new path to controller.
+[person_detector-14] [INFO] [1797460117.585879426] [person_detector]: 43 images, 51 people found in the last 10 s, 146 ms each
+[aruco_detector-13] [INFO] [1797460117.590552288] [aruco_detector]: 76 images processed, 23 marker detections accepted in the last 10 s
+[cloud_self_filter-11] [INFO] [1797460117.591321241] [cloud_self_filter]: filter time per cloud: mean 5.26 ms over 196 clouds (last 5.95 ms)
+[controller_server-21] [INFO] [1797460117.984135733] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460118.984140966] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460119.984167277] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460121.084134874] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460122.084140017] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460123.084591298] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460124.184151285] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460125.184159784] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460126.184158996] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460127.184131678] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460127.586430682] [controller_server]: Optimizer reset
+[controller_server-21] [INFO] [1797460127.588690380] [controller_server]: Optimizer reset
+[controller_server-21] [ERROR] [1797460127.588730583] [controller_server]: Optimizer fail to compute path
+[controller_server-21] [WARN] [1797460127.588768915] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-21] [INFO] [1797460127.603177447] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-21] [INFO] [1797460127.603852862] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-21] [WARN] [1797460127.786495265] [controller_server]: Control loop missed its desired rate of 10.0000Hz
+[aruco_detector-13] [INFO] [1797460127.831132349] [aruco_detector]: 75 images processed, 15 marker detections accepted in the last 10 s
+[cloud_self_filter-11] [INFO] [1797460127.831693848] [cloud_self_filter]: filter time per cloud: mean 5.00 ms over 200 clouds (last 6.26 ms)
+[person_detector-14] [INFO] [1797460127.831814662] [person_detector]: 42 images, 4 people found in the last 10 s, 152 ms each
+[controller_server-21] [INFO] [1797460128.304002110] [controller_server]: Passing new path to controller.
+[controller_server-21] [INFO] [1797460129.304007456] [controller_server]: Passing new path to controller.
+[route_manager-29] [INFO] [1797460129.409608310] [route_manager]: route cancelled
+[bt_navigator-25] [ERROR] [1797460129.433573304] [bt_navigator_navigate_through_poses_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-25] [INFO] [1797460129.433657305] [bt_navigator]: [navigate_through_poses] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-25] [INFO] [1797460129.433769499] [bt_navigator]: Goal canceled
+[controller_server-21] [INFO] [1797460129.503993049] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-21] [INFO] [1797460129.504035255] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[behavior_server-24] [INFO] [1797460129.816845967] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-24] [INFO] [1797460129.816900446] [behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[behavior_server-24] [INFO] [1797460129.816953394] [behavior_server]: Deactivating
+[behavior_server-24] [INFO] [1797460129.816979401] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[waypoint_follower-26] [INFO] [1797460129.816850647] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[waypoint_follower-26] [INFO] [1797460129.816925959] [waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
+[waypoint_follower-26] [INFO] [1797460129.816975448] [waypoint_follower]: Deactivating
+[waypoint_follower-26] [INFO] [1797460129.816990982] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[INFO] [parameter_bridge-3]: process has finished cleanly [pid 94]
+[velocity_smoother-27] [INFO] [1797460129.816844256] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-27] [INFO] [1797460129.816943270] [velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[velocity_smoother-27] [INFO] [1797460129.816994324] [velocity_smoother]: Deactivating
+[velocity_smoother-27] [INFO] [1797460129.817011693] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[planner_server-23] [INFO] [1797460129.816854942] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-23] [INFO] [1797460129.816907742] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-23] [INFO] [1797460129.816972025] [planner_server]: Deactivating
+[planner_server-23] [INFO] [1797460129.817012558] [global_costmap.global_costmap]: Deactivating
+[smoother_server-22] [INFO] [1797460129.816864991] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[smoother_server-22] [INFO] [1797460129.816916119] [smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[smoother_server-22] [INFO] [1797460129.816968843] [smoother_server]: Deactivating
+[smoother_server-22] [INFO] [1797460129.816985225] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1797460129.816865089] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-17] [INFO] [1797460129.816923540] [lifecycle_manager_localization]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_localization)
+[lifecycle_manager-17] [INFO] [1797460129.816961641] [lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[controller_server-21] [INFO] [1797460129.816873689] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-21] [INFO] [1797460129.816919162] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-21] [INFO] [1797460129.816986196] [controller_server]: Deactivating
+[controller_server-21] [INFO] [1797460129.817021400] [MPPIController]: Deactivated MPPI Controller: FollowPath
+[controller_server-21] [INFO] [1797460129.817040933] [local_costmap.local_costmap]: Deactivating
+[parameter_bridge-3] [INFO] [1797460129.816902566] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[pointcloud_to_laserscan_node-12] [INFO] [1797460129.816913767] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[amcl-16] [INFO] [1797460129.816925036] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[amcl-16] [INFO] [1797460129.816999373] [amcl]: Running Nav2 LifecycleNode rcl preshutdown (amcl)
+[amcl-16] [INFO] [1797460129.817059879] [amcl]: Deactivating
+[amcl-16] [INFO] [1797460129.817085878] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[map_server-15] [INFO] [1797460129.817040798] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-15] [INFO] [1797460129.817108631] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-15] [INFO] [1797460129.817154948] [map_server]: Deactivating
+[map_server-15] [INFO] [1797460129.817169461] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[INFO] [route_manager-29]: sending signal 'SIGINT' to process[route_manager-29]
+[INFO] [lifecycle_manager-28]: sending signal 'SIGINT' to process[lifecycle_manager-28]
+[INFO] [velocity_smoother-27]: sending signal 'SIGINT' to process[velocity_smoother-27]
+[INFO] [waypoint_follower-26]: sending signal 'SIGINT' to process[waypoint_follower-26]
+[ERROR] [route_manager-29]: process has died [pid 244, exit code -2, cmd '/data/ws/install/qnav_navigation/lib/qnav_navigation/route_manager --ros-args -r __node:=route_manager --params-file /tmp/launch_params_91qzbfzz'].
+[INFO] [bt_navigator-25]: sending signal 'SIGINT' to process[bt_navigator-25]
+[INFO] [behavior_server-24]: sending signal 'SIGINT' to process[behavior_server-24]
+[INFO] [planner_server-23]: sending signal 'SIGINT' to process[planner_server-23]
+[INFO] [smoother_server-22]: sending signal 'SIGINT' to process[smoother_server-22]
+[INFO] [controller_server-21]: sending signal 'SIGINT' to process[controller_server-21]
+[INFO] [moving_object_tracker-20]: sending signal 'SIGINT' to process[moving_object_tracker-20]
+[INFO] [pose_fusion-19]: sending signal 'SIGINT' to process[pose_fusion-19]
+[INFO] [landmark_map-18]: sending signal 'SIGINT' to process[landmark_map-18]
+[INFO] [lifecycle_manager-17]: sending signal 'SIGINT' to process[lifecycle_manager-17]
+[INFO] [amcl-16]: sending signal 'SIGINT' to process[amcl-16]
+[INFO] [map_server-15]: sending signal 'SIGINT' to process[map_server-15]
+[INFO] [person_detector-14]: sending signal 'SIGINT' to process[person_detector-14]
+[INFO] [aruco_detector-13]: sending signal 'SIGINT' to process[aruco_detector-13]
+[INFO] [pointcloud_to_laserscan_node-12]: sending signal 'SIGINT' to process[pointcloud_to_laserscan_node-12]
+[INFO] [cloud_self_filter-11]: sending signal 'SIGINT' to process[cloud_self_filter-11]
+[INFO] [pedestrians-10]: sending signal 'SIGINT' to process[pedestrians-10]
+[INFO] [odom_drift-5]: sending signal 'SIGINT' to process[odom_drift-5]
+[INFO] [robot_state_publisher-4]: sending signal 'SIGINT' to process[robot_state_publisher-4]
+[INFO] [ign-1]: sending signal 'SIGINT' to process[ign-1]
+[bt_navigator-25] [INFO] [1797460129.817099455] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-25] [INFO] [1797460129.817138764] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[bt_navigator-25] [INFO] [1797460129.817190498] [bt_navigator]: Deactivating
+[bt_navigator-25] [INFO] [1797460129.817716904] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-28] [INFO] [1797460129.816844240] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-28] [INFO] [1797460129.817215371] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[lifecycle_manager-28] [INFO] [1797460129.817255651] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[robot_state_publisher-4] [INFO] [1797460129.817171185] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-27] [INFO] [1797460129.827197840] [velocity_smoother]: Cleaning up
+[velocity_smoother-27] [INFO] [1797460129.827245859] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[smoother_server-22] [INFO] [1797460129.827195846] [smoother_server]: Cleaning up
+[behavior_server-24] [INFO] [1797460129.827195839] [behavior_server]: Cleaning up
+[behavior_server-24] [INFO] [1797460129.832513139] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[waypoint_follower-26] [INFO] [1797460129.827202625] [waypoint_follower]: Cleaning up
+[amcl-16] [INFO] [1797460129.827314907] [amcl]: Cleaning up
+[map_server-15] [INFO] [1797460129.827453648] [map_server]: Cleaning up
+[map_server-15] [INFO] [1797460129.827502526] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[bt_navigator-25] [INFO] [1797460129.828098518] [bt_navigator]: Cleaning up
+[amcl-16] [INFO] [1797460129.834202859] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[waypoint_follower-26] [INFO] [1797460129.836446872] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[smoother_server-22] [INFO] [1797460129.844737174] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[velocity_smoother-27] [INFO] [1797460129.847249702] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[waypoint_follower-26] [INFO] [1797460129.850748911] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-24] [INFO] [1797460129.859550358] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[smoother_server-22] [INFO] [1797460129.866204892] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-17] [INFO] [1797460129.884278629] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[amcl-16] [INFO] [1797460129.888819973] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-15] [INFO] [1797460129.892103428] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[person_detector-14] Traceback (most recent call last):
+[person_detector-14]   File "/data/ws/install/qnav_perception/lib/qnav_perception/person_detector", line 33, in <module>
+[person_detector-14]     sys.exit(load_entry_point('qnav-perception', 'console_scripts', 'person_detector')())
+[person_detector-14]   File "/data/ws/build/qnav_perception/qnav_perception/person_detector.py", line 160, in main
+[person_detector-14]     node.destroy_node()
+[person_detector-14]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1691, in destroy_node
+[person_detector-14]     self.destroy_service(self._services[0])
+[person_detector-14]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1615, in destroy_service
+[person_detector-14]     service.destroy()
+[person_detector-14]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/service.py", line 93, in destroy
+[person_detector-14]     self.__service.destroy_when_not_in_use()
+[person_detector-14] KeyboardInterrupt
+[pointcloud_to_laserscan_node-12] [INFO] [1797460129.901965665] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-4] [INFO] [1797460129.915012520] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[odom_drift-5] Traceback (most recent call last):
+[odom_drift-5]   File "/data/ws/install/qnav_sim/lib/qnav_sim/odom_drift", line 33, in <module>
+[odom_drift-5]     sys.exit(load_entry_point('qnav-sim', 'console_scripts', 'odom_drift')())
+[odom_drift-5]   File "/data/ws/build/qnav_sim/qnav_sim/odom_drift.py", line 110, in main
+[odom_drift-5]     node.destroy_node()
+[odom_drift-5]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1685, in destroy_node
+[odom_drift-5]     self.destroy_publisher(self._publishers[0])
+[odom_drift-5]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1565, in destroy_publisher
+[odom_drift-5]     publisher.destroy()
+[odom_drift-5]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/publisher.py", line 99, in destroy
+[odom_drift-5]     self.__publisher.destroy_when_not_in_use()
+[odom_drift-5] KeyboardInterrupt
+[amcl-16] [INFO] [1797460129.918886012] [amcl]: Destroying
+[smoother_server-22] [INFO] [1797460129.919468252] [smoother_server]: Destroying
+[pose_fusion-19] Traceback (most recent call last):
+[pose_fusion-19]   File "/data/ws/install/qnav_localization/lib/qnav_localization/pose_fusion", line 33, in <module>
+[pose_fusion-19]     sys.exit(load_entry_point('qnav-localization', 'console_scripts', 'pose_fusion')())
+[pose_fusion-19]   File "/data/ws/build/qnav_localization/qnav_localization/pose_fusion.py", line 395, in main
+[pose_fusion-19]     node.destroy_node()
+[pose_fusion-19]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1685, in destroy_node
+[pose_fusion-19]     self.destroy_publisher(self._publishers[0])
+[pose_fusion-19]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1565, in destroy_publisher
+[pose_fusion-19]     publisher.destroy()
+[pose_fusion-19]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/publisher.py", line 99, in destroy
+[pose_fusion-19]     self.__publisher.destroy_when_not_in_use()
+[pose_fusion-19] KeyboardInterrupt
+[moving_object_tracker-20] Traceback (most recent call last):
+[moving_object_tracker-20]   File "/data/ws/install/qnav_tracking/lib/qnav_tracking/moving_object_tracker", line 33, in <module>
+[moving_object_tracker-20]     sys.exit(load_entry_point('qnav-tracking', 'console_scripts', 'moving_object_tracker')())
+[moving_object_tracker-20]   File "/data/ws/build/qnav_tracking/qnav_tracking/moving_object_tracker.py", line 369, in main
+[moving_object_tracker-20]     node.destroy_node()
+[moving_object_tracker-20]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1685, in destroy_node
+[moving_object_tracker-20]     self.destroy_publisher(self._publishers[0])
+[moving_object_tracker-20]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1565, in destroy_publisher
+[moving_object_tracker-20]     publisher.destroy()
+[moving_object_tracker-20]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/publisher.py", line 99, in destroy
+[moving_object_tracker-20]     self.__publisher.destroy_when_not_in_use()
+[moving_object_tracker-20] KeyboardInterrupt
+[behavior_server-24] [INFO] [1797460129.943946337] [behavior_server]: Destroying
+[map_server-15] [INFO] [1797460129.971809664] [map_server]: Destroying
+[lifecycle_manager-17] [INFO] [1797460129.975400714] [lifecycle_manager_localization]: Destroying lifecycle_manager_localization
+[bt_navigator-25] [INFO] [1797460129.978328399] [bt_navigator]: Completed Cleaning up
+[bt_navigator-25] [INFO] [1797460129.978393795] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[bt_navigator-25] [INFO] [1797460129.979400308] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-21] [INFO] [1797460129.982452215] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-21] [INFO] [1797460129.992622734] [controller_server]: Cleaning up
+[controller_server-21] [INFO] [1797460129.994103190] [MPPIController]: Cleaned up MPPI Controller: FollowPath
+[controller_server-21] [INFO] [1797460129.994223037] [local_costmap.local_costmap]: Cleaning up
+[bt_navigator-25] [INFO] [1797460129.996452190] [bt_navigator]: Destroying
+[waypoint_follower-26] [INFO] [1797460129.998446857] [waypoint_follower]: Destroying
+[INFO] [ign-1]: process has finished cleanly [pid 90]
+[controller_server-21] [INFO] [1797460130.020757334] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-21] [INFO] [1797460130.022891402] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-21] [INFO] [1797460130.087898594] [local_costmap.local_costmap]: Destroying
+[controller_server-21] [INFO] [1797460130.116252217] [controller_server]: Destroying
+[lifecycle_manager-28] [INFO] [1797460130.146541907] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-28] [INFO] [1797460130.151416181] [lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[planner_server-23] [INFO] [1797460130.288805827] [planner_server]: Deactivating plugin GridBased of type SmacPlanner2D
+[planner_server-23] [INFO] [1797460130.288937628] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-23] [INFO] [1797460130.299386636] [planner_server]: Cleaning up
+[planner_server-23] [INFO] [1797460130.317346563] [global_costmap.global_costmap]: Cleaning up
+[planner_server-23] [INFO] [1797460130.323188594] [planner_server]: Cleaning up plugin GridBased of type SmacPlanner2D
+[planner_server-23] [INFO] [1797460130.323964645] [planner_server]: Destroying plugin GridBased of type SmacPlanner2D
+[planner_server-23] [INFO] [1797460130.339977932] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-23] [INFO] [1797460130.343602507] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-23] [INFO] [1797460130.347328704] [global_costmap.global_costmap]: Destroying
+[planner_server-23] [INFO] [1797460130.373996607] [planner_server]: Destroying
+[pedestrians-10] Traceback (most recent call last):
+[pedestrians-10]   File "/data/ws/install/qnav_sim/lib/qnav_sim/pedestrians", line 33, in <module>
+[pedestrians-10]     sys.exit(load_entry_point('qnav-sim', 'console_scripts', 'pedestrians')())
+[pedestrians-10]   File "/data/ws/build/qnav_sim/qnav_sim/pedestrians.py", line 151, in main
+[pedestrians-10]     node.destroy_node()
+[pedestrians-10]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1685, in destroy_node
+[pedestrians-10]     self.destroy_publisher(self._publishers[0])
+[pedestrians-10]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1565, in destroy_publisher
+[pedestrians-10]     publisher.destroy()
+[pedestrians-10]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/publisher.py", line 99, in destroy
+[pedestrians-10]     self.__publisher.destroy_when_not_in_use()
+[pedestrians-10] KeyboardInterrupt
+[velocity_smoother-27] [INFO] [1797460130.830553859] [velocity_smoother]: Destroying
+[cloud_self_filter-11] Traceback (most recent call last):
+[cloud_self_filter-11]   File "/data/ws/install/qnav_perception/lib/qnav_perception/cloud_self_filter", line 33, in <module>
+[cloud_self_filter-11]     sys.exit(load_entry_point('qnav-perception', 'console_scripts', 'cloud_self_filter')())
+[cloud_self_filter-11]   File "/data/ws/build/qnav_perception/qnav_perception/cloud_self_filter.py", line 150, in main
+[cloud_self_filter-11]     node.destroy_node()
+[cloud_self_filter-11]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1696, in destroy_node
+[cloud_self_filter-11]     self.__node.destroy_when_not_in_use()
+[cloud_self_filter-11] KeyboardInterrupt
+[aruco_detector-13] Traceback (most recent call last):
+[aruco_detector-13]   File "/data/ws/install/qnav_perception/lib/qnav_perception/aruco_detector", line 33, in <module>
+[aruco_detector-13]     sys.exit(load_entry_point('qnav-perception', 'console_scripts', 'aruco_detector')())
+[aruco_detector-13]   File "/data/ws/build/qnav_perception/qnav_perception/aruco_detector.py", line 139, in main
+[aruco_detector-13]     node.destroy_node()
+[aruco_detector-13]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1696, in destroy_node
+[aruco_detector-13]     self.__node.destroy_when_not_in_use()
+[aruco_detector-13] KeyboardInterrupt
+[INFO] [robot_state_publisher-4]: process has finished cleanly [pid 96]
+[landmark_map-18] Traceback (most recent call last):
+[landmark_map-18]   File "/data/ws/install/qnav_localization/lib/qnav_localization/landmark_map", line 33, in <module>
+[landmark_map-18]     sys.exit(load_entry_point('qnav-localization', 'console_scripts', 'landmark_map')())
+[landmark_map-18]   File "/data/ws/build/qnav_localization/qnav_localization/landmark_map.py", line 359, in main
+[landmark_map-18]     node.destroy_node()
+[landmark_map-18]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1696, in destroy_node
+[INFO] [pointcloud_to_laserscan_node-12]: process has finished cleanly [pid 112]
+[landmark_map-18]     self.__node.destroy_when_not_in_use()
+[landmark_map-18] KeyboardInterrupt
+[ERROR] [cloud_self_filter-11]: process has died [pid 110, exit code -2, cmd '/data/ws/install/qnav_perception/lib/qnav_perception/cloud_self_filter --ros-args -r __node:=cloud_self_filter --params-file /data/ws/install/qnav_perception/share/qnav_perception/config/perception.yaml --params-file /tmp/launch_params_lojrxw4m'].
+[ERROR] [landmark_map-18]: process has died [pid 183, exit code -2, cmd '/data/ws/install/qnav_localization/lib/qnav_localization/landmark_map --ros-args -r __node:=landmark_map --params-file /data/ws/install/qnav_localization/share/qnav_localization/config/localization.yaml --params-file /tmp/launch_params_eqzz9d7f --params-file /tmp/launch_params_vjos792n'].
+[ERROR] [aruco_detector-13]: process has died [pid 114, exit code -2, cmd '/data/ws/install/qnav_perception/lib/qnav_perception/aruco_detector --ros-args -r __node:=aruco_detector --params-file /data/ws/install/qnav_perception/share/qnav_perception/config/perception.yaml --params-file /tmp/launch_params_d3t54lng'].
+[INFO] [amcl-16]: process has finished cleanly [pid 121]
+[INFO] [smoother_server-22]: process has finished cleanly [pid 193]
+[ERROR] [person_detector-14]: process has died [pid 116, exit code -2, cmd '/data/ws/install/qnav_perception/lib/qnav_perception/person_detector --ros-args -r __node:=person_detector --params-file /data/ws/install/qnav_perception/share/qnav_perception/config/perception.yaml --params-file /tmp/launch_params_lo5c_i8k'].
+[ERROR] [odom_drift-5]: process has died [pid 98, exit code -2, cmd '/data/ws/install/qnav_sim/lib/qnav_sim/odom_drift --ros-args --params-file /tmp/launch_params_15_ep3ze -r ground_truth/odom:=/ground_truth/odom -r odom:=/odom'].
+[INFO] [behavior_server-24]: process has finished cleanly [pid 197]
+[INFO] [lifecycle_manager-17]: process has finished cleanly [pid 124]
+[INFO] [map_server-15]: process has finished cleanly [pid 118]
+[ERROR] [pose_fusion-19]: process has died [pid 186, exit code -2, cmd '/data/ws/install/qnav_localization/lib/qnav_localization/pose_fusion --ros-args -r __node:=pose_fusion --params-file /data/ws/install/qnav_localization/share/qnav_localization/config/localization.yaml --params-file /tmp/launch_params_z1mv2k0e'].
+[ERROR] [moving_object_tracker-20]: process has died [pid 188, exit code -2, cmd '/data/ws/install/qnav_tracking/lib/qnav_tracking/moving_object_tracker --ros-args -r __node:=moving_object_tracker --params-file /data/ws/install/qnav_tracking/share/qnav_tracking/config/tracking.yaml --params-file /tmp/launch_params_9xo6cl1r'].
+[INFO] [bt_navigator-25]: process has finished cleanly [pid 199]
+[INFO] [waypoint_follower-26]: process has finished cleanly [pid 201]
+[INFO] [controller_server-21]: process has finished cleanly [pid 190]
+[INFO] [lifecycle_manager-28]: process has finished cleanly [pid 229]
+[INFO] [planner_server-23]: process has finished cleanly [pid 195]
+[INFO] [velocity_smoother-27]: process has finished cleanly [pid 203]
+[ERROR] [pedestrians-10]: process[pedestrians-10] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[INFO] [pedestrians-10]: sending signal 'SIGTERM' to process[pedestrians-10]
+[ERROR] [pedestrians-10]: process has died [pid 108, exit code -2, cmd '/data/ws/install/qnav_sim/lib/qnav_sim/pedestrians --ros-args --params-file /tmp/launch_params_k31esyvr --params-file /tmp/launch_params_1bg2b_69'].

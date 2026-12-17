@@ -1,0 +1,10 @@
+scenario,config,condition,pos_rmse_m,pos_p95_m,pos_max_m,recovery_time_s,distance_m,duration_s,retries,skipped_waypoints,contacts,min_gap_m
+office,C,nobody around,0.078,0.147,0.169,,105.1,240.0,0,0,,
+office_people,C,pedestrians,0.069,0.141,0.176,,98.7,240.0,0,0,0,0.14
+office_people,C_dyn,pedestrians + moving-object filter,0.07,0.137,0.193,,99.8,240.0,0,0,0,0.16
+corridor,C,nobody around,0.17,0.35,0.468,,68.1,112.4,0,0,,
+corridor_people,C,pedestrians,0.124,0.242,0.332,,69.3,118.4,0,0,0,0.17
+corridor_people,C_dyn,pedestrians + moving-object filter,0.188,0.378,0.464,,68.8,114.9,0,0,0,0.2
+kidnapped,C,nobody around,3.249,3.441,3.478,,31.3,68.9,,0,,
+kidnapped_people,C,pedestrians,3.165,3.42,3.449,,31.3,68.9,,0,0,0.27
+kidnapped_people,C_dyn,pedestrians + moving-object filter,3.223,3.449,3.47,,31.3,68.9,,0,0,0.27

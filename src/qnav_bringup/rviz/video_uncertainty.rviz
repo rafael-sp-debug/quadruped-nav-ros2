@@ -1,0 +1,193 @@
+# RViz2 view for the uncertainty clip (988x810, docks hidden): top-down, follows the robot; map, truth (black), odometry (grey)
+# and estimate (green) paths and heading arrows, the mapped ArUco markers with the sightings on top, and the 95 % ellipse.
+# No costmaps; the robot model is left out so it does not hide the ellipse (the dot and the arrows mark the robot).
+Panels: []
+Visualization Manager:
+  Class: ''
+  Displays:
+  - Class: rviz_default_plugins/Grid
+    Name: Grid
+    Color: 160; 160; 164
+    Line Style:
+      Line Width: 0.03
+      Value: Lines
+    Cell Size: 1
+    Plane Cell Count: 40
+    Alpha: 0.25
+    Normal Cell Count: 0
+    Offset:
+      X: 0
+      Y: 0
+      Z: 0
+    Plane: XY
+    Reference Frame: <Fixed Frame>
+    Enabled: true
+  - Class: rviz_default_plugins/Map
+    Name: Map
+    Topic:
+      Depth: 5
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /map
+    Alpha: 0.4
+    Scheme: map
+    Draw Behind: true
+    Use Timestamp: false
+    Update Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /map_updates
+    Enabled: true
+  - Class: rviz_default_plugins/Path
+    Name: Truth path (black)
+    Topic:
+      Depth: 5
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /viz/truth_path
+    Color: 17; 24; 39
+    Alpha: 1
+    Line Style: Billboards
+    Line Width: 0.1
+    Pose Style: None
+    Buffer Length: 1
+    Offset:
+      X: 0
+      Y: 0
+      Z: 0.03
+    Enabled: true
+  - Class: rviz_default_plugins/Path
+    Name: Odometry path (violet)
+    Topic:
+      Depth: 5
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /viz/odom_path
+    Color: 124; 58; 237
+    Alpha: 1
+    Line Style: Billboards
+    Line Width: 0.06
+    Pose Style: None
+    Buffer Length: 1
+    Offset:
+      X: 0
+      Y: 0
+      Z: 0.02
+    Enabled: true
+  - Class: rviz_default_plugins/Path
+    Name: Estimate path (green)
+    Topic:
+      Depth: 5
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /viz/estimate_path
+    Color: 22; 163; 74
+    Alpha: 1
+    Line Style: Billboards
+    Line Width: 0.06
+    Pose Style: None
+    Buffer Length: 1
+    Offset:
+      X: 0
+      Y: 0
+      Z: 0.04
+    Enabled: true
+  - Class: rviz_default_plugins/MarkerArray
+    Name: Uncertainty (ellipse, error)
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /viz/uncertainty
+    Namespaces:
+      label: false
+    Enabled: true
+  - Class: rviz_default_plugins/MarkerArray
+    Name: Headings (where each pose looks)
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /viz/headings
+    Namespaces: {}
+    Enabled: true
+  - Class: rviz_default_plugins/MarkerArray
+    Name: ArUco overlay (mapped vs seen)
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /viz/aruco_overlay
+    Namespaces: {}
+    Enabled: true
+
+  Enabled: true
+  Global Options:
+    Background Color: 238; 238; 236
+    Fixed Frame: map
+    Frame Rate: 20
+  Name: root
+  Tools:
+  - Class: rviz_default_plugins/MoveCamera
+  - Class: rviz_default_plugins/Select
+  - Class: rviz_default_plugins/FocusCamera
+  - Class: rviz_default_plugins/Measure
+    Line color: 128; 128; 0
+  - Class: rviz_default_plugins/SetInitialPose
+    Covariance x: 0.25
+    Covariance y: 0.25
+    Covariance yaw: 0.0685
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /initialpose
+  - Class: rviz_default_plugins/SetGoal
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /goal_pose
+  Transformation:
+    Current:
+      Class: rviz_default_plugins/TF
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: Current View
+      Target Frame: base_footprint
+      Near Clip Distance: 0.01
+      Scale: 110
+      Value: TopDownOrtho (rviz_default_plugins)
+      X: 0
+      Y: 0
+      Angle: 0
+      Invert Z Axis: false
+      Enable Stereo Rendering:
+        Stereo Eye Separation: 0.06
+        Stereo Focal Distance: 1
+        Value: false
+    Saved: null
+Window Geometry:
+  Displays:
+    collapsed: false
+  Height: 810
+  Width: 988
+  X: 0
+  Y: 0
+  Views:
+    collapsed: false
+  Hide Left Dock: true
+  Hide Right Dock: true

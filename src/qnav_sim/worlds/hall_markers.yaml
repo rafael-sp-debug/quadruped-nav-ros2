@@ -1,0 +1,55 @@
+# true marker poses (ground truth, for scoring only); yaw = direction the marker faces
+frame: world
+marker_size: 0.2
+dictionary: DICT_4X4_50
+markers:
+- id: 0
+  x: -11.919
+  y: -1.2
+  z: 0.45
+  yaw: 0.0
+- id: 1
+  x: -11.919
+  y: 1.2
+  z: 0.45
+  yaw: 0.0
+- id: 2
+  x: 11.919
+  y: -1.2
+  z: 0.45
+  yaw: 3.14159
+- id: 3
+  x: 11.919
+  y: 1.2
+  z: 0.45
+  yaw: 3.14159
+- id: 4
+  x: -8.0
+  y: 5.419
+  z: 0.45
+  yaw: -1.5708
+- id: 5
+  x: -8.0
+  y: -5.419
+  z: 0.45
+  yaw: 1.5708
+- id: 6
+  x: 0.0
+  y: 5.419
+  z: 0.45
+  yaw: -1.5708
+- id: 7
+  x: 0.0
+  y: -5.419
+  z: 0.45
+  yaw: 1.5708
+- id: 8
+  x: 8.0
+  y: 5.419
+  z: 0.45
+  yaw: -1.5708
+- id: 9
+  x: 8.0
+  y: -5.419
+  z: 0.45
+  yaw: 1.5708

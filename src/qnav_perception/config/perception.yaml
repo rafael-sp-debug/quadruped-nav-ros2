@@ -8,7 +8,6 @@ cloud_self_filter:
     min_z: 0.05           # ground
     max_z: 1.5
     max_range: 12.0
-    stale_s: 0.1          # drop cached clouds of the other LiDARs older than this (s)
 
 aruco_detector:
   ros__parameters:
@@ -18,4 +17,19 @@ aruco_detector:
     max_reproj_px: 2.0
     max_rate: 10.0
     corner_sigma_px: 1.0
+    debug_width: 640
+
+person_detector:
+  ros__parameters:
+    # Any class that takes an image and returns boxes: "package.module:Class" (see qnav_perception/detectors.py).
+    # Also included: qnav_perception.hog:HogDetector, which needs no network and no download.
+    detector: qnav_perception.yolox:YoloxDetector
+    # Arguments of that class. Another detector has its own, so write them here under the same name.
+    options:
+      model: ""           # empty: models/yolox_s.onnx of this package (scripts/fetch_perception_models.sh)
+      size: 640           # px, longer side of the image given to the network (a multiple of 32)
+      min_score: 0.5
+      nms_iou: 0.45
+      threads: 4          # CPU threads of the network
+    max_rate: 5.0         # images per second; the newest image is used, so a slow computer only lowers the rate
     debug_width: 640

@@ -1,0 +1,66 @@
+# Defaults for the moving-object tracker. Values are the ones justified in the README; change them only with evidence.
+moving_object_tracker:
+  ros__parameters:
+    # -- node ---------------------------------------------------------------------------------------------------
+    map_frame: map
+    base_frame: base_footprint
+    tf_fallback_s: 0.2          # s; when no transform exists at the scan stamp, the latest one is used if this recent
+    # -- detection (scan points the known map does not explain) ---------------------------------------------------
+    occupied_threshold: 65      # occupancy value (0..100) from which a map cell is an obstacle
+    map_tolerance: 0.25         # m; a point farther than this from every obstacle is unexplained
+    max_range: 8.0              # m; beams beyond this are ignored
+    cluster_gap: 0.30           # m; consecutive unexplained points closer than this belong to one cluster
+    merge_distance: 0.45        # m; clusters with centroids closer than this are merged (the two legs of a person)
+    min_points: 3               # beams a cluster needs to count
+    max_object_extent: 1.0      # m; larger clusters are never objects (walls seen through a wrong pose)
+    # -- measurement noise ----------------------------------------------------------------------------------------
+    range_sigma: 0.05           # m
+    bearing_sigma: 1.0          # degrees
+    centroid_sigma: 0.10        # m; wander of the cluster centroid between scans
+    # -- tracker (ML-RANSAC data association) ---------------------------------------------------------------------
+    accel_sigma: 1.0            # m/s^2; white-noise acceleration of the constant-velocity model
+    gate_chi2: 9.21             # Mahalanobis gate on M^2 (2 dof, 99 %)
+    gate_growth: 4.0            # gate factor per extra round, on M^2 (2x in sigma)
+    gate_rounds: 2
+    ransac_p: 0.99
+    ransac_outlier_ratio: 0.5
+    ransac_sample: 1
+    max_hypotheses: 50
+    exhaustive_limit: 720
+    init_velocity_sigma: 1.5    # m/s
+    confirm_hits: 3             # detections needed to confirm a track
+    tentative_timeout: 1.0      # s; with consecutive_confirm on this almost never acts, a miss already drops the track
+    max_coast: 5.0              # s; a confirmed track is dropped after this long without detections
+    lost_after: 0.5             # s; a track unseen for longer only comes back through a new, confirmed track near its
+                                # prediction, so stray detections cannot keep it alive
+    report_unseen: 1.0          # s; a track unseen for longer is remembered, so the same person keeps their id, but it
+                                # is published as not confirmed: by then its position is a guess (sigma about 0.5 m)
+    clear_scans: 5              # scans that must find the place of an unseen track empty before it is dropped
+    coast_min_hits: 6           # with consecutive_confirm: tracks with fewer detections are dropped at the first miss
+    moving_speed: 0.3           # m/s; confirmed tracks faster than this are "moving"
+    moving_chi2: 6.0            # ... and only if the velocity stands out from its own uncertainty (Mahalanobis, 2 dof)
+    consecutive_confirm: true   # confirmation needs confirm_hits detections IN A ROW: an unconfirmed track that misses
+                                # one scan is dropped at once, which keeps isolated clutter from becoming tracks
+    seed: 0
+    # -- scan filter (/scan_static) -------------------------------------------------------------------------------
+    filter_enabled: true        # false: /scan_static is always identical to /scan
+    filter_min_hits: 5          # detections a track needs before its beams are removed
+    pose_xy_margin: 0.20        # m; beams are only removed if the object is clear of every mapped obstacle by more than
+    pose_yaw_margin: 8.0        # this pose error (degrees) could explain: xy_margin + range * tan(yaw_margin)
+    min_depth_jump: 0.30        # m; ... and if what is behind it, on both sides, is at least this much farther away
+    filter_people: true         # also remove people the camera has recognised while they stand still
+    max_unexplained_fraction: 0.25   # above this the robot is probably mislocalised: scan passed through, tracker paused
+    max_removed_fraction: 0.20       # never blank more than this fraction of the valid beams
+    # -- people seen by the camera (/camera/people, optional) ------------------------------------------------------
+    camera_bearing_sigma: 2.5   # degrees; direction of a box against the true direction of the person
+    camera_range_sigma: 0.20    # fraction of the distance; error of the distance obtained from a box
+    camera_gate: 9.21           # chi-square gate (2 dof, 99 %)
+    person_height: 1.70         # m, used when the feet are outside the image
+    evidence_hit: 2.0           # log odds gained by a track with a box
+    evidence_miss: 0.7          # log odds lost by a track that should have had one
+    evidence_max: 5.0
+    person_on: 3.0              # log odds from which a track is a person: two images, one is not enough
+    person_off: 0.0             # and below which it stops being one
+    min_view_range: 1.2         # m; closer than this, or farther than max_view_range, a missing box proves nothing
+    max_view_range: 7.0
+    max_unseen: 0.3             # s; same for a track the LiDAR has not seen for longer than this

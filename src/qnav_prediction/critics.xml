@@ -1,0 +1,5 @@
+<library path="qnav_people_critic">
+  <class type="mppi::critics::PeopleCritic" base_class_type="mppi::critics::CriticFunction">
+    <description>Compares each candidate trajectory with where people will be at the same instant</description>
+  </class>
+</library>

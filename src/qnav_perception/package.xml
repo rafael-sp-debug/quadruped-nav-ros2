@@ -2,7 +2,7 @@
 <package format="3">
   <name>qnav_perception</name>
   <version>0.1.0</version>
-  <description>Point-cloud self filter and ArUco marker detection.</description>
+  <description>Point-cloud self filter, ArUco marker detection and person detection in the camera image.</description>
   <maintainer email="rafasotop15@gmail.com">Rafael Soto Padilla</maintainer>
   <license>MIT</license>
   <exec_depend>rclpy</exec_depend>

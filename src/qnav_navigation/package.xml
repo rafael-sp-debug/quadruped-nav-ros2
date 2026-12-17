@@ -10,6 +10,7 @@
   <exec_depend>nav2_bringup</exec_depend>
   <exec_depend>nav2_mppi_controller</exec_depend>
   <exec_depend>qnav_interfaces</exec_depend>
+  <exec_depend>qnav_prediction</exec_depend>
   <exec_depend>python3-yaml</exec_depend>
   <test_depend>python3-pytest</test_depend>
   <export><build_type>ament_python</build_type></export>
