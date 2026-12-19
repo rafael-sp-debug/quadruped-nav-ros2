@@ -4,7 +4,7 @@
   <version>0.1.0</version>
   <description>Routes over the map: named waypoints, route execution through Nav2, route markers.</description>
   <maintainer email="rafasotop15@gmail.com">Rafael Soto Padilla</maintainer>
-  <license>MIT</license>
+  <license>Apache-2.0</license>
   <exec_depend>rclpy</exec_depend>
   <exec_depend>nav2_msgs</exec_depend>
   <exec_depend>nav2_bringup</exec_depend>

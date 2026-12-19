@@ -4,7 +4,7 @@
   <version>0.1.0</version>
   <description>Robot descriptions of the Unitree Go2, A2 and AS2 with their LiDARs and camera at the official mounts.</description>
   <maintainer email="rafasotop15@gmail.com">Rafael Soto Padilla</maintainer>
-  <license>MIT</license>
+  <license>Apache-2.0</license>
   <exec_depend>rclpy</exec_depend>
   <exec_depend>robot_state_publisher</exec_depend>
   <exec_depend>xacro</exec_depend>

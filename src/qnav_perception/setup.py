@@ -31,7 +31,7 @@ setup(
     maintainer="Rafael Soto Padilla",
     maintainer_email="rafasotop15@gmail.com",
     description=open("package.xml").read().split("<description>")[1].split("</description>")[0],
-    license="MIT",
+    license="Apache-2.0",
     tests_require=["pytest"],
     entry_points={"console_scripts": ["cloud_self_filter = qnav_perception.cloud_self_filter:main", "aruco_detector = qnav_perception.aruco_detector:main",
                                       "person_detector = qnav_perception.person_detector:main"]},

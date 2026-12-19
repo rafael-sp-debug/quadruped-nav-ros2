@@ -4,7 +4,7 @@
   <version>0.1.0</version>
   <description>Landmark map with a Kalman filter per ArUco marker, and an EKF that fuses odometry, AMCL and markers.</description>
   <maintainer email="rafasotop15@gmail.com">Rafael Soto Padilla</maintainer>
-  <license>MIT</license>
+  <license>Apache-2.0</license>
   <exec_depend>rclpy</exec_depend>
   <exec_depend>tf2_ros</exec_depend>
   <exec_depend>nav_msgs</exec_depend>

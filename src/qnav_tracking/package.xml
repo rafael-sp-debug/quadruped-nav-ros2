@@ -4,7 +4,7 @@
   <version>0.1.0</version>
   <description>Moving-object detection on a known map and multi-target tracking (ML-RANSAC data association) from a 2D LiDAR scan.</description>
   <maintainer email="rafasotop15@gmail.com">Rafael Soto Padilla</maintainer>
-  <license>MIT</license>
+  <license>Apache-2.0</license>
   <exec_depend>rclpy</exec_depend>
   <exec_depend>sensor_msgs</exec_depend>
   <exec_depend>nav_msgs</exec_depend>

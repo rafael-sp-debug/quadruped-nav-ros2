@@ -4,7 +4,7 @@
   <version>0.1.0</version>
   <description>Nav2 plugins that use where people are going: an MPPI critic and a costmap layer.</description>
   <maintainer email="rafasotop15@gmail.com">Rafael Soto Padilla</maintainer>
-  <license>MIT</license>
+  <license>Apache-2.0</license>
   <buildtool_depend>ament_cmake</buildtool_depend>
   <depend>rclcpp</depend>
   <depend>pluginlib</depend>

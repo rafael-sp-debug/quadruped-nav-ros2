@@ -31,7 +31,7 @@ setup(
     maintainer="Rafael Soto Padilla",
     maintainer_email="rafasotop15@gmail.com",
     description=open("package.xml").read().split("<description>")[1].split("</description>")[0],
-    license="MIT",
+    license="Apache-2.0",
     tests_require=["pytest"],
     entry_points={"console_scripts": ["build_urdf = qnav_description.urdf_builder:main"]},
 )

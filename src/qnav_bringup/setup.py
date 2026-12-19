@@ -31,7 +31,7 @@ setup(
     maintainer="Rafael Soto Padilla",
     maintainer_email="rafasotop15@gmail.com",
     description=open("package.xml").read().split("<description>")[1].split("</description>")[0],
-    license="MIT",
+    license="Apache-2.0",
     tests_require=["pytest"],
     entry_points={"console_scripts": ["scenario_runner = qnav_bringup.scenario_runner:main",
                                        "initial_pose = qnav_bringup.initial_pose:main"]},

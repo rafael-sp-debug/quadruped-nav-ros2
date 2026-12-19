@@ -21,7 +21,7 @@ own locomotion controller does the walking. Each node is a small, documented Pyt
 ![Gazebo](https://img.shields.io/badge/Gazebo-Fortress-F58113)
 ![OpenCV](https://img.shields.io/badge/OpenCV-ArUco_%2B_DNN-5C3EE8?logo=opencv&logoColor=white)
 ![Robots](https://img.shields.io/badge/Unitree-Go2_%7C_A2_%7C_AS2-555555)
-![License](https://img.shields.io/badge/License-MIT-blue)
+![License](https://img.shields.io/badge/License-Apache_2.0-blue)
 
 ## Demo
 
@@ -693,6 +693,6 @@ Rafael Soto Padilla — design and implementation.
 
 ## License
 
-MIT, see [LICENSE](LICENSE). The Unitree robot descriptions fetched by `scripts/fetch_unitree_models.sh` keep
+Apache License 2.0, see [LICENSE](LICENSE) and [NOTICE](NOTICE). The Unitree robot descriptions fetched by `scripts/fetch_unitree_models.sh` keep
 their own BSD-3-Clause license. `scripts/fetch_perception_models.sh` fetches YOLOX-s (Apache-2.0) and two 3D people from
 Gazebo Fuel (CC0 1.0); media credits in [docs/media/CREDITS.md](docs/media/CREDITS.md).

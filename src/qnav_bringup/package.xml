@@ -4,7 +4,7 @@
   <version>0.1.0</version>
   <description>Launch files and RViz views for mapping, localisation and navigation in simulation or on a robot.</description>
   <maintainer email="rafasotop15@gmail.com">Rafael Soto Padilla</maintainer>
-  <license>MIT</license>
+  <license>Apache-2.0</license>
   <exec_depend>qnav_description</exec_depend>
   <exec_depend>qnav_sim</exec_depend>
   <exec_depend>qnav_perception</exec_depend>

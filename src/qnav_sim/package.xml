@@ -4,7 +4,7 @@
   <version>0.1.0</version>
   <description>Gazebo worlds with ArUco markers, the robot spawner and the bridge for the quadruped navigation stack.</description>
   <maintainer email="rafasotop15@gmail.com">Rafael Soto Padilla</maintainer>
-  <license>MIT</license>
+  <license>Apache-2.0</license>
   <exec_depend>rclpy</exec_depend>
   <exec_depend>ros_gz_sim</exec_depend>
   <exec_depend>ros_gz_bridge</exec_depend>
